@@ -1,0 +1,71 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import GrenadeTypes from '../../sections/lineups/GrenadeTypes.astro';
+import JumpThrowNote from '../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>What smokes do in CS2</h2>
+    <p>
+      Smokes in CS2 are volumetric: the cloud fills the space it lands in,
+      reacts to light and can be opened for a moment by gunfire or an HE
+      grenade. A good smoke blocks a line of sight long enough for your team to
+      cross, plant or retake.
+    </p>
+    <h2>Types of smoke lineups</h2>
+    <ul>
+      <li>
+        <strong>Execute smokes</strong> cut the defenders’ angles when your team
+        takes a bombsite.
+      </li>
+      <li>
+        <strong>Cross and mid smokes</strong> let you cross an open area or
+        split the map.
+      </li>
+      <li>
+        <strong>One-way smokes</strong> let you see an enemy’s legs or body
+        while they cannot see you.
+      </li>
+      <li>
+        <strong>Instant smokes</strong> are thrown from spawn or early positions
+        to land before the enemy arrives.
+      </li>
+      <li>
+        <strong>Retake smokes</strong> isolate one angle so CTs can retake the
+        site one fight at a time.
+      </li>
+    </ul>
+    <h2>How to throw a smoke lineup</h2>
+    <ol>
+      <li>
+        Stand in the exact position — corners, edges and textures are your
+        reference points.
+      </li>
+      <li>Aim at the marked point on the wall, sky or object.</li>
+      <li>
+        Use the throw type the lineup asks for: normal throw, jump-throw,
+        run-throw or a right-click lob.
+      </li>
+      <li>
+        Check the landing in a practice match first, then use it in Premier or
+        FACEIT.
+      </li>
+    </ol>
+    <JumpThrowNote />
+    <h2>Smoke lineups in RushB</h2>
+    <p>
+      RushB shows every smoke on the map radar. In <strong>Single</strong> mode,
+      tap a smoke and follow the position, aim point and throw type, with a
+      screenshot breakdown and a video for each lineup. Filters show only retake
+      smokes, insta smokes or one-way smokes. In <strong>Combo</strong> mode,
+      the smokes of a full execute are grouped with the flashes and HE grenades
+      that go with them, so you and your team know who throws what.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Other grenade types'} left={true} />
+  <GrenadeTypes exclude={'smokes'} />
+</ContentSection>

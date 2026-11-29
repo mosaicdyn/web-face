@@ -1,0 +1,40 @@
+---
+import { site } from '../../data/site';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const stores = [
+  {
+    key: 'ios',
+    href: site.storeUrls.ios,
+    icon: 'icon-apple.svg',
+    small: 'Download on the',
+    label: 'App Store',
+  },
+  {
+    key: 'android',
+    href: site.storeUrls.android,
+    icon: 'icon-google-play.svg',
+    small: 'Get it on',
+    label: 'Google Play',
+  },
+];
+---
+
+<div class:list={['store-buttons', className]}>
+  {stores.map((store) => (
+    <a
+      class="store-btn"
+      href={store.href}
+      data-store={store.key}
+      rel="noopener"
+    >
+      <img src={`/assets/img/${store.icon}`} alt="" width="32" height="32" />
+      <span class="store-btn__text">
+        <span class="store-btn__small">{store.small}</span>
+        <span class="store-btn__big">{store.label}</span>
+      </span>
+    </a>
+  ))}
+</div>

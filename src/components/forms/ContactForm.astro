@@ -1,0 +1,115 @@
+---
+import { site } from '../../data/site';
+interface Props {
+  includeName?: boolean;
+  id?: string;
+}
+const { includeName = true, id = 'contact-form' } = Astro.props;
+const fieldId = (name: string) => (includeName ? `${id}-${name}` : name);
+---
+
+<form
+  class="form"
+  id={id}
+  data-contact-form
+  data-support-email={site.supportEmail}
+  action={site.formEndpoint}
+  method="POST"
+>
+  <div class="form__fields">
+    {includeName && (
+      <label class="field" for={`${id}-name`}>
+        <span class="field__label">Full Name</span>
+        <input
+          class="field__input"
+          id={`${id}-name`}
+          type="text"
+          name="name"
+          placeholder="Enter your Full Name"
+          autocomplete="name"
+          required
+          maxlength="200"
+          aria-describedby={`${id}-name-error`}
+        />
+        <span
+          class="field__error"
+          id={`${id}-name-error`}
+          data-field-error="name"
+        ></span>
+      </label>
+    )}
+    <label class="field" for={fieldId('email')}>
+      <span class="field__label">Email</span>
+      <input
+        class="field__input"
+        id={fieldId('email')}
+        type="email"
+        name="email"
+        placeholder="Enter your Email"
+        autocomplete="email"
+        required
+        maxlength="320"
+        aria-describedby={`${id}-email-error`}
+      />
+      <span
+        class="field__error"
+        id={`${id}-email-error`}
+        data-field-error="email"
+      ></span>
+    </label>
+    <label class="field" for={fieldId('message')}>
+      <span class="field__label">
+        {includeName ? 'Your Message' : 'Message'}
+      </span>
+      <textarea
+        class="field__input field__input--area"
+        id={fieldId('message')}
+        name="message"
+        placeholder={
+          includeName
+            ? 'Enter Message'
+            : 'Please describe your issue or suggestion in detail'
+        }
+        rows={includeName ? 4 : 6}
+        required
+        maxlength="10000"
+        aria-describedby={`${id}-message-error`}
+      ></textarea>
+      <span
+        class="field__error"
+        id={`${id}-message-error`}
+        data-field-error="message"
+      ></span>
+    </label>
+    <input
+      type="hidden"
+      name="_subject"
+      value="New message from therushb.com"
+    />
+    <input
+      type="text"
+      name="_gotcha"
+      class="hp"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+  </div>
+  <button class="btn btn--primary form__submit" type="submit">
+    {includeName ? 'Send Message' : 'Send'}
+  </button>
+  <p
+    class="form__status"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></p>
+  <p class="form__fallback">
+    You can also email{' '}
+    <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
+  </p>
+</form>
+<script>
+  import { initContactForms } from '../../scripts/contact-form';
+  initContactForms();
+</script>

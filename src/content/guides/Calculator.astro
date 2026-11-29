@@ -1,0 +1,74 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import LevelsTable from '../../sections/content/LevelsTable.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>FACEIT levels and Elo</h2>
+    <p>
+      FACEIT turns your Elo into a level from 1 to 10. Level 10 has no upper
+      limit, and the top 1,000 players at Level 10 get the Challenger rank.
+    </p>
+    <LevelsTable />
+    <h2>How the estimate works</h2>
+    <p>
+      FACEIT has not published its exact formula. What it does say is that the
+      Elo you win or lose depends on how likely your team was to win: beat a
+      stronger team and you get more, lose to a weaker one and you drop more.
+      Between evenly matched teams a match moves you about 25 Elo, which is the
+      default here.
+    </p>
+    <p>
+      So the calculator works with averages: your net Elo per match is{' '}
+      <em>win rate × Elo per win − loss rate × Elo per loss</em>, and the
+      matches to your goal are the Elo you still need divided by that number. At
+      55% and 25 Elo per match that is about 2.5 Elo per match — which is why
+      the climb feels slow, and why your win rate matters more than anything
+      else.
+    </p>
+    <h2>What the calculator does not count</h2>
+    <ul>
+      <li>
+        <strong>Placement matches.</strong> The first 10 matches of a season
+        move your Elo more than usual.
+      </li>
+      <li>
+        <strong>Your own performance.</strong> For Levels 1–9, FACEIT adds a
+        small bonus or penalty for individual impact, on top of the result.
+      </li>
+      <li>
+        <strong>Leavers.</strong> If a teammate leaves and you still win, you
+        get the normal Elo and the leaver only half.
+      </li>
+    </ul>
+    <p>
+      Want the plan, not just the number? Read{' '}
+      <a href="/guides/faceit-level-10/">how to get FACEIT Level 10</a>.
+    </p>
+    <p class="sources">
+      Sources: FACEIT Support —{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/10525200579740-FACEIT-CS2-Elo-and-skill-level"
+        rel="noopener"
+      >
+        FACEIT CS2 Elo and skill levels
+      </a>
+      ,{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/14211743579036-Improved-Elo-Formula-FAQ"
+        rel="noopener"
+      >
+        Improved Elo Formula FAQ
+      </a>
+      ,{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/28898322786076"
+        rel="noopener"
+      >
+        Season 9 soft reset
+      </a>
+      ; Season 10 dates as announced by FACEIT.
+    </p>
+  </div>
+</ContentSection>

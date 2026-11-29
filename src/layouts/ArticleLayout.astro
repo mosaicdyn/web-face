@@ -1,0 +1,12 @@
+---
+import MarketingLayout from './MarketingLayout.astro';
+import type { ContentPage } from '../data/pages';
+interface Props {
+  page: ContentPage;
+}
+const { page } = Astro.props;
+---
+
+<MarketingLayout page={page}>
+  <slot />
+</MarketingLayout>

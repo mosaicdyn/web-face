@@ -1,0 +1,27 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import PageHero from '../components/content/PageHero.astro';
+import FaqList from '../components/content/FaqList.astro';
+import CtaBand from '../components/download/CtaBand.astro';
+import type { ContentPage } from '../data/pages';
+import { pageSchema } from '../lib/metadata';
+interface Props {
+  page: ContentPage;
+}
+const { page } = Astro.props;
+---
+
+<SiteLayout
+  title={page.title}
+  description={page.description}
+  path={`/${page.slug}`}
+  active={page.nav}
+  schema={pageSchema(page)}
+>
+  <main id="main">
+    <PageHero page={page} />
+    <slot />
+    <FaqList items={page.faq ?? []} title={page.faq_title} />
+    <CtaBand />
+  </main>
+</SiteLayout>

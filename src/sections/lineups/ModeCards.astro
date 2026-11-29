@@ -1,0 +1,33 @@
+---
+interface Props {
+  items: {
+    kicker: string;
+    title: string;
+    text: string;
+    img: [string, string];
+  }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="mode-grid">
+  {items.map((item) => (
+    <article class="mode-card reveal">
+      <div class="phone mode-card__phone">
+        <img
+          src={`/assets/img/${item.img[0]}`}
+          alt={item.img[1]}
+          width="600"
+          height="1299"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="mode-card__body">
+        <span class="tile__kicker">{item.kicker}</span>
+        <h3 class="tile__title">{item.title}</h3>
+        <p class="tile__text">{item.text}</p>
+      </div>
+    </article>
+  ))}
+</div>

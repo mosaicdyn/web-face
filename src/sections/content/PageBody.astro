@@ -1,0 +1,51 @@
+---
+import type { ContentPage, BodyKey } from '../../data/pages';
+import Lineups from '../../content/features/Lineups.astro';
+import Smokes from '../../content/features/Smokes.astro';
+import Flashes from '../../content/features/Flashes.astro';
+import HeGrenades from '../../content/features/HeGrenades.astro';
+import Molotovs from '../../content/features/Molotovs.astro';
+import Tactics from '../../content/features/Tactics.astro';
+import Setups from '../../content/features/Setups.astro';
+import AiCoach from '../../content/features/AiCoach.astro';
+import About from '../../content/features/About.astro';
+import Binds from '../../content/guides/Binds.astro';
+import Guides from '../../content/guides/Guides.astro';
+import Practice from '../../content/guides/Practice.astro';
+import LevelTen from '../../content/guides/LevelTen.astro';
+import Calculator from '../../content/guides/Calculator.astro';
+import MapLineups from '../lineups/MapLineups.astro';
+import Updates from '../updates/Updates.astro';
+
+interface Props {
+  page: ContentPage;
+}
+const { page } = Astro.props;
+const bodies = {
+  lineups: Lineups,
+  smokes: Smokes,
+  flashes: Flashes,
+  'he-grenades': HeGrenades,
+  molotovs: Molotovs,
+  tactics: Tactics,
+  setups: Setups,
+  'ai-coach': AiCoach,
+  about: About,
+  binds: Binds,
+  guides: Guides,
+  practice: Practice,
+  level10: LevelTen,
+  calculator: Calculator,
+  updates: Updates,
+} satisfies Partial<Record<BodyKey, typeof Lineups>>;
+const Body =
+  page.bodyKey !== 'map' && page.bodyKey !== 'faq'
+    ? bodies[page.bodyKey]
+    : null;
+---
+
+{page.bodyKey === 'map' ? (
+  <MapLineups slug={page.slug.split('/')[1]!} />
+) : (
+  Body && <Body />
+)}

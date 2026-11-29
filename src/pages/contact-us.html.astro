@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+---
+
+<SiteLayout title="Contact Us" path="/contact-us.html" active="Contact">
+  <main id="main" class="contact-page container">
+    <div class="section-head">
+      <h1 class="page-title">Contact us</h1>
+      <p class="section-lead">
+        Questions, feedback or a partnership idea? Send us a message.
+      </p>
+    </div>
+    <ContactForm includeName={false} id="support-contact" />
+  </main>
+</SiteLayout>

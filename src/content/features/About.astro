@@ -1,0 +1,75 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Why we made RushB</h2>
+    <p>
+      Most players don’t lose because of their aim. They lose because they don’t
+      know the lineups, the tactics and the setups that higher-level players use
+      every round. That knowledge is spread across hundreds of videos and old
+      forum posts.
+    </p>
+    <p>
+      RushB puts it in one app: grenade lineups for every competitive map,
+      tactics for every round type, setups for solo players and duos, binds and
+      console commands, and an AI coach that answers your questions. Our goal is
+      simple — help players climb, from their first FACEIT matches to level 10.
+    </p>
+    <h2>Who we are</h2>
+    <p>
+      RushB is built by a small team of Counter-Strike players, developers and
+      designers. The app is published by Mosaic Dynamics LTD.
+    </p>
+    <h2>Independent project</h2>
+    <p>
+      RushB is not affiliated with Valve, FACEIT or other game publishers.
+      Counter-Strike and CS2 are trademarks of Valve Corporation.
+    </p>
+    <h2>Contact</h2>
+    <p>
+      Questions, partnerships or feedback:{' '}
+      <a href="mailto:support@therushb.com">support@therushb.com</a> or the{' '}
+      <a href="/#contact">contact form</a>. Follow us on{' '}
+      <a href="https://www.tiktok.com/@rushb.guide">TikTok</a>,{' '}
+      <a href="https://www.youtube.com/@rushb_guide">YouTube</a> and{' '}
+      <a href="https://www.instagram.com/rushb.guide/">Instagram</a>.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'What’s inside the app'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: 'Nades',
+        text: '2000+ single and combo lineups: smokes, flashes, HE and molotovs.',
+        href: '/lineups/',
+        more: 'Lineups',
+      },
+      {
+        title: 'Tactics',
+        text: '100+ tactics for buy, pistol, eco and force rounds.',
+        href: '/tactics/',
+        more: 'Tactics',
+      },
+      {
+        title: 'Setups',
+        text: '200+ solo, duo and triple setups.',
+        href: '/setups/',
+        more: 'Setups',
+      },
+      {
+        title: 'AI coach',
+        text: 'Ask anything about CS2 and your game.',
+        href: '/ai-coach/',
+        more: 'AI coach',
+      },
+    ]}
+    columns={4}
+    numbered={false}
+  />
+</ContentSection>

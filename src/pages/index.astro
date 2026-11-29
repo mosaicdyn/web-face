@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../sections/home/Hero.astro';
+import Features from '../sections/home/Features.astro';
+import TrustedPlayers from '../sections/home/TrustedPlayers.astro';
+import Numbers from '../sections/home/Numbers.astro';
+import WebApp from '../sections/home/WebApp.astro';
+import Contact from '../sections/home/Contact.astro';
+import { homeSchema } from '../data/home-schema';
+---
+
+<SiteLayout
+  title="RushB - CS2 Guide - Nades Lineups, Tactics, Setups & AI Coach"
+  description="RushB is a CS2 companion app: grenade lineups for every map, tactics, solo and duo setups, binds and console commands, plus an AI coach. Free on iPhone and Android."
+  path="/"
+  active="Home"
+  schema={homeSchema}
+  ogTitle="RushB – Your CS2 companion for every round"
+  ogDescription="Grenade lineups, tactics, solo and duo setups, binds and an AI coach for CS2 — in one app."
+  preloadHero
+>
+  <main id="main">
+    <Hero />
+    <Features />
+    <TrustedPlayers />
+    <Numbers />
+    <WebApp />
+    <Contact />
+  </main>
+</SiteLayout>

@@ -1,0 +1,16 @@
+---
+import { MAP_ORDER, getMap } from '../../data/lineups';
+const maps = [...MAP_ORDER].sort((a, b) =>
+  getMap(a).label.localeCompare(getMap(b).label, 'en'),
+);
+---
+
+<ul class="chips chips--links">
+  {maps.map((slug) => (
+    <li>
+      <a href={`/lineups/${slug}/`}>
+        {getMap(slug).label} <span>{getMap(slug).free}</span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,58 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import GrenadeTypes from '../../sections/lineups/GrenadeTypes.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>What an HE grenade is for</h2>
+    <p>
+      An HE grenade deals damage in an area and briefly opens a hole in a smoke.
+      It rarely kills on its own, but it sets up the fight: a damaged defender
+      loses duels they would otherwise win.
+    </p>
+    <h2>Ways to use HE grenades</h2>
+    <ul>
+      <li>
+        <strong>Stack damage</strong> with your teammates’ grenades on common
+        defender positions.
+      </li>
+      <li>
+        <strong>Finish low players</strong> after a trade instead of peeking
+        them.
+      </li>
+      <li>
+        <strong>Stop a rush</strong> on a narrow chokepoint early in the round.
+      </li>
+      <li>
+        <strong>Open a smoke</strong> for a moment to catch players crossing
+        behind it.
+      </li>
+    </ul>
+    <h2>Tips for HE lineups</h2>
+    <ol>
+      <li>
+        Throw at the positions defenders hold most often — the lineup tells you
+        where.
+      </li>
+      <li>Time two HE grenades together for more damage on the same spot.</li>
+      <li>
+        Use sound and information first: an HE on an empty spot is a wasted
+        $300.
+      </li>
+    </ol>
+    <h2>HE lineups in RushB</h2>
+    <p>
+      RushB shows HE lineups on the same radar as the other grenades. In{' '}
+      <strong>Single</strong> mode, filter by type, tap a landing spot and copy
+      the throw, with a video for each lineup. In <strong>Combo</strong> mode,
+      an HE is part of a full play — for example an HE on a common defender spot
+      after the smokes and flash of a site take.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Other grenade types'} left={true} />
+  <GrenadeTypes exclude={'he-grenades'} />
+</ContentSection>

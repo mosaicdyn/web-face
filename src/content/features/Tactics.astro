@@ -1,0 +1,73 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <SectionHeading title={'What you get'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: 'Site takes and fakes',
+        text: 'Execute a bombsite with the right utility, or fake one site to pull rotations before you hit the other.',
+      },
+      {
+        title: 'Every round type',
+        text: 'Filter tactics by buy, pistol, eco and force rounds, so you have a plan even with no money.',
+      },
+      {
+        title: 'Map-based strategies',
+        text: 'Tactics are made for each map — Mirage, Inferno, Anubis and the rest of the competitive pool.',
+      },
+      {
+        title: 'Roles for each player',
+        text: 'Learn who enters, who flashes and who holds the flank, so five players act as one team.',
+      },
+      {
+        title: 'Retakes',
+        text: 'A planted bomb is not a lost round. Step-by-step retakes with video breakdowns.',
+      },
+      {
+        title: 'For FACEIT and Premier',
+        text: 'Tactics are tagged so you see which ones work in pugs and which come from tier-1 teams.',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>How to use CS2 tactics in your matches</h2>
+    <p>
+      Most matches are lost before the first duel: five players peek one by one,
+      without utility and without a plan. A tactic gives every player a job and
+      a timing.
+    </p>
+    <ol>
+      <li>
+        <strong>Pick the round type.</strong> A full-buy execute needs other
+        tools than a pistol round or an eco.
+      </li>
+      <li>
+        <strong>Read the roles.</strong> Each tactic says who throws which
+        grenade and who enters first.
+      </li>
+      <li>
+        <strong>Learn the utility.</strong> Open the smokes and flashes of the
+        tactic in the <a href="/lineups/">lineups</a> section and practise them.
+      </li>
+      <li>
+        <strong>Call it before the round.</strong> One short call is enough when
+        everyone knows the plan.
+      </li>
+    </ol>
+    <h2>Tactics for duos and small stacks</h2>
+    <p>
+      You do not need a full five-stack. Many tactics work for two or three
+      players who queue together; for those, see{' '}
+      <a href="/setups/">solo and duo setups</a>.
+    </p>
+  </div>
+</ContentSection>

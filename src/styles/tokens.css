@@ -1,0 +1,13 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e0f13;
+  --bg-2: #191a1d;
+  --accent: #00ffc4;
+  --accent-2: #05e0b2;
+  --white: #fff;
+  --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-body:
+    'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --container: 1200px;
+  --gutter: 120px;
+}

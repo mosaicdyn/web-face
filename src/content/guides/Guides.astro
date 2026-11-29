@@ -1,0 +1,55 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+---
+
+<ContentSection tight>
+  <TileGrid
+    items={[
+      {
+        kicker: 'Practice',
+        title: 'How to practice nades in CS2',
+        text: 'Practice mode, a ready config, every command for infinite nades, rethrow and clearing smokes, and a routine that makes lineups stick.',
+        href: '/guides/cs2-practice-commands/',
+        more: 'Read',
+      },
+      {
+        kicker: 'Binds',
+        title: 'CS2 binds and grenade binds',
+        text: 'Binds that still work on Valve servers, one key for each grenade and how to throw nades faster.',
+        href: '/binds/',
+        more: 'Read',
+      },
+      {
+        kicker: 'FACEIT',
+        title: 'How to get FACEIT Level 10',
+        text: 'Level 10 in numbers, what Season 10 changes and the habits that raise your win rate.',
+        href: '/guides/faceit-level-10/',
+        more: 'Read',
+      },
+      {
+        kicker: 'Tool',
+        title: 'FACEIT Elo calculator',
+        text: 'Your level, the Elo to the next one and how many matches it takes at your win rate.',
+        href: '/tools/faceit-elo-calculator/',
+        more: 'Open',
+      },
+      {
+        kicker: 'Updates',
+        title: 'CS2 updates & patch notes',
+        text: 'The last 50 Counter-Strike 2 updates in plain words, with what each one means for your game.',
+        href: '/updates/',
+        more: 'Read',
+      },
+      {
+        kicker: 'Smokes',
+        title: 'CS2 smoke lineups',
+        text: 'Execute smokes, one-ways, instant and retake smokes for the competitive maps.',
+        href: '/lineups/smokes/',
+        more: 'Read',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>

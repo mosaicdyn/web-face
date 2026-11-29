@@ -1,0 +1,108 @@
+/* ---------- Trusted ---------- */
+.trusted {
+  position: relative;
+  overflow: hidden;
+  padding: 180px 0;
+  text-align: center;
+}
+.graffiti--tl {
+  left: 0;
+  top: 0;
+}
+.graffiti--tr {
+  right: 0;
+  top: 0;
+}
+.trusted__title {
+  font-size: 64px;
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.marquee {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+.marquee__row {
+  overflow: hidden;
+}
+.marquee__track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 20px;
+  border-radius: 322px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.chip img {
+  width: auto;
+  height: 36px;
+}
+.chip__name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.chip__elo {
+  margin-left: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+/* Readable native scrolling until enhancement is ready. */
+.marquee__track,
+.ribbon__track {
+  animation: none;
+}
+.marquee:not([data-marquee-ready]) .marquee__row {
+  overflow-x: auto;
+}
+.marquee[data-marquee-ready='true'] .marquee__track {
+  animation: marquee 40s linear infinite;
+}
+.marquee[data-marquee-ready='true'] .marquee__row--reverse .marquee__track {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+.ribbon[data-marquee-ready='true'] .ribbon__track {
+  animation: marquee 32s linear infinite;
+}
+.marquee[data-motion-running='false'] .marquee__track,
+.ribbon[data-motion-running='false'] .ribbon__track,
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__row {
+    overflow-x: auto;
+  }
+  .marquee [data-motion-clone] {
+    display: none;
+  }
+}

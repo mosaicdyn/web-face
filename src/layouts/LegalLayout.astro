@@ -1,0 +1,24 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import '../styles/pages/legal.css';
+interface Props {
+  title: string;
+  path: string;
+}
+const { title, path } = Astro.props;
+---
+
+<SiteLayout title={title} path={path} compact>
+  <main id="main" class="legal-page">
+    <div class="container legal-page__container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{title}</span>
+      </nav>
+      <div data-legal-copy>
+        <slot />
+      </div>
+    </div>
+  </main>
+</SiteLayout>

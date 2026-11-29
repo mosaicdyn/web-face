@@ -1,0 +1,35 @@
+---
+export interface Tile {
+  title: string;
+  text: string;
+  kicker?: string;
+  href?: string;
+  more?: string;
+}
+interface Props {
+  items: Tile[];
+  columns?: 2 | 3 | 4;
+  numbered?: boolean;
+}
+const { items, columns = 3, numbered = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'tile-grid',
+    { 'tile-grid--2': columns === 2, 'tile-grid--4': columns === 4 },
+  ]}
+>
+  {items.map((item, index) => {
+    const Tag = item.href ? 'a' : 'article';
+    return (
+      <Tag class="tile reveal" href={item.href}>
+        {numbered && <span class="tile__num">{index + 1}</span>}
+        {item.kicker && <span class="tile__kicker">{item.kicker}</span>}
+        <h3 class="tile__title">{item.title}</h3>
+        <p class="tile__text">{item.text}</p>
+        {item.more && <span class="tile__more">{item.more} →</span>}
+      </Tag>
+    );
+  })}
+</div>

@@ -1,0 +1,52 @@
+---
+import ContactForm from '../../components/forms/ContactForm.astro';
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <img
+    class="graffiti graffiti--cl"
+    src="/assets/img/graffiti-3.webp"
+    alt=""
+    width="170"
+    height="431"
+    aria-hidden="true"
+    loading="lazy"
+  />
+  <img
+    class="graffiti graffiti--cr"
+    src="/assets/img/graffiti-2.webp"
+    alt=""
+    width="162"
+    height="320"
+    aria-hidden="true"
+    loading="lazy"
+  />
+  <img
+    class="bg-word bg-word--contact"
+    src="/assets/img/word-contact.webp"
+    alt=""
+    width="895"
+    height="179"
+    aria-hidden="true"
+    loading="lazy"
+  />
+  <div class="dots dots--contact" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="contact-title">
+        Let’s <span class="accent">collaborate</span>
+        <br /> or get in touch
+      </h2>
+      <p class="section-lead">
+        Want to become a partner, collaborate, promote RushB, or if you have any
+        questions, suggestions - fill out the form below with a detailed
+        description.
+      </p>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-glow" aria-hidden="true"></div>
+      <ContactForm />
+    </div>
+  </div>
+</section>

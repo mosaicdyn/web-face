@@ -1,0 +1,18 @@
+---
+import { pages } from '../data/pages';
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import PageBody from '../sections/content/PageBody.astro';
+export function getStaticPaths() {
+  return pages.map((page) => ({
+    params: { slug: page.slug.replace(/\/$/, '') },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const Layout = page.article ? ArticleLayout : MarketingLayout;
+---
+
+<Layout page={page}>
+  <PageBody page={page} />
+</Layout>

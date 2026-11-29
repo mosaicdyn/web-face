@@ -1,0 +1,272 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+import GrenadeTypes from '../../sections/lineups/GrenadeTypes.astro';
+import CodeBlock from '../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection tight>
+  <SectionHeading
+    title={'Option 1: Practice mode, no console'}
+    lead={
+      'CS2 has a practice server built in. It covers the basics in four clicks.'
+    }
+    left={true}
+  />
+  <TileGrid
+    items={[
+      {
+        title: 'Open Play → Practice',
+        text: 'In the main menu go to Play and open the Practice tab.',
+      },
+      {
+        title: 'Turn on three options',
+        text: 'Grenade Camera, Infinite Ammo and Infinite Warmup — the switches in the list on the left.',
+      },
+      {
+        title: 'Pick a map',
+        text: 'Choose the map you want to learn, for example Mirage or Inferno.',
+      },
+      {
+        title: 'Press Go',
+        text: 'You land on an empty server with unlimited nades and a camera that shows where each one lands.',
+      },
+    ]}
+    columns={4}
+    numbered={true}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Option 2: the practice config</h2>
+    <p>
+      Practice mode covers the basics. For a rethrow key, clearing smokes and
+      full control, start an offline game, open the console with <code>~</code>{' '}
+      and paste this config. If the console does not open, turn it on in{' '}
+      <strong>Settings → Game → Enable Developer Console</strong>.
+    </p>
+    <CodeBlock
+      text={
+        'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_prac_trailtime 8\nmp_buy_anywhere 1\nmp_buytime 9999\nmp_freezetime 0\nmp_roundtime_defuse 60\nmp_warmup_end\nbind n sv_rethrow_last_grenade'
+      }
+    />
+    <p>
+      To load it with one command, save the lines as <code>practice.cfg</code>{' '}
+      in the <code>game/csgo/cfg</code> folder of your CS2 install. Then type{' '}
+      <code>exec practice</code> in the console.
+    </p>
+    <h2>Every nade practice command</h2>
+    <p>
+      All of these work only on your own server or in an offline match. They do
+      nothing in Premier, Competitive or on FACEIT.
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>Command</th>
+          <th>What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>sv_cheats 1</code>
+          </td>
+          <td>
+            Turns on cheat commands on your own server. Most commands below need
+            it.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_infinite_ammo 1</code>
+          </td>
+          <td>
+            Infinite grenades and ammo: a grenade stays in your hand after you
+            throw it.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_infinite_ammo 2</code>
+          </td>
+          <td>Infinite ammo that still needs reloading.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ammo_grenade_limit_total 5</code>
+          </td>
+          <td>Carry all grenade types at once.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_grenade_trajectory_prac_pipreview 1</code>
+          </td>
+          <td>
+            The grenade camera: a small window shows where the nade will land
+            while you aim.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_grenade_trajectory_prac_trailtime 8</code>
+          </td>
+          <td>
+            Keeps the flight path of a thrown grenade on screen for 8 seconds.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_rethrow_last_grenade</code>
+          </td>
+          <td>
+            Throws your last grenade again from the same spot, with the same
+            angle and power.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>ent_fire smokegrenade_projectile kill</code>
+          </td>
+          <td>Removes every smoke on the map at once.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ent_remove_all inferno</code>
+          </td>
+          <td>Removes the fire of molotovs and incendiaries on the ground.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>noclip</code>
+          </td>
+          <td>
+            Fly through walls to see your smoke or flash from the enemy side.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>give weapon_smokegrenade</code>
+          </td>
+          <td>
+            Gives you a smoke. Also works with weapon_flashbang,
+            weapon_hegrenade, weapon_molotov, weapon_incgrenade and
+            weapon_decoy.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_buy_anywhere 1</code>
+          </td>
+          <td>Buy grenades anywhere on the map.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_buytime 9999</code>
+          </td>
+          <td>Buy time never runs out.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_freezetime 0</code>
+          </td>
+          <td>No freeze time at the start of a round.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_roundtime_defuse 60</code>
+          </td>
+          <td>A 60-minute round on bomb maps.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>bot_kick</code>
+          </td>
+          <td>Removes all bots.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_restartgame 1</code>
+          </td>
+          <td>Restarts the match after 1 second.</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Binds for nade practice</h2>
+    <p>
+      Three keys save the most time: repeat the last grenade, clear the smokes
+      and fly to the other side to check the result.
+    </p>
+    <CodeBlock
+      text={
+        'bind n "sv_rethrow_last_grenade"\nbind m "ent_fire smokegrenade_projectile kill; stopsound"\nbind k "noclip"'
+      }
+    />
+    <p>
+      These binds need <code>sv_cheats 1</code>, so they only work offline.
+      Binds that pick a grenade with one key are on our{' '}
+      <a href="/binds/">CS2 binds</a> page.
+    </p>
+    <h2>Commands from old guides that no longer work</h2>
+    <p>
+      Many configs online were written for CS:GO. In CS2,{' '}
+      <code>sv_grenade_trajectory</code> and{' '}
+      <code>sv_grenade_trajectory_time</code> are gone: the grenade camera and{' '}
+      <code>sv_grenade_trajectory_prac_trailtime</code> replace them. Some
+      guides also list <code>cl_grenadepreview</code> — you don’t need it, the
+      grenade camera already shows where the nade lands.
+    </p>
+    <JumpThrowNote />
+    <h2>A practice routine that works</h2>
+    <ol>
+      <li>
+        <strong>Learn the lineup first.</strong> Find the position, the aim
+        point and the throw type — in RushB each lineup has a screenshot
+        breakdown and a video.
+      </li>
+      <li>
+        <strong>Throw it with the grenade camera on.</strong> Watch where it
+        lands before you even release.
+      </li>
+      <li>
+        <strong>Repeat it with the rethrow key</strong> and check it from the
+        enemy side with noclip.
+      </li>
+      <li>
+        <strong>Clear the smoke and throw it again by hand</strong> until it
+        lands ten times in a row.
+      </li>
+      <li>
+        <strong>Use it in deathmatch or a casual match</strong> before you count
+        on it in Premier or on FACEIT.
+      </li>
+    </ol>
+    <h2>Workshop maps for nade practice</h2>
+    <p>
+      The Steam Workshop has practice maps made for utility.{' '}
+      <strong>Yprac Hub</strong> combines a nade trainer with aim and prefire
+      drills. In <strong>Play → Practice</strong> you can also open the Workshop
+      with the Map Guide filter and download a guide for the map you play; then
+      turn on <em>Use Map Guide</em> before you start.
+    </p>
+    <h2>Practise with friends</h2>
+    <p>
+      On a private server the host — or anyone with RCON access — runs the
+      config, and everyone on the server gets unlimited nades and the grenade
+      camera. Agree on who throws and who watches from the other side: it is the
+      fastest way to learn smokes for a full execute.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading
+    title={'Learn the lineups in RushB'}
+    lead={
+      'The commands make practice fast. RushB tells you what to practise: 2000+ lineups for the competitive maps with position, aim point, throw type and video.'
+    }
+    left={true}
+  />
+  <GrenadeTypes />
+</ContentSection>

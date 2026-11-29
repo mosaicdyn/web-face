@@ -1,0 +1,60 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import GrenadeTypes from '../../sections/lineups/GrenadeTypes.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Why flash lineups matter</h2>
+    <p>
+      A flashbang wins a duel before it starts. The difference between a good
+      and a bad flash is timing and position: it should pop where the enemy is
+      looking, not in front of your own team.
+    </p>
+    <h2>Types of flashes</h2>
+    <ul>
+      <li>
+        <strong>Pop flashes</strong> are thrown over or around a wall so they
+        explode the moment they appear on the enemy’s screen.
+      </li>
+      <li>
+        <strong>Self flashes</strong> let you peek an angle on your own without
+        blinding yourself.
+      </li>
+      <li>
+        <strong>Team flashes</strong> are thrown by a teammate for the player
+        entering the site.
+      </li>
+      <li>
+        <strong>Retake flashes</strong> blind players who hold a planted bomb so
+        CTs can swing together.
+      </li>
+    </ul>
+    <h2>How to use flashes well</h2>
+    <ol>
+      <li>
+        Call the flash before you throw it so teammates turn away or swing on
+        time.
+      </li>
+      <li>Peek right after the pop — the blind lasts only a moment.</li>
+      <li>
+        Bounce flashes off walls and ceilings when the direct angle is visible
+        to the enemy.
+      </li>
+      <li>Practise each lineup offline, then use it in matches.</li>
+    </ol>
+    <h2>Flash lineups in RushB</h2>
+    <p>
+      Flashes in RushB are filtered by map and side and come with the position,
+      aim point and throw type. Learn a flash on its own in{' '}
+      <strong>Single</strong> mode, or open a <strong>Combo</strong> to see
+      which flashes go with which smokes during an execute, so a duo or a full
+      team can use them together.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Other grenade types'} left={true} />
+  <GrenadeTypes exclude={'flashes'} />
+</ContentSection>

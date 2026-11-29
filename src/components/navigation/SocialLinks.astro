@@ -1,0 +1,21 @@
+---
+import { socialLinks } from '../../data/site';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<nav class:list={['social', className]} aria-label="RushB on social media">
+  {socialLinks.map((social) => (
+    <a
+      class="social__link"
+      href={social.url}
+      target="_blank"
+      rel="noopener"
+      aria-label={`RushB on ${social.name}`}
+    >
+      <svg viewBox="0 0 36 36" aria-hidden="true" set:html={social.svg} />
+    </a>
+  ))}
+</nav>

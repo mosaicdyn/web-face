@@ -1,0 +1,39 @@
+---
+import FeatureCard from '../../components/content/FeatureCard.astro';
+import { features } from '../../data/home';
+---
+
+<section class="features" id="features" aria-labelledby="features-title">
+  <img
+    class="bg-word bg-word--features"
+    src="/assets/img/word-features.webp"
+    alt=""
+    width="922"
+    height="165"
+    aria-hidden="true"
+  />
+  <div class="container">
+    <div class="section-head">
+      <h2
+        class="section-title fill-text"
+        id="features-title"
+        data-claim="players"
+      >
+        <span class="fill-text__line">
+          We have already been chosen by more than 100,000+ players
+        </span>
+      </h2>
+      <p class="section-lead">
+        Our platform combines data, visuals, and experience from the competitive
+        scene to help you truly understand CS2. Train smarter, master every map,
+        and bring pro-level thinking into your daily matches.
+      </p>
+    </div>
+
+    <div class="cards">
+      {features.map((feature) => (
+        <FeatureCard {...feature} />
+      ))}
+    </div>
+  </div>
+</section>

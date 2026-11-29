@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+  left?: boolean;
+}
+const { title, lead, left = true } = Astro.props;
+---
+
+<div class:list={['section-head', { 'section-head--left': left }]}>
+  <h2 class="section-title">{title}</h2>
+  {lead && <p class="section-lead">{lead}</p>}
+</div>

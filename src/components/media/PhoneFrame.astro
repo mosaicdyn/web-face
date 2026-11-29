@@ -1,0 +1,20 @@
+---
+import { screenshotUrl, type Screen } from '../../data/screenshots';
+interface Props {
+  screen: Screen;
+  class?: string;
+  lazy?: boolean;
+}
+const { screen, class: className, lazy = false } = Astro.props;
+---
+
+<div class:list={['phone', className]}>
+  <img
+    src={screenshotUrl(screen[0])}
+    alt={screen[1]}
+    width="600"
+    height="1299"
+    loading={lazy ? 'lazy' : 'eager'}
+    decoding="async"
+  />
+</div>

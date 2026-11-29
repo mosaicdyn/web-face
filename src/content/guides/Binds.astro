@@ -1,0 +1,124 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import CodeBlock from '../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>What a bind is</h2>
+    <p>
+      A bind connects a key to a command. Instead of typing in the console every
+      time, you press one key. Binds are used for jumping on the mouse wheel,
+      practice commands, voice and volume, buying and many other things.
+    </p>
+    <h2>How to open the console in CS2</h2>
+    <ol>
+      <li>
+        Go to <strong>Settings → Game</strong> and turn on{' '}
+        <strong>Enable Developer Console (~)</strong>.
+      </li>
+      <li>
+        Press <code>~</code> in the game to open the console.
+      </li>
+      <li>
+        Type a command and press Enter. A bind looks like this:{' '}
+        <code>bind "KEY" "command"</code>.
+      </li>
+    </ol>
+    <h2>Binds that still work in 2026</h2>
+    <p>
+      A bind is allowed on Valve servers when one key does one action. The most
+      popular one is jumping on the mouse wheel:
+    </p>
+    <CodeBlock text={'bind mwheelup +jump\nbind mwheeldown +jump'} />
+    <JumpThrowNote />
+    <h2>Grenade binds: one key for each nade</h2>
+    <p>
+      By default <code>4</code> cycles through your grenades, so in a fight you
+      can pull a flash when you wanted a smoke. Give each grenade its own key
+      instead. One key selects one grenade, so these binds are allowed
+      everywhere. Paste these lines into the console or your autoexec:
+    </p>
+    <CodeBlock
+      text={'bind z "slot7"\nbind x "slot8"\nbind c "slot6"\nbind v "slot10"'}
+    />
+    <p>
+      That puts the flash on <code>Z</code>, the smoke on <code>X</code>, the HE
+      on <code>C</code> and the molotov on <code>V</code>. Use any keys you like
+      — these are the slot commands behind them:
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>Command</th>
+          <th>Selects</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>slot6</code>
+          </td>
+          <td>HE grenade</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot7</code>
+          </td>
+          <td>Flashbang</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot8</code>
+          </td>
+          <td>Smoke grenade</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot9</code>
+          </td>
+          <td>Decoy grenade</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot10</code>
+          </td>
+          <td>Molotov (T) or incendiary grenade (CT)</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>How to throw nades faster</h2>
+    <ul>
+      <li>
+        <strong>Select the nade with its own key</strong> instead of cycling
+        with <code>4</code>.
+      </li>
+      <li>
+        <strong>Pick the throw on the way:</strong> left click for a long throw,
+        right click for a short underhand throw, both buttons for a medium one.
+      </li>
+      <li>
+        <strong>Jump-throws need no bind:</strong> jump and release the grenade
+        at the same moment.
+      </li>
+      <li>
+        <strong>Know the lineup before the round:</strong> the position and aim
+        point are what take time, not the throw itself.
+      </li>
+    </ul>
+    <h2>Practice commands for nades</h2>
+    <p>
+      Infinite grenades, the grenade camera, rethrow and clearing smokes are
+      commands for your own server. We put them all, with a ready config and
+      practice binds, in a separate guide:{' '}
+      <a href="/guides/cs2-practice-commands/">how to practice nades in CS2</a>.
+    </p>
+    <h2>Binds and commands in RushB</h2>
+    <p>
+      The Binds section of the app has ready-made binds and a Console tab with
+      commands you can copy in one tap — no searching through forums and old
+      CS:GO guides.
+    </p>
+  </div>
+</ContentSection>

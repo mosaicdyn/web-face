@@ -1,0 +1,237 @@
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { parse } from 'parse5';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = path.join(root, 'dist');
+const baseline = JSON.parse(
+  await readFile(
+    path.join(root, 'tests/fixtures/baseline-manifest.json'),
+    'utf8',
+  ),
+);
+const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const stable = (value) =>
+  Array.isArray(value)
+    ? value.map(stable)
+    : value && typeof value === 'object'
+      ? Object.fromEntries(
+          Object.entries(value)
+            .sort(([a], [b]) => a.localeCompare(b, 'en'))
+            .map(([key, item]) => [key, stable(item)]),
+        )
+      : value;
+const normalize = (value) => value.replace(/\s+/g, ' ').trim();
+async function walk(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  return (
+    await Promise.all(
+      entries.map((entry) =>
+        entry.isDirectory()
+          ? walk(path.join(directory, entry.name))
+          : [path.join(directory, entry.name)],
+      ),
+    )
+  ).flat();
+}
+function text(node) {
+  return node.nodeName === '#text'
+    ? node.value
+    : (node.childNodes ?? []).map(text).join('');
+}
+function legalText(node) {
+  return node.nodeName === '#text'
+    ? node.value
+    : (node.childNodes ?? []).map(legalText).join(' ');
+}
+function inspect(source) {
+  const document = parse(source);
+  const page = {
+    ids: [],
+    links: [],
+    meta: {},
+    forms: [],
+    title: '',
+    canonical: null,
+    h1: 0,
+    schemas: [],
+    legal: null,
+  };
+  function visit(node) {
+    const attrs = Object.fromEntries(
+      (node.attrs ?? []).map((a) => [a.name, a.value]),
+    );
+    if (attrs.id) page.ids.push(attrs.id);
+    if (node.tagName === 'h1') page.h1++;
+    if (node.tagName === 'title') page.title = text(node);
+    if (node.tagName === 'meta' && (attrs.name || attrs.property))
+      page.meta[attrs.name || attrs.property] = attrs.content;
+    if (node.tagName === 'link' && attrs.rel === 'canonical')
+      page.canonical = attrs.href;
+    if (node.tagName === 'form')
+      page.forms.push({
+        action: attrs.action ?? null,
+        method: (attrs.method ?? 'get').toUpperCase(),
+      });
+    if ('data-legal-copy' in attrs) page.legal = normalize(legalText(node));
+    for (const key of ['href', 'src'])
+      if (attrs[key]) page.links.push(attrs[key]);
+    if (node.tagName === 'script' && attrs.type === 'application/ld+json')
+      page.schemas.push(JSON.parse(text(node)));
+    for (const child of node.childNodes ?? []) visit(child);
+  }
+  visit(document);
+  return page;
+}
+function routePath(file) {
+  const relative = path.relative(output, file).split(path.sep).join('/');
+  return relative === 'index.html'
+    ? '/'
+    : `/${relative.replace(/index\.html$/, '')}`;
+}
+const files = await walk(output);
+const pages = new Map();
+for (const file of files.filter((file) => file.endsWith('.html')))
+  pages.set(routePath(file), inspect(await readFile(file, 'utf8')));
+assert.equal(pages.size, baseline.pages.length, 'Unexpected HTML page count');
+for (const expected of baseline.pages) {
+  const page = pages.get(expected.path);
+  assert.ok(page, `Missing exact route ${expected.path}`);
+  assert.equal(page.h1, 1, `Expected one H1 at ${expected.path}`);
+  assert.equal(
+    new Set(page.ids).size,
+    page.ids.length,
+    `Duplicate IDs at ${expected.path}`,
+  );
+  for (const id of expected.anchors)
+    assert.ok(page.ids.includes(id), `Missing #${id} at ${expected.path}`);
+  // Legacy legal titles are retained in their body. Their new document title adds
+  // a consistent shell; meaningful copy is compared independently below.
+  if (expected.family !== 'legal')
+    assert.equal(page.title, expected.title, `Title drift ${expected.path}`);
+  if (expected.canonical)
+    assert.equal(
+      page.canonical,
+      expected.canonical,
+      `Canonical drift ${expected.path}`,
+    );
+  if (expected.metadata.description)
+    assert.equal(
+      page.meta.description,
+      expected.metadata.description,
+      `Description drift ${expected.path}`,
+    );
+  for (const [key, value] of Object.entries(expected.metadata)) {
+    if (key === 'viewport') continue;
+    assert.equal(
+      page.meta[key],
+      value,
+      `Metadata drift ${key} at ${expected.path}`,
+    );
+  }
+  if (expected.path === '/404.html') assert.equal(page.meta.robots, 'noindex');
+  const schemaHashes = page.schemas.map((value) =>
+    digest(JSON.stringify(stable(value))),
+  );
+  for (const hash of expected.jsonLdSha256)
+    assert.ok(
+      schemaHashes.includes(hash),
+      `Structured-data drift ${expected.path}`,
+    );
+  for (const form of expected.forms)
+    assert.ok(
+      page.forms.some(
+        (candidate) =>
+          candidate.action === form.action && candidate.method === form.method,
+      ),
+      `Form contract drift ${expected.path}`,
+    );
+  if (expected.approvedCopyBaseline)
+    assert.equal(
+      digest(page.legal ?? ''),
+      expected.approvedCopyBaseline.normalizedBodyTextSha256,
+      `Legal copy drift ${expected.path}`,
+    );
+  for (const raw of page.links) {
+    const url = new URL(raw, `https://therushb.com${expected.path}`);
+    if (url.origin !== 'https://therushb.com') continue;
+    let local = path.join(output, decodeURIComponent(url.pathname));
+    let info;
+    try {
+      info = await stat(local);
+    } catch {
+      throw new Error(`Missing local reference ${raw} at ${expected.path}`);
+    }
+    if (info.isDirectory()) local = path.join(local, 'index.html');
+    if (url.hash) {
+      const targetRoute = routePath(local);
+      const target = pages.get(targetRoute);
+      if (target)
+        assert.ok(
+          target.ids.includes(decodeURIComponent(url.hash.slice(1))),
+          `Missing fragment ${raw} at ${expected.path}`,
+        );
+    }
+  }
+}
+for (const file of baseline.protectedFiles)
+  assert.equal(
+    digest(await readFile(path.join(output, file.path))),
+    file.sha256,
+    `Protected file drift ${file.path}`,
+  );
+for (const snapshot of baseline.contentSnapshots) {
+  const name = path.basename(snapshot.path);
+  const family = name === 'lineups_free.json' ? 'lineups' : 'updates';
+  const currentName = name === 'lineups_free.json' ? 'lineups-free.json' : name;
+  assert.equal(
+    digest(await readFile(path.join(root, 'src/data', family, currentName))),
+    snapshot.sha256,
+    `Snapshot drift ${name}`,
+  );
+}
+const externalTargets = new Set(
+  [...pages.values()]
+    .flatMap((page) => page.links)
+    .filter((raw) => /^(?:https?:|mailto:)/.test(raw)),
+);
+for (const url of baseline.nonVideoExternalTargets) {
+  if (
+    url.startsWith('https://fonts.googleapis.com') ||
+    url.startsWith('https://fonts.gstatic.com')
+  )
+    continue;
+  assert.ok(externalTargets.has(url), `External destination removed ${url}`);
+}
+assert.ok(
+  files.some((file) => file.endsWith(`${path.sep}.nojekyll`)),
+  'Missing .nojekyll',
+);
+const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
+const originalSitemap = await readFile(
+  path.join(root, 'tests/fixtures/sitemap.xml'),
+  'utf8',
+);
+const sitemapEntries = (source) =>
+  [...source.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+    .map(([, entry]) => ({
+      loc: entry.match(/<loc>([^<]+)<\/loc>/)?.[1],
+      lastmod: entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? null,
+    }))
+    .sort((a, b) => (a.loc ?? '').localeCompare(b.loc ?? '', 'en'));
+assert.deepEqual(
+  sitemapEntries(sitemap),
+  sitemapEntries(originalSitemap),
+  'Sitemap URL/date drift from the reviewed baseline',
+);
+assert.ok(!sitemap.includes('/404.html'), '404 must not be indexed in sitemap');
+for (const match of sitemap.matchAll(
+  /<loc>https:\/\/therushb\.com([^<]+)<\/loc>/g,
+))
+  assert.ok(pages.has(match[1]), `Unknown sitemap path ${match[1]}`);
+console.log(
+  `Validated ${pages.size} routes, anchors, local references, legal copy, metadata, protected files and data snapshots.`,
+);

@@ -1,0 +1,33 @@
+---
+import PhoneFrame from './PhoneFrame.astro';
+import type { Screen } from '../../data/screenshots';
+interface Props {
+  screens: readonly Screen[];
+  variant?: 'hero';
+  lazy?: boolean;
+}
+const { screens, variant, lazy = false } = Astro.props;
+const roles = ['front', 'left', 'right'] as const;
+const items = screens
+  .slice(0, 3)
+  .map((screen, index) => ({ screen, role: roles[index] }));
+const ordered = [...items.slice(1), ...items.slice(0, 1)];
+---
+
+<div
+  class:list={[
+    'phones',
+    {
+      'phones--hero': variant === 'hero',
+      'phones--single': screens.length === 1,
+    },
+  ]}
+>
+  {ordered.map(({ screen, role }) => (
+    <PhoneFrame
+      screen={screen}
+      class={`phones__item phones__item--${role}`}
+      lazy={lazy}
+    />
+  ))}
+</div>

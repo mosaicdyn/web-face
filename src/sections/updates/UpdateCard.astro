@@ -1,0 +1,31 @@
+---
+import { niceDate, STEAM_NEWS, type CsUpdate } from '../../lib/content/updates';
+interface Props {
+  update: CsUpdate;
+  id: string;
+}
+const { update, id } = Astro.props;
+---
+
+<article class="update" id={id}>
+  <div class="update__meta">
+    <time datetime={update.date}>{niceDate(update.date)}</time>
+    {update.tags.map((tag) => (
+      <span class="lineup__tag">{tag}</span>
+    ))}
+  </div>
+  <h3 class="update__title">{update.title}</h3>
+  <ul class="update__points">
+    {update.points.map((point) => (
+      <li>{point}</li>
+    ))}
+  </ul>
+  {update.matters && (
+    <p class="update__matters">
+      <strong>What it means for you:</strong> {update.matters}
+    </p>
+  )}
+  <a class="update__source" href={`${STEAM_NEWS}${update.gid}`} rel="noopener">
+    Official patch notes on Steam →
+  </a>
+</article>

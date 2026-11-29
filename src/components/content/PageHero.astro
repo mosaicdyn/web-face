@@ -1,0 +1,78 @@
+---
+import type { ContentPage } from '../../data/pages';
+import StoreButtons from '../download/StoreButtons.astro';
+import PhoneStack from '../media/PhoneStack.astro';
+import EloCalculator from '../../sections/tools/EloCalculator.astro';
+interface Props {
+  page: ContentPage;
+}
+const { page } = Astro.props;
+const updated = page.updated
+  ? new Intl.DateTimeFormat('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(`${page.updated}T12:00:00Z`))
+  : '';
+---
+
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="hero__bg" aria-hidden="true">
+    <img src="/assets/img/hero-wall.webp" alt="" width="1440" height="1682" />
+  </div>
+  <div class="container page-hero__grid">
+    <div>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {(page.crumbs ?? []).map(([label, href]) => (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={`/${href.replace(/^\//, '')}`}>{label}</a>
+          </>
+        ))}
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{page.crumb}</span>
+      </nav>
+      <h1 class="page-title" id="page-title" set:html={page.h1} />
+      <p class="page-lead" set:html={page.lead} />
+      {page.updated && (
+        <p class="page-meta">
+          Updated <time datetime={page.updated}>{updated}</time> · by the RushB
+          team
+        </p>
+      )}
+      <div class="page-cta">
+        <StoreButtons />
+        <div class="qr-mini">
+          <img
+            src="/assets/img/qr-download.svg"
+            alt="QR code to download RushB"
+            width="72"
+            height="72"
+          />
+          <span>
+            Scan to get
+            <br />
+            RushB on your phone
+          </span>
+        </div>
+      </div>
+      {page.stats?.length && (
+        <div class="stat-line">
+          {page.stats.map(([value, label]) => (
+            <div>
+              <strong set:html={value} />
+              {label}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+    {page.bodyKey === 'calculator' ? (
+      <EloCalculator />
+    ) : (
+      page.screens && <PhoneStack screens={page.screens} />
+    )}
+  </div>
+</section>
