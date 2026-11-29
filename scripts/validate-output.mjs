@@ -13,6 +13,10 @@ const baseline = JSON.parse(
     'utf8',
   ),
 );
+const approvedQr = JSON.parse(
+  await readFile(path.join(root, 'src/data/download-qr.json'), 'utf8'),
+);
+assert.equal(approvedQr.publicPath, '/assets/img/qr-download.svg');
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const stable = (value) =>
   Array.isArray(value)
@@ -177,12 +181,20 @@ for (const expected of baseline.pages) {
     }
   }
 }
-for (const file of baseline.protectedFiles)
+for (const file of baseline.protectedFiles) {
+  const isApprovedQr = file.path === approvedQr.publicPath;
+  if (isApprovedQr)
+    assert.equal(
+      file.sha256,
+      approvedQr.baselineAssetSha256,
+      'Unexpected QR baseline',
+    );
   assert.equal(
     digest(await readFile(path.join(output, file.path))),
-    file.sha256,
+    isApprovedQr ? approvedQr.assetSha256 : file.sha256,
     `Protected file drift ${file.path}`,
   );
+}
 for (const snapshot of baseline.contentSnapshots) {
   const name = path.basename(snapshot.path);
   const family = name === 'lineups_free.json' ? 'lineups' : 'updates';

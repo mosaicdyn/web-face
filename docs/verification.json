@@ -2,7 +2,7 @@
   "date": "2026-11-29",
   "baseRevision": "e3b60d1edce587a53a07e861c47f5dae08071d06",
   "node": "v22.23.4",
-  "artifactSha256": "dd42ee72ffc95377c43ae1ddde89df5ca4cd8a005176c6e95d5bfca8904fb69d",
+  "artifactSha256": "5c4b1210aab78927181e504ce6dec9f8910190bc062df082a676a572c1c9ed1f",
   "artifactFiles": 98,
   "checks": {
     "unit": {
@@ -513,7 +513,7 @@
     "Production HTTP headers/404 and physical devices not verified; no deployment",
     "Local transfer figures do not establish complete cross-origin or field network performance"
   ],
-  "fullSuiteArtifactSha256": "dd42ee72ffc95377c43ae1ddde89df5ca4cd8a005176c6e95d5bfca8904fb69d",
+  "fullSuiteArtifactSha256": "5c4b1210aab78927181e504ce6dec9f8910190bc062df082a676a572c1c9ed1f",
   "performanceArtifactSha256": "0a634b8194e3b29b24d0c92a52176c52bfe76e78a6a44d3722aef2fec4eb012f",
   "followUp": {
     "scope": "Footer lamp dark lead-in regression",
@@ -558,5 +558,26 @@
     "finding": "Linux WebKit/axe reported inherited technique text as default black/16px; the log does not establish whether painting or computed-style inspection differed",
     "fix": "Explicit component-owned technique color and font size, guarded before the unmodified axe scan",
     "localVerification": "Full 111-case suite, output contracts and clean-directory build/parity passed; effective Linux status belongs to the PR checks"
+  },
+  "previousFullSuiteArtifactSha256": "dd42ee72ffc95377c43ae1ddde89df5ca4cd8a005176c6e95d5bfca8904fb69d",
+  "ownerDesignCorrection": {
+    "removedControls": [
+      "players animation toggle",
+      "decorative web-app ribbon animation toggle"
+    ],
+    "preserved": [
+      "hover/focus pause",
+      "reduced-motion preference changes",
+      "native player-row scrolling",
+      "offscreen suspension"
+    ],
+    "qr": {
+      "destination": "https://q.me-qr.com/00i23ocl",
+      "placements": 48,
+      "pages": 25,
+      "decodedSvgSizes": [62, 72, 112, 128, 132, 192, 220, 370],
+      "baselineException": "src/data/download-qr.json",
+      "trackingUrlOpened": false
+    }
   }
 }

@@ -406,24 +406,24 @@ test('lineup media loads only on action and exposes recoverable errors with clea
   await expect(first).toBeFocused();
 });
 
-test('continuous animation can pause and follows a changing reduced-motion preference', async ({
+test('continuous animation follows reduced motion without added control buttons', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   const section = page.locator('.trusted');
-  const control = section.locator('[data-motion-toggle]');
   const track = section.locator('.marquee__track').first();
-  await control.scrollIntoViewIfNeeded();
-  await expect(control).toHaveAccessibleName('Pause animation');
-  await control.click();
-  await expect(control).toHaveAttribute('aria-pressed', 'true');
-  await expect(track).toHaveCSS('animation-play-state', 'paused');
-  await control.click();
-  await expect(control).toHaveAttribute('aria-pressed', 'false');
+  await section.locator('.marquee').scrollIntoViewIfNeeded();
+  await expect(
+    page.locator('[data-motion-toggle], .motion-toggle'),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole('button', {
+      name: /pause animation|resume animation|motion reduced/i,
+    }),
+  ).toHaveCount(0);
+  await expect(track).toHaveCSS('animation-play-state', 'running');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(control).toBeDisabled();
-  await expect(control).toHaveAccessibleName('Motion reduced');
   await expect(track).toHaveCSS('animation-play-state', 'paused');
   const clones = section.locator('[data-motion-clone]');
   expect(await clones.count()).toBeGreaterThan(0);
@@ -437,8 +437,7 @@ test('continuous animation can pause and follows a changing reduced-motion prefe
     ),
   ).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(control).toBeEnabled();
-  await expect(control).toHaveAttribute('aria-pressed', 'false');
+  await expect(track).toHaveCSS('animation-play-state', 'running');
 });
 
 test('player rows pause for hover and keyboard focus and remain scrollable with reduced motion', async ({
