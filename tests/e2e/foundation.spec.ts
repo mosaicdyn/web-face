@@ -84,6 +84,11 @@ for (const route of [
   }) => {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
+    if (route === '/lineups/mirage/') {
+      const technique = page.locator('.lineup__technique').first();
+      await expect(technique).toHaveCSS('font-size', '14px');
+      await expect(technique).toHaveCSS('color', 'rgba(255, 255, 255, 0.7)');
+    }
     const result = await new AxeBuilder({ page }).analyze();
     const serious = result.violations.filter((violation) =>
       ['critical', 'serious'].includes(violation.impact ?? ''),

@@ -17,7 +17,7 @@ const { card } = Astro.props;
   <ul class="lineup__throws">
     {card.throws.map((item) => (
       <li>
-        <span>{item.technique}</span>
+        <span class="lineup__technique">{item.technique}</span>
         <a
           class="lineup__play"
           href={item.url}
