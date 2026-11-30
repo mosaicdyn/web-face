@@ -1,0 +1,18 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<div class="code-block">
+  <button class="code-block__copy" type="button" hidden>
+    Copy
+  </button>
+  <pre tabindex="0"><code>{text}</code></pre>
+  <span class="sr-only" role="status" data-copy-status></span>
+</div>
+<script>
+  import { initClipboard } from '../../scripts/clipboard';
+  initClipboard();
+</script>

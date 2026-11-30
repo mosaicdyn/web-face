@@ -1,0 +1,114 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+import GrenadeTypes from '../../sections/lineups/GrenadeTypes.astro';
+import ModeCards from '../../sections/lineups/ModeCards.astro';
+import MapLinks from '../../sections/lineups/MapLinks.astro';
+import CodeBlock from '../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection>
+  <SectionHeading
+    title={'Pick a grenade type'}
+    lead={
+      'Every lineup in RushB is sorted by map, grenade type and side, so you find the throw you need in a few taps.'
+    }
+    left={true}
+  />
+  <GrenadeTypes />
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading
+    title={'Single and combo nades'}
+    lead={
+      'Every map in RushB has two modes. Switch between them at the top of the map screen.'
+    }
+    left={true}
+  />
+  <ModeCards
+    items={[
+      {
+        kicker: 'Single',
+        title: 'One grenade, one lineup',
+        img: [
+          'screen-nades-single.webp',
+          'RushB app: Single mode on the Mirage radar with lineups from one spot',
+        ],
+        text: 'Tap a grenade on the radar to see its throw: where to stand, where to aim and how to throw it — for example running with a left click. A screenshot breakdown starts from the start position, and a video shows the full throw.',
+      },
+      {
+        kicker: 'Combo',
+        title: 'A set of grenades that work together',
+        img: [
+          'screen-nades-combo.webp',
+          'RushB app: Combo mode on the Mirage radar with grenade and player icons',
+        ],
+        text: 'A combo groups the nades for one play — for example two smokes, a flash and an HE for a B site take. Tap any grenade or player on the radar to open the combo and see every nade in it.',
+      },
+    ]}
+  />
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'How a lineup works in RushB'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: 'Choose the map',
+        text: 'Open a map and pick Single for one throw or Combo for a set of nades.',
+      },
+      {
+        title: 'Filter the nades',
+        text: 'Show the grenade type you need, or filter by retakes, insta smokes and one-way smokes.',
+      },
+      {
+        title: 'Tap the landing spot',
+        text: 'The radar shows where each grenade lands. Tap a spot to see every way to get there.',
+      },
+      {
+        title: 'Copy the throw',
+        text: 'Follow the position, aim point and throw type, check the screenshot breakdown and watch the video.',
+      },
+    ]}
+    columns={4}
+    numbered={true}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2 id="maps">Lineups for the competitive map pool</h2>
+    <p>
+      Valve’s Active Duty pool is the set of maps used in Premier and at Majors.
+      Since July 2026 it is these seven maps — open one to see its free lineups
+      with video:
+    </p>
+  </div>
+  <MapLinks />
+  <div class="prose">
+    <p class="prose-spaced">
+      RushB has a database of 2000+ lineups across the competitive maps — from
+      the standard smokes every team uses to pro-level utility. Single nades,
+      combos and several throws from the same spot are all filtered by map and
+      situation.
+    </p>
+    <h2>How to practise nades faster</h2>
+    <p>
+      Learn a lineup in a private match before you use it in Premier or on
+      FACEIT. Start an offline game, open the console and paste this practice
+      config:
+    </p>
+    <CodeBlock
+      text={
+        'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_prac_trailtime 8\nmp_buy_anywhere 1\nmp_buytime 9999\nmp_freezetime 0\nmp_roundtime_defuse 60\nmp_warmup_end\nbind n sv_rethrow_last_grenade'
+      }
+    />
+    <p>
+      Now you have unlimited grenades, a camera that shows where each throw will
+      land, and <code>N</code> repeats your last grenade without walking back to
+      the spot. Every command, the binds and a practice routine are in our guide{' '}
+      <a href="/guides/cs2-practice-commands/">how to practice nades in CS2</a>.
+    </p>
+    <JumpThrowNote />
+  </div>
+</ContentSection>

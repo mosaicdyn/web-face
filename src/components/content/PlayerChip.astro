@@ -1,0 +1,19 @@
+---
+interface Props {
+  name: string;
+  elo: string;
+}
+const { name, elo } = Astro.props;
+---
+
+<li class="chip">
+  <img
+    src="/assets/img/faceit-level.webp"
+    alt=""
+    width="30"
+    height="36"
+    loading="lazy"
+  />
+  <span class="chip__name">{name}</span>
+  <span class="chip__elo">{elo}</span>
+</li>

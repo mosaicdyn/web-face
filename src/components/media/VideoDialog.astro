@@ -1,0 +1,34 @@
+<dialog
+  class="video-dialog"
+  id="lineup-video"
+  aria-labelledby="lineup-video-title"
+>
+  <div class="video-dialog__bar">
+    <p class="video-dialog__title" id="lineup-video-title">
+      Lineup video
+    </p>
+    <button
+      class="video-dialog__close"
+      type="button"
+      data-close
+      aria-label="Close video"
+      autofocus
+    >
+      ×
+    </button>
+  </div>
+  <video
+    controls
+    playsinline
+    preload="none"
+    aria-label="Lineup demonstration"
+  ></video>
+  <p class="video-dialog__error" role="status" hidden>
+    The video could not play. <a data-video-fallback>Open the video file</a>, or
+    close this dialog and try another throw.
+  </p>
+</dialog>
+<script>
+  import { initVideoDialogs } from '../../scripts/video-dialog';
+  initVideoDialogs();
+</script>

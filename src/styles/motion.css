@@ -1,0 +1,43 @@
+/* ---------- Decorative dots (twinkle) ---------- */
+.dots {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+.dots::before,
+.dots::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+.dots::before {
+  box-shadow:
+    305px 239px 0 0 rgba(255, 255, 255, 0.5),
+    139px 169px 0 0 rgba(255, 255, 255, 0.4),
+    389px 184px 0 0 rgba(255, 255, 255, 0.55),
+    355px 154px 0 0 rgba(255, 255, 255, 0.35),
+    360px 62px 0 0 rgba(255, 255, 255, 0.5);
+}
+.dots::after {
+  animation-delay: 1.6s;
+  box-shadow:
+    315px 0 0 0 rgba(255, 255, 255, 0.45),
+    160px 8px 0 0 rgba(255, 255, 255, 0.4),
+    85px 66px 0 0 rgba(255, 255, 255, 0.5),
+    0 134px 0 0 rgba(255, 255, 255, 0.35),
+    77px 237px 0 0 rgba(255, 255, 255, 0.45);
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}

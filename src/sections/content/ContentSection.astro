@@ -1,0 +1,12 @@
+---
+interface Props {
+  tight?: boolean;
+}
+const { tight = false } = Astro.props;
+---
+
+<section class:list={['page-section', { 'page-section--tight': tight }]}>
+  <div class="container">
+    <slot />
+  </div>
+</section>

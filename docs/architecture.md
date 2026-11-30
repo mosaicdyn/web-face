@@ -1,0 +1,47 @@
+# Static website architecture
+
+## Decision
+
+The 2026-11-29 refactor adopts Astro **7.4.13**, TypeScript **5.9.3**, Node **22.23.4**, npm and ordinary CSS. Exact packages are locked. Astro 6 was evaluated against the existing runtime, then rejected after npm audit exposed unpatched advisories. The selected tree passed npm audit with zero findings. No client framework, server runtime, state library, CSS framework, animation package, CMS or production API was added.
+
+Astro generates complete static HTML. TypeScript validates content and renders initial calculator output at build time; small modules enhance browser interactions. There is one authored source pipeline; root files are a generated publishing snapshot, not another editing surface.
+
+## Dependency direction
+
+```text
+pages → layouts / sections → reusable components
+                         ↘ typed data / pure lib
+browser scripts → pure domain lib
+styles → tokens + component/page declarations
+grouped assets → compatibility manifest / Vite font imports
+```
+
+Layouts own the document shell and shared metadata/navigation. Routes choose the page family and content. `PageBody` explicitly dispatches known content keys. Long prose is semantic Astro markup rather than HTML strings in a page registry. Reviewed short rich text is limited to authored headings/FAQs/stat values and social SVG paths; it is never populated from untrusted runtime data. JSON-LD serialization escapes HTML delimiters.
+
+Content validation rejects unknown slugs, duplicate routes, invalid dates, unreviewed media origins/path traversal, incorrect enums and mismatched counts. Public lineup rows remain free-only; paid totals are counts. Live ingestion is outside this change.
+
+## Domain and browser behavior
+
+`lib/elo` owns formula, levels, limits and formatting for both static and browser results. Errors are visible; configured gains/losses determine the actual break-even threshold.
+
+Enhancements initialize only their own DOM and expose readiness markers. Navigation, links, forms, FAQ and content remain usable without scripts. Contact uses native constraints, accessible feedback, one in-flight request, timeout/retry and input preservation. Browser testing caught and fixed a WebKit-specific cancellation: rewriting identical submit text during field blur/change can cancel a click between pointerdown/up; state updates now avoid redundant DOM writes. Clipboard/video retain manual/link fallbacks. Player rows pause on hover or keyboard focus; continuous motion follows reduced-motion changes and avoids offscreen work. Visible animation-control buttons were removed at the owner’s request.
+
+## Assets and composition
+
+Artwork is grouped in `src/assets`: brand, icons, screenshots, features, decorations, download and scenes. `src/data/assets.json` maps these to existing public paths. `prepare-assets` generates ignored `public/assets` before dev/build. Fonts use relative CSS imports and Vite hashes; OFL notices are shipped separately. The owner-approved download QR uses one shared SVG at its existing public URL; `src/data/download-qr.json` records the supplied image hash, decoded destination and approved asset hash. The historical compatibility baseline remains unchanged.
+
+Screenshots remain raster within independently styled DOM frames/stacks. Hero backgrounds, character, devices, lights, glows and content are separate layers. The footer preserves original artwork outside a narrowly clipped clean texture repair; the paragraph is live HTML. See the provenance notes for this bounded inpainting treatment.
+
+Existing CSS was organized by component/page family to retain the design. Cross-component breakpoints live in `responsive.css`; progressive readiness, readability and reflow fixes live in `enhancements.css`. New styling belongs to its owning family.
+
+## Exact output and publishing
+
+Directory output preserves `/feature/index.html`. Seven historical contact/legal `.html` entry points would become `.html/index.html`; `finalize-output` converts only this explicit whitelist into literal files. Validation requires the exact original 33 routes/anchors and metadata. `404.html` stays noindex and is absent from the sitemap. Sitemap inclusion/dates are editorial data, never the current build time.
+
+`dist` is the canonical deployable artifact. `stage-pages` mirrors only allowed generated files into the root for compatibility with the former static layout. Its manifest scopes stale-file removal. It performs no Git or remote actions. `check:pages` proves root/dist parity; source, dependencies and tests never enter `dist`.
+
+GitHub Pages settings were verified read-only on 2026-11-29: legacy publishing from `main` at `/`, custom domain `therushb.com`, HTTPS enforced. The generated root snapshot preserves that delivery layout. A feature-branch push runs validation; merging its PR into `main` can publish the website. No hosting settings were changed. Rollback restores the previous generated artifact through a reviewed revert; there are no database/API migrations. Production HTTP headers and 404 behavior still require a post-release check.
+
+## Verification boundary
+
+`validate` checks formatting, Astro/TypeScript, domain/content tests and build/output contracts. E2E runs Chromium, Firefox and WebKit against the static artifact with intercepted external writes/media/store navigation. Axe and viewport/reflow checks complement manual visual review. Desktop WebKit is not proof of real-device coverage or production performance. Actual results and gaps belong in `docs/verification.md` and OpenSpec tasks.

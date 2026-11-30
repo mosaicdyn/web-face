@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+test-results
+playwright-report
+tests/fixtures/baseline-manifest.json
+src/data/lineups/lineups-free.json
+src/data/updates/updates.json
+public
+package-lock.json

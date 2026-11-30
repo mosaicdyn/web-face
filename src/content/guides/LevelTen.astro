@@ -1,0 +1,141 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+import ClimbTable from '../../sections/content/ClimbTable.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Level 10 in numbers</h2>
+    <p>
+      Level 10 starts at <strong>2,001 Elo</strong>. The Elo you need is 2,001
+      minus your Elo, and at about 25 Elo per even match that is your gap
+      divided by 25 in <em>net</em> wins — wins minus losses. From 1,500 Elo
+      that is 21 more wins than losses.
+    </p>
+    <p>
+      How many matches that takes depends on one number: your win rate. Matches
+      to Level 10 at 25 Elo per win and per loss:
+    </p>
+    <ClimbTable />
+    <p>
+      Put in your own Elo and win rate in the{' '}
+      <a href="/tools/faceit-elo-calculator/">FACEIT Elo calculator</a>.
+    </p>
+    <h2>Your win rate is the whole game</h2>
+    <p>
+      The table says it plainly: going from 52% to 55% cuts the road by more
+      than half, and 60% halves it again. Elo follows wins, not frags — for
+      Levels 1–9 FACEIT adds only a small amount for individual impact. So the
+      question is not “how do I get more kills” but “what makes my team win one
+      more round in ten”. Most of that is preparation, not aim.
+    </p>
+    <h2>Season 10 starts on December 9</h2>
+    <p>
+      FACEIT Season 10 starts on December 9, 2026, and Season 9 ends the day
+      before. The new season opens with a soft Elo reset — the higher your Elo,
+      the more it moves — and 10 placement matches, parties included. During
+      placements your Elo moves more than usual and your level stays hidden
+      until you finish all ten. Staying active before the end of the season
+      keeps the adjustment smaller, and strong placements can start you higher.
+    </p>
+    <h2>Habits that raise your win rate</h2>
+    <ol>
+      <li>
+        <strong>Pick two or three maps and learn them.</strong> Knowing the
+        standard smokes, flashes and molotovs on your maps wins rounds before
+        the first duel. Start with our free{' '}
+        <a href="/lineups/mirage/">Mirage</a>,{' '}
+        <a href="/lineups/inferno/">Inferno</a> and{' '}
+        <a href="/lineups/dust2/">Dust 2</a> lineups.
+      </li>
+      <li>
+        <strong>Throw the utility your team needs.</strong> Five people with no
+        nades lose to two players with a plan. Learn two executes and one retake
+        per site.
+      </li>
+      <li>
+        <strong>Queue with a friend and set up together.</strong> A duo with
+        fixed crossfires is the most common FACEIT situation — see our{' '}
+        <a href="/setups/">solo and duo setups</a>.
+      </li>
+      <li>
+        <strong>Have a plan for every round type.</strong> Pistol, eco, force
+        and full buy each need a default; <a href="/tactics/">tactics</a> by
+        round type help here.
+      </li>
+      <li>
+        <strong>Review your losses, not your wins.</strong> One demo a day of a
+        lost match shows the same few mistakes again and again. You can ask the{' '}
+        <a href="/ai-coach/">AI coach</a> what to look for.
+      </li>
+      <li>
+        <strong>Don’t leave and don’t tilt-queue.</strong> A leaver gets only
+        half the Elo even if the team wins. After two losses in a row, take a
+        break before the next match.
+      </li>
+    </ol>
+    <h2>How long does it really take?</h2>
+    <p>
+      At three matches a day, a 55% player starting from 1,200 Elo needs about
+      321 matches — roughly three and a half months. At 60% it is about 161
+      matches, under two months. Every point of win rate you add by preparing
+      better is worth more than any number of matches played on autopilot.
+    </p>
+    <p class="sources">
+      Sources: FACEIT Support —{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/10525200579740-FACEIT-CS2-Elo-and-skill-level"
+        rel="noopener"
+      >
+        FACEIT CS2 Elo and skill levels
+      </a>
+      ,{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/14211743579036-Improved-Elo-Formula-FAQ"
+        rel="noopener"
+      >
+        Improved Elo Formula FAQ
+      </a>
+      ,{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/28898322786076"
+        rel="noopener"
+      >
+        Season 9 soft reset
+      </a>
+      ; Season 10 dates as announced by FACEIT.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Tools for the climb'} left={true} />
+  <TileGrid
+    items={[
+      {
+        kicker: 'Tool',
+        title: 'FACEIT Elo calculator',
+        text: 'Your level, the Elo to the next one and how many matches it takes at your win rate.',
+        href: '/tools/faceit-elo-calculator/',
+        more: 'Open',
+      },
+      {
+        kicker: 'Nades',
+        title: 'Free lineups by map',
+        text: 'Smokes, flashes, molotovs and HE grenades with video for the seven competitive maps.',
+        href: '/lineups/#maps',
+        more: 'Open',
+      },
+      {
+        kicker: 'Practice',
+        title: 'How to practice nades',
+        text: 'Unlimited grenades, the grenade camera and a rethrow key — set up in two minutes.',
+        href: '/guides/cs2-practice-commands/',
+        more: 'Read',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>

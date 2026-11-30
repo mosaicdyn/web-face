@@ -1,0 +1,39 @@
+/** Authored content may contain the small, reviewed HTML fragments already used by the site. */
+export const BODY_KEYS = [
+  'lineups',
+  'smokes',
+  'flashes',
+  'he-grenades',
+  'molotovs',
+  'map',
+  'tactics',
+  'setups',
+  'ai-coach',
+  'binds',
+  'guides',
+  'practice',
+  'level10',
+  'calculator',
+  'updates',
+  'faq',
+  'about',
+] as const;
+export type BodyKey = (typeof BODY_KEYS)[number];
+
+export interface ContentPage {
+  slug: string;
+  nav: string;
+  title: string;
+  description: string;
+  crumb: string;
+  crumbs?: [string, string][];
+  h1: string;
+  lead: string;
+  stats?: [string, string][];
+  screens?: [string, string][];
+  updated?: string;
+  article?: boolean;
+  faq?: [string, string][];
+  faq_title?: string;
+  bodyKey: BodyKey;
+}

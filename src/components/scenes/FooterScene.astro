@@ -1,0 +1,54 @@
+---
+import { site } from '../../data/site';
+import SocialLinks from '../navigation/SocialLinks.astro';
+import StoreButtons from '../download/StoreButtons.astro';
+---
+
+<div class="footer-scene" id="footer-scene">
+  <img
+    class="footer-scene__img footer-scene__img--1"
+    src="/assets/img/footer-1.webp"
+    alt=""
+    width="1440"
+    height="1049"
+    loading="lazy"
+    aria-hidden="true"
+  />
+  <img
+    class="footer-scene__img footer-scene__img--2"
+    src="/assets/img/footer-2.webp"
+    alt=""
+    width="1440"
+    height="1049"
+    loading="lazy"
+    aria-hidden="true"
+  />
+  <img
+    class="footer-scene__img footer-scene__img--3"
+    src="/assets/img/footer-3.webp"
+    alt="RushB graffiti logo on a wall lit by a lamp"
+    width="1440"
+    height="1049"
+    loading="lazy"
+  />
+  <img
+    class="footer-scene__img footer-scene__repair"
+    src="/assets/img/footer-lit-clean.webp"
+    alt=""
+    width="1470"
+    height="1070"
+    loading="lazy"
+    aria-hidden="true"
+  />
+  <p class="footer-scene__text">{site.description}</p>
+  <SocialLinks class="social--scene" />
+</div>
+<script>
+  import { initFooterLamp } from '../../scripts/motion/footer-lamp';
+  initFooterLamp();
+</script>
+<div class="footer-mobile">
+  <p class="footer-mobile__text">{site.description}</p>
+  <SocialLinks class="social--mobile" />
+  <StoreButtons class="store-buttons--footer" />
+</div>

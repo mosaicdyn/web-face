@@ -1,0 +1,32 @@
+---
+import type { LineupCard } from '../../lib/content/lineups';
+interface Props {
+  card: LineupCard;
+}
+const { card } = Astro.props;
+---
+
+<article class="lineup">
+  <div class="lineup__head">
+    <span class="lineup__kicker">{card.typeLabel}</span>
+    {card.tags.map((tag) => (
+      <span class="lineup__tag">{tag}</span>
+    ))}
+  </div>
+  <h4 class="lineup__title">{card.title}</h4>
+  <ul class="lineup__throws">
+    {card.throws.map((item) => (
+      <li>
+        <span class="lineup__technique">{item.technique}</span>
+        <a
+          class="lineup__play"
+          href={item.url}
+          data-video={item.url}
+          data-title={card.title}
+        >
+          <span aria-hidden="true">▶</span> {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</article>

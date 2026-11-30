@@ -1,0 +1,60 @@
+/* ---------- Numbers ---------- */
+.numbers {
+  position: relative;
+  overflow: hidden;
+  padding: 180px 0 90px;
+}
+.bg-word--numbers {
+  top: 6px;
+  width: 950px;
+}
+.numbers__grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.numbers__grid::before,
+.numbers__grid::after {
+  content: none;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  text-align: center;
+}
+.stat + .stat {
+  position: relative;
+}
+.stat__value {
+  font-family: var(--font-display);
+  font-size: 98px;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  padding-top: 6px;
+}
+.stat__text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+}
+.numbers__grid > .stat:nth-child(1) {
+  grid-column: 1;
+}
+.numbers__grid > .stat:nth-child(2) {
+  grid-column: 3;
+}
+.numbers__grid > .stat:nth-child(3) {
+  grid-column: 5;
+}
+.numbers__grid > .stat:nth-child(2)::before,
+.numbers__grid > .stat:nth-child(3)::before {
+  content: '';
+  position: absolute;
+  left: -41px;
+  top: 0;
+  width: 1px;
+  height: 92px;
+  background: rgba(255, 255, 255, 0.12);
+}

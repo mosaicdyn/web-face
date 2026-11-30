@@ -1,0 +1,16 @@
+---
+import SiteLayout from './SiteLayout.astro';
+interface Props {
+  title: string;
+  description?: string;
+  path: string;
+  noindex?: boolean;
+  ogTitle?: string;
+  ogDescription?: string;
+}
+const props = Astro.props;
+---
+
+<SiteLayout {...props} compact footer={false}>
+  <slot />
+</SiteLayout>

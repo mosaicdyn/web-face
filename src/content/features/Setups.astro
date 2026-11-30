@@ -1,0 +1,56 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <SectionHeading title={'Three ways to play a round'} left={true} />
+  <TileGrid
+    items={[
+      {
+        kicker: 'Solo',
+        title: 'Solo play',
+        text: 'Smart positions, off-angles and clutch moves for one player: where to stand, which utility to keep and when to fall back.',
+      },
+      {
+        kicker: 'Duo',
+        title: 'Duo setups',
+        text: 'Crossfires and coordinated utility for two players. Made for the most common FACEIT and Premier situation: you and a friend.',
+      },
+      {
+        kicker: 'Trio',
+        title: 'Triple executes',
+        text: 'Site defenses and executes for three players, with the role of each player and the grenades they throw.',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Why setups matter</h2>
+    <p>
+      A crossfire turns a fair duel into a two-on-one. When two players hold
+      different angles of the same entrance, the enemy can only look at one of
+      them — and the other gets the kill.
+    </p>
+    <h2>How to use a duo setup</h2>
+    <ol>
+      <li>Agree on the setup before the round starts.</li>
+      <li>Take your positions and check that your angles cover each other.</li>
+      <li>
+        Use the utility of the setup to slow the enemy and force them into the
+        crossfire.
+      </li>
+      <li>Trade: if your partner dies, the setup tells you where to swing.</li>
+    </ol>
+    <p>
+      In the app, solo, duo and triple setups are sorted by A site, mid and B
+      site, and each one has a description and a video. Setups use the same
+      grenades as the <a href="/lineups/">lineups</a> section, and for full-team
+      plans see <a href="/tactics/">tactics</a>.
+    </p>
+  </div>
+</ContentSection>

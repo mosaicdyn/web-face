@@ -1,0 +1,137 @@
+---
+import {
+  DEFAULT_INPUT,
+  estimate,
+  formatNumber,
+  INPUT_RULES,
+  LEVELS,
+} from '../../lib/elo';
+const result = estimate(DEFAULT_INPUT);
+const fields = [
+  { key: 'elo' as const, label: 'Your Elo' },
+  { key: 'wr' as const, label: 'Win rate, %' },
+  { key: 'perday' as const, label: 'Matches per day' },
+];
+---
+
+<form class="elo-calc" id="elo-calc" data-elo-calculator>
+  <div class="elo-calc__inputs">
+    {fields.map(({ key, label }, index) => (
+      <>
+        <label class="field">
+          <span class="field__label">{label}</span>
+          <input
+            class="field__input"
+            type="number"
+            name={key}
+            value={DEFAULT_INPUT[key]}
+            min={INPUT_RULES[key].min}
+            max={INPUT_RULES[key].max}
+            step={INPUT_RULES[key].step}
+            inputmode="numeric"
+            required
+            aria-describedby={`elo-${key}-error`}
+          />
+          <span
+            class="field__error"
+            id={`elo-${key}-error`}
+            data-field-error={key}
+          ></span>
+        </label>
+        {index === 0 && (
+          <label class="field">
+            <span class="field__label">Goal</span>
+            <select
+              class="field__input"
+              name="target"
+              aria-describedby="elo-target-error"
+            >
+              {LEVELS.slice(1).map(([level, minimum]) => (
+                <option
+                  value={minimum}
+                  selected={minimum === DEFAULT_INPUT.target}
+                >
+                  Level {level} ({formatNumber(minimum)} Elo)
+                </option>
+              ))}
+            </select>
+            <span
+              class="field__error"
+              id="elo-target-error"
+              data-field-error="target"
+            ></span>
+          </label>
+        )}
+      </>
+    ))}
+    <details class="elo-calc__more">
+      <summary>Elo per win and per loss</summary>
+      <div class="elo-calc__pair">
+        {(['gain', 'loss'] as const).map((key) => (
+          <label class="field">
+            <span class="field__label">
+              {key === 'gain' ? 'Per win' : 'Per loss'}
+            </span>
+            <input
+              class="field__input"
+              type="number"
+              name={key}
+              value={DEFAULT_INPUT[key]}
+              min={INPUT_RULES[key].min}
+              max={INPUT_RULES[key].max}
+              step={INPUT_RULES[key].step}
+              inputmode="numeric"
+              required
+              aria-describedby={`elo-${key}-error`}
+            />
+            <span
+              class="field__error"
+              id={`elo-${key}-error`}
+              data-field-error={key}
+            ></span>
+          </label>
+        ))}
+      </div>
+    </details>
+  </div>
+  <div class="elo-calc__result" aria-live="polite" aria-atomic="true">
+    <div class="elo-stat">
+      <span>Your level</span>
+      <strong data-out="level">{result.level}</strong>
+    </div>
+    <div class="elo-stat">
+      <span>Elo to next level</span>
+      <strong data-out="next">
+        {result.next === null ? '—' : formatNumber(result.next)}
+      </strong>
+    </div>
+    <div class="elo-stat">
+      <span>Elo to your goal</span>
+      <strong data-out="diff">{formatNumber(result.diff)}</strong>
+    </div>
+    <div class="elo-stat">
+      <span>Net wins needed</span>
+      <strong data-out="netwins">{formatNumber(result.netwins)}</strong>
+    </div>
+    <div class="elo-stat elo-stat--main">
+      <span>Matches to your goal</span>
+      <strong data-out="matches">
+        {result.matches === null ? '—' : formatNumber(result.matches)}
+      </strong>
+    </div>
+    <p class="elo-calc__note" data-out="note">
+      {result.note}
+    </p>
+  </div>
+  <p class="sr-only" role="status" data-calculator-errors></p>
+  <noscript>
+    <p class="elo-calc__note">
+      This is an estimate for the default values above. Enable JavaScript to
+      calculate different values.
+    </p>
+  </noscript>
+</form>
+<script>
+  import { initCalculators } from '../../scripts/calculator';
+  initCalculators();
+</script>

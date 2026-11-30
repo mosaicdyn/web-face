@@ -1,0 +1,68 @@
+---
+import { mainNavigation } from '../../data/navigation';
+interface Props {
+  active?: string;
+  compact?: boolean;
+}
+const { active = '', compact = false } = Astro.props;
+---
+
+<header class="site-header" id="top">
+  <a class="site-header__logo" href="/" aria-label="RushB home">
+    <img src="/assets/img/logo.webp" alt="RushB" width="139" height="60" />
+  </a>
+  {!compact && (
+    <>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        {mainNavigation.map(({ label, href }) => (
+          <a
+            class:list={['site-nav__link', { 'is-active': label === active }]}
+            href={href}
+            aria-current={label === active ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <a class="btn btn--soft site-header__cta" href="/download/">
+        Download App
+      </a>
+      <details class="menu-fallback">
+        <summary
+          class="menu-fallback__toggle"
+          role="button"
+          aria-label="Main menu"
+          aria-controls="site-nav-fallback"
+        >
+          <span></span>
+          <span></span>
+        </summary>
+        <nav
+          class="menu-fallback__nav"
+          id="site-nav-fallback"
+          aria-label="Main"
+        >
+          {mainNavigation.map(({ label, href }) => (
+            <a
+              class="site-nav__link"
+              href={href}
+              aria-current={label === active ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </details>
+      <button
+        class="burger"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </>
+  )}
+</header>

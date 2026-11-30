@@ -1,2 +1,9 @@
-__pycache__/
-*.pyc
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+artifacts/
+.DS_Store
+public/assets/
+public/licenses/fonts/

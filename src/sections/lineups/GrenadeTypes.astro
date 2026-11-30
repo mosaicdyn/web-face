@@ -1,0 +1,38 @@
+---
+import TileGrid from '../content/TileGrid.astro';
+
+interface Props {
+  exclude?: string;
+}
+const { exclude } = Astro.props;
+const types = [
+  {
+    slug: 'smokes',
+    kicker: 'Smoke',
+    title: 'Smoke lineups',
+    text: 'Block vision on chokepoints, cut rotations and take sites with one-ways, execute smokes and retake smokes.',
+  },
+  {
+    slug: 'flashes',
+    kicker: 'Flashbang',
+    title: 'Flash lineups',
+    text: 'Pop flashes for entries, flashes for your teammates and safe flashes you can throw without blinding yourself.',
+  },
+  {
+    slug: 'he-grenades',
+    kicker: 'HE grenade',
+    title: 'HE grenade lineups',
+    text: 'Damage stacked defenders, finish low players and open a smoke for a moment with a well-timed HE.',
+  },
+  {
+    slug: 'molotovs',
+    kicker: 'Molotov / Incendiary',
+    title: 'Molotov lineups',
+    text: 'Clear close corners, stop pushes and delay a defuse with molotovs and incendiaries thrown from safe spots.',
+  },
+]
+  .filter((item) => item.slug !== exclude)
+  .map((item) => ({ ...item, href: `/lineups/${item.slug}/`, more: 'Open' }));
+---
+
+<TileGrid items={types} columns={types.length === 4 ? 4 : 3} />

@@ -1,0 +1,170 @@
+[
+  {
+    "source": "brand/apple-touch-icon.png",
+    "public": "img/apple-touch-icon.png"
+  },
+  {
+    "source": "decorations/faceit-level.webp",
+    "public": "img/faceit-level.webp"
+  },
+  {
+    "source": "brand/favicon.png",
+    "public": "img/favicon.png"
+  },
+  {
+    "source": "features/feature-ai.webp",
+    "public": "img/feature-ai.webp"
+  },
+  {
+    "source": "features/feature-nades.webp",
+    "public": "img/feature-nades.webp"
+  },
+  {
+    "source": "features/feature-setups.webp",
+    "public": "img/feature-setups.webp"
+  },
+  {
+    "source": "features/feature-tactics.webp",
+    "public": "img/feature-tactics.webp"
+  },
+  {
+    "source": "scenes/footer/footer-1.webp",
+    "public": "img/footer-1.webp"
+  },
+  {
+    "source": "scenes/footer/footer-2.webp",
+    "public": "img/footer-2.webp"
+  },
+  {
+    "source": "scenes/footer/footer-3.webp",
+    "public": "img/footer-3.webp"
+  },
+  {
+    "source": "scenes/footer/footer-lit-clean.webp",
+    "public": "img/footer-lit-clean.webp"
+  },
+  {
+    "source": "decorations/graffiti-1.webp",
+    "public": "img/graffiti-1.webp"
+  },
+  {
+    "source": "decorations/graffiti-2.webp",
+    "public": "img/graffiti-2.webp"
+  },
+  {
+    "source": "decorations/graffiti-3.webp",
+    "public": "img/graffiti-3.webp"
+  },
+  {
+    "source": "scenes/hero/hero-bg.webp",
+    "public": "img/hero-bg.webp"
+  },
+  {
+    "source": "scenes/hero/hero-character.webp",
+    "public": "img/hero-character.webp"
+  },
+  {
+    "source": "scenes/hero/hero-wall.webp",
+    "public": "img/hero-wall.webp"
+  },
+  {
+    "source": "brand/icon-512.png",
+    "public": "img/icon-512.png"
+  },
+  {
+    "source": "icons/icon-apple.svg",
+    "public": "img/icon-apple.svg"
+  },
+  {
+    "source": "icons/icon-google-play.svg",
+    "public": "img/icon-google-play.svg"
+  },
+  {
+    "source": "icons/icon-star.svg",
+    "public": "img/icon-star.svg"
+  },
+  {
+    "source": "brand/logo.webp",
+    "public": "img/logo.webp"
+  },
+  {
+    "source": "brand/og-image.jpg",
+    "public": "img/og-image.jpg"
+  },
+  {
+    "source": "download/qr-download.svg",
+    "public": "img/qr-download.svg"
+  },
+  {
+    "source": "brand/rooster.webp",
+    "public": "img/rooster.webp"
+  },
+  {
+    "source": "screenshots/screen-ai-coach.webp",
+    "public": "img/screen-ai-coach.webp"
+  },
+  {
+    "source": "screenshots/screen-binds.webp",
+    "public": "img/screen-binds.webp"
+  },
+  {
+    "source": "screenshots/screen-duo.webp",
+    "public": "img/screen-duo.webp"
+  },
+  {
+    "source": "screenshots/screen-lineup-combo.webp",
+    "public": "img/screen-lineup-combo.webp"
+  },
+  {
+    "source": "screenshots/screen-lineup-single.webp",
+    "public": "img/screen-lineup-single.webp"
+  },
+  {
+    "source": "screenshots/screen-nade-filters.webp",
+    "public": "img/screen-nade-filters.webp"
+  },
+  {
+    "source": "screenshots/screen-nades-combo.webp",
+    "public": "img/screen-nades-combo.webp"
+  },
+  {
+    "source": "screenshots/screen-nades-single.webp",
+    "public": "img/screen-nades-single.webp"
+  },
+  {
+    "source": "screenshots/screen-solo-page.webp",
+    "public": "img/screen-solo-page.webp"
+  },
+  {
+    "source": "screenshots/screen-solo.webp",
+    "public": "img/screen-solo.webp"
+  },
+  {
+    "source": "screenshots/screen-tactics-list.webp",
+    "public": "img/screen-tactics-list.webp"
+  },
+  {
+    "source": "screenshots/screen-triple.webp",
+    "public": "img/screen-triple.webp"
+  },
+  {
+    "source": "decorations/webapp-laptop.webp",
+    "public": "img/webapp-laptop.webp"
+  },
+  {
+    "source": "decorations/word-contact.webp",
+    "public": "img/word-contact.webp"
+  },
+  {
+    "source": "decorations/word-features.webp",
+    "public": "img/word-features.webp"
+  },
+  {
+    "source": "decorations/word-numbers.webp",
+    "public": "img/word-numbers.webp"
+  },
+  {
+    "source": "decorations/word-webapp.webp",
+    "public": "img/word-webapp.webp"
+  }
+]

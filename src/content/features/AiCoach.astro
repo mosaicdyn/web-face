@@ -1,0 +1,64 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <SectionHeading title={'Ask anything about CS2'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: '“I’m stuck at FACEIT level 4–6 — how do I reach level 10?”',
+        text: 'Get a plan for your weak spots instead of generic advice.',
+      },
+      {
+        title: '“How do I analyze demos like a pro player?”',
+        text: 'Learn what to look at in your own demos and what to change.',
+      },
+      {
+        title: '“What am I doing wrong? How do I find my mistakes?”',
+        text: 'Describe a round and get an honest breakdown of the decisions.',
+      },
+      {
+        title: '“How do I remove input lag and make shooting smooth?”',
+        text: 'Settings, configs and habits that make your aim feel better.',
+      },
+    ]}
+    columns={2}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>What the AI coach helps with</h2>
+    <ul>
+      <li>
+        <strong>Tactics and setups.</strong> It explains why a tactic works and
+        when to use it.
+      </li>
+      <li>
+        <strong>Decisions.</strong> Rotate or hold, save or retake, peek or wait
+        — talk through the situation.
+      </li>
+      <li>
+        <strong>Your playstyle.</strong> Tell it your role and level, and it
+        adapts the advice to you.
+      </li>
+      <li>
+        <strong>Progress.</strong> Turn a goal like “reach FACEIT level 10” into
+        steps you can practise.
+      </li>
+    </ul>
+    <p>
+      FACEIT level 10 starts at 2001 Elo. The AI coach works next to the{' '}
+      <a href="/lineups/">lineups</a>, <a href="/tactics/">tactics</a> and{' '}
+      <a href="/setups/">setups</a> in the app, so advice turns straight into
+      something you can practise.
+    </p>
+    <p class="note">
+      The AI coach gives advice, not guarantees. Check important settings and
+      lineups in a practice match before you rely on them.
+    </p>
+  </div>
+</ContentSection>

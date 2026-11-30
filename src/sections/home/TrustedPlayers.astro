@@ -1,0 +1,59 @@
+---
+import PlayerChip from '../../components/content/PlayerChip.astro';
+import { playerGroups } from '../../data/home';
+---
+
+<section
+  class="trusted"
+  aria-labelledby="trusted-title"
+  data-claim="faceit-players"
+>
+  <img
+    class="graffiti graffiti--tl"
+    src="/assets/img/graffiti-1.webp"
+    alt=""
+    width="207"
+    height="422"
+    aria-hidden="true"
+    loading="lazy"
+  />
+  <img
+    class="graffiti graffiti--tr"
+    src="/assets/img/graffiti-2.webp"
+    alt=""
+    width="162"
+    height="320"
+    aria-hidden="true"
+    loading="lazy"
+  />
+  <h2 class="section-title trusted__title" id="trusted-title">
+    Trusted by pro FACEIT players who have{' '}
+    <span class="accent">4000+&nbsp;ELO</span>
+  </h2>
+  <div class="marquee" aria-label="Players using RushB">
+    <div
+      class="marquee__row"
+      tabindex="0"
+      role="group"
+      aria-label="FACEIT players, first group"
+    >
+      <ul class="marquee__track">
+        {playerGroups[0].map((player) => (
+          <PlayerChip {...player} />
+        ))}
+      </ul>
+    </div>
+    <div
+      class="marquee__row marquee__row--reverse"
+      tabindex="0"
+      role="group"
+      aria-label="FACEIT players, second group"
+    >
+      <ul class="marquee__track">
+        {playerGroups[1].map((player) => (
+          <PlayerChip {...player} />
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

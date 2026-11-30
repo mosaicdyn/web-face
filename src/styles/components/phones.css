@@ -1,0 +1,94 @@
+/* ---------- Phone fan (hero and inner pages) ---------- */
+.phones {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 540 / 600;
+}
+.phones::before {
+  /* soft accent glow behind the phones */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 90%;
+  height: 70%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(0, 255, 196, 0.28),
+    rgba(0, 255, 196, 0) 65%
+  );
+  filter: blur(30px);
+  z-index: -1;
+}
+/* phone outline frame (from the Figma hero: glass fill + accent gradient stroke) */
+.phone {
+  position: relative;
+  padding: 2.5%;
+  border-radius: 16.5% / 7.8%;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.phone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.7%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 75% 45% at 50% 0%,
+    #00ffc4 0%,
+    rgba(0, 255, 196, 0.45) 55%,
+    rgba(0, 255, 196, 0.16) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phones__item {
+  position: absolute;
+  top: 0;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 99%);
+}
+.phones__item--front {
+  left: 25%;
+  width: 50%;
+  z-index: 3;
+}
+.phones__item--left,
+.phones__item--right {
+  top: 9%;
+  width: 42%;
+  z-index: 1;
+  filter: brightness(0.72);
+}
+.phones__item--left {
+  left: 0;
+  transform: rotate(-7deg);
+  transform-origin: 100% 100%;
+}
+.phones__item--right {
+  right: 0;
+  transform: rotate(7deg);
+  transform-origin: 0 100%;
+}
+.phones--single {
+  aspect-ratio: 300 / 600;
+  max-width: 300px;
+}
+.phones--single .phones__item--front {
+  left: 0;
+  width: 100%;
+}

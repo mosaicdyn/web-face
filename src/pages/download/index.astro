@@ -1,0 +1,46 @@
+---
+import UtilityLayout from '../../layouts/UtilityLayout.astro';
+import StoreButtons from '../../components/download/StoreButtons.astro';
+import '../../styles/pages/download.css';
+---
+
+<UtilityLayout
+  title="Download RushB for iPhone and Android"
+  description="Get RushB, the CS2 companion app with grenade lineups, tactics, setups, binds and an AI coach. Download on the App Store or Google Play."
+  path="/download/"
+  ogTitle="Download RushB — your CS2 companion"
+  ogDescription="Grenade lineups, tactics, setups, binds and an AI coach for CS2."
+>
+  <main class="download" id="main" data-download-page>
+    <div class="hero__bg" aria-hidden="true">
+      <img src="/assets/img/hero-bg.webp" alt="" width="1440" height="1682" />
+    </div>
+    <div class="download__inner">
+      <h1 class="section-title">
+        Get <span class="accent">RushB</span>
+      </h1>
+      <p class="section-lead">
+        Grenade lineups, tactics, solo and duo setups, binds and an AI coach —
+        your CS2 companion for every round.
+      </p>
+      <img
+        class="download__qr"
+        src="/assets/img/qr-download.svg"
+        alt="QR code to download RushB"
+        width="220"
+        height="220"
+      />
+      <p class="download__hint download__hint--qr">
+        Scan with your phone camera
+      </p>
+      <StoreButtons />
+      <p class="download__hint">
+        <a href="/">← Back to therushb.com</a>
+      </p>
+    </div>
+  </main>
+</UtilityLayout>
+<script>
+  import { initDownloadRouting } from '../../scripts/download';
+  initDownloadRouting();
+</script>

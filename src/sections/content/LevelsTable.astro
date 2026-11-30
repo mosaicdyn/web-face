@@ -1,0 +1,32 @@
+---
+import { LEVELS, formatNumber } from '../../lib/elo';
+---
+
+<table class="cmd-table">
+  <thead>
+    <tr>
+      <th scope="col">Level</th>
+      <th scope="col">Elo</th>
+      <th scope="col">Elo in the level</th>
+      <th scope="col">Net wins to pass it at 25 Elo</th>
+    </tr>
+  </thead>
+  <tbody>
+    {LEVELS.map(([level, minimum], index) => {
+      const next = LEVELS[index + 1]?.[1];
+      const span = next ? next - minimum : null;
+      return (
+        <tr>
+          <td>Level {level}</td>
+          <td>
+            {next
+              ? `${formatNumber(minimum)}–${formatNumber(next - 1)}`
+              : `${formatNumber(minimum)}+`}
+          </td>
+          <td>{span ? formatNumber(span) : 'no limit'}</td>
+          <td>{span ? Math.ceil(span / 25) : '—'}</td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>

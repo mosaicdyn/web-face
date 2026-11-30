@@ -1,0 +1,32 @@
+---
+import { DEFAULT_INPUT, estimate, formatNumber, levelOf } from '../../lib/elo';
+const startingElos = [1000, 1200, 1350, 1530, 1750, 1900];
+const winRates = [52, 55, 60];
+---
+
+<table class="cmd-table">
+  <thead>
+    <tr>
+      <th scope="col">Your Elo</th>
+      <th scope="col">Elo to Level 10</th>
+      {winRates.map((rate) => (
+        <th scope="col">{rate}% win rate</th>
+      ))}
+    </tr>
+  </thead>
+  <tbody>
+    {startingElos.map((elo) => (
+      <tr>
+        <td>
+          {formatNumber(elo)} (Level {levelOf(elo)})
+        </td>
+        <td>{formatNumber(DEFAULT_INPUT.target - elo)}</td>
+        {winRates.map((wr) => (
+          <td>
+            {formatNumber(estimate({ ...DEFAULT_INPUT, elo, wr }).matches!)}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>

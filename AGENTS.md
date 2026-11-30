@@ -1,8 +1,11 @@
 # RushB Public Website
 
-Static HTML/CSS for the public domain, contact details and store/legal pages. Start with Git status, `CNAME`, the target HTML and its translations/store variants.
+Astro SSG + TypeScript for the public domain, contact details and store/legal pages. Start with Git status, `src/data/site.ts`, `public/CNAME`, the owning source component and affected legal/store variants. Read `docs/architecture.md` for source ownership.
 
-- Keep changes in the owning page and preserve shared navigation, app URLs and store verification files unless explicitly in scope. Check all affected visitors, viewport sizes and links.
+- Edit authored files in `src` and stable files in `public`; root HTML/assets/`_astro` are generated output. Preserve shared navigation, app URLs, original routes/anchors and store verification files unless explicitly in scope. Check all affected visitors, viewport sizes and links.
 - Track the authoritative legal copy, store variant and approval when terms or privacy text changes. Do not derive policy or change its claims from a design screenshot.
-- Preview locally with `python3 -m http.server --bind 127.0.0.1 8080`; verify affected pages and links in a browser. Check unknown hosting assumptions before treating them as facts.
+- Use Node from `.node-version`, `npm ci`, `npm run validate` and affected `npm run test:e2e` scenarios. Preview source with `npm run dev`; preview exact built `.html`/404 behavior with `npm run build` then `npm run preview`. Refresh root compatibility output with `npm run build:pages`; run `npm run check:pages` before delivery.
+- Keep form/media/store tests intercepted locally; never send test messages to production. Maintain raw public-data provenance and substantive legal text. External endpoints do not grant paid access.
+- Keep browser modules independent and progressive: content and navigation remain usable without JavaScript, animations honor reduced motion. Reuse components/tokens and keep pure domain logic out of DOM code.
+- Check unknown hosting assumptions before treating them as facts. Validation CI does not deploy; verify the remote publishing source before release.
 - Publishing, domain/DNS, external service changes, commits and pushes require explicit authorization.
