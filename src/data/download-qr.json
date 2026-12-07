@@ -1,12 +1,11 @@
 {
-  "approvedAt": "2026-11-29",
-  "destination": "https://q.me-qr.com/00i23ocl",
+  "approvedAt": "2026-12-07",
+  "destination": "https://q.me-qr.com/l/rushb",
   "publicPath": "/assets/img/qr-download.svg",
-  "sourceFilename": "2026-11-29 22.00.02.jpg",
-  "sourceSha256": "95e4a02082ffd1544d5d296ed7f4301d547cb30e3f366a3b9b9db4ecd6fc7da1",
-  "assetSha256": "e1369456c66c59fd88627fb1b8c83f26c9bb4d05660c6849df02d1e52e2c0155",
+  "sourceFilename": "QR Code.svg",
+  "sourceSha256": "d694cc4beac1e240b988d53670503747cd74a91f33085401de8033286cc0bf11",
+  "assetSha256": "d694cc4beac1e240b988d53670503747cd74a91f33085401de8033286cc0bf11",
   "baselineAssetSha256": "05b752f5d74984b2c328e16a7923ce14f7c5dbb0658009996ff6167ff8762f56",
   "modules": 29,
-  "quietZoneModules": 4,
-  "method": "Exact binary grid sampled from the user-supplied image; SVG vector paths with a white quiet zone. No destination change or QR regeneration."
+  "method": "User-supplied SVG copied byte-for-byte. Original artwork and white margins are preserved; existing components retain their white padding. No QR regeneration."
 }

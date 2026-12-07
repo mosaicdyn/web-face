@@ -41,6 +41,14 @@ Build preparation now removes retired generated assets/licenses after validating
 
 The first Linux CI run exposed a WebKit/axe difference for inherited lineup technique labels (110 passed, one accessibility scan failed). Labels now own explicit color/font-size declarations and the scan checks their computed style before running axe. The unchanged accessibility rules remain enabled; the full local 111-case suite and clean-directory build/parity pass for this follow-up. Effective Linux CI results are recorded in the PR checks.
 
-## Owner design correction
+## Owner design correction (2026-11-29)
 
 Both added animation-control buttons and their unused CSS/listeners were removed. Hover/focus pause, reduced-motion scrolling and offscreen suspension remain. The supplied replacement QR decodes to `https://q.me-qr.com/00i23ocl`; its exact 29×29 grid was converted to SVG with a four-module white quiet zone at the shared existing asset URL. Native macOS Vision decoded the source image and SVG rasterizations at 62, 72, 112, 128, 132, 192, 220 and 370 pixels to the same destination. No tracking URL was opened. Source/asset hashes and the narrow protected-file exception are recorded in `src/data/download-qr.json`.
+
+## QR replacement (2026-12-07)
+
+The owner-supplied `QR Code.svg` now replaces the shared download asset byte-for-byte and decodes to `https://q.me-qr.com/l/rushb`. Source, dist and root publishing copies have the same SHA-256 recorded in `src/data/download-qr.json`. Existing component sizing and white padding are retained.
+
+Native macOS Vision decoded SVG rasterizations at 62, 72, 112, 128, 132, 192, 220, 300 and 600 pixels, plus actual built-page QR screenshots from the homepage (128 px), AI Coach hero (72 px), CTA band (132 px) and download page (220 px), to the same destination. Desktop and mobile homepage previews were inspected. No tracking URL was opened.
+
+Formatting, Astro/TypeScript, all 17 unit cases, the 33-route build/output validator and 98-file root/dist parity passed. All nine affected browser cases passed across Chromium, Firefox and WebKit: every baseline route and its local images, the download stay/no-JavaScript variants and intercepted mobile store navigation. The full browser suite remains part of PR CI.
