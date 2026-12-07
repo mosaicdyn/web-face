@@ -28,7 +28,7 @@ Enhancements initialize only their own DOM and expose readiness markers. Navigat
 
 ## Assets and composition
 
-Artwork is grouped in `src/assets`: brand, icons, screenshots, features, decorations, download and scenes. `src/data/assets.json` maps these to existing public paths. `prepare-assets` generates ignored `public/assets` before dev/build. Fonts use relative CSS imports and Vite hashes; OFL notices are shipped separately. The owner-approved download QR uses one shared SVG at its existing public URL; `src/data/download-qr.json` records the supplied image hash, decoded destination and approved asset hash. The historical compatibility baseline remains unchanged.
+Artwork is grouped in `src/assets`: brand, icons, screenshots, features, decorations, download and scenes. `src/data/assets.json` maps these to existing public paths. `prepare-assets` generates ignored `public/assets` before dev/build. Fonts use relative CSS imports and Vite hashes; OFL notices are shipped separately. The owner-approved download QR uses one shared SVG at its existing public URL; `src/data/download-qr.json` records the supplied source-file hash, decoded destination and approved asset hash. The historical compatibility baseline remains unchanged.
 
 Screenshots remain raster within independently styled DOM frames/stacks. Hero backgrounds, character, devices, lights, glows and content are separate layers. The footer preserves original artwork outside a narrowly clipped clean texture repair; the paragraph is live HTML. See the provenance notes for this bounded inpainting treatment.
 
