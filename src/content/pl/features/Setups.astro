@@ -1,0 +1,63 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import { localizedPath } from '../../../i18n/routes';
+---
+
+<ContentSection>
+  <SectionHeading title="Trzy sposoby na rozegranie rundy" left />
+  <TileGrid
+    items={[
+      {
+        kicker: 'Solo',
+        title: 'Gra w pojedynkę',
+        text: 'Przemyślane pozycje, nietypowe kąty i zagrania w clutchu: gdzie stanąć, które granaty zachować i kiedy się wycofać.',
+      },
+      {
+        kicker: 'Duo',
+        title: 'Ustawienia dla dwóch graczy',
+        text: 'Ogień krzyżowy i zgrane granaty dla duetu. Na częstą sytuację w FACEIT i Premier: grasz z jednym znajomym.',
+      },
+      {
+        kicker: 'Trio',
+        title: 'Wejścia w trójkę',
+        text: 'Obrona bombsite’ów i wejścia dla trzech graczy, z opisem ról oraz granatów dla każdego z nich.',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Dlaczego ustawienie ma znaczenie</h2>
+    <p>
+      Ogień krzyżowy zamienia wyrównany pojedynek w przewagę dwóch na jednego.
+      Gdy dwaj gracze pilnują tego samego wejścia z różnych kątów, przeciwnik
+      może patrzeć tylko na jednego z nich — drugi ma okazję go wyeliminować.
+    </p>
+    <h2>Jak zagrać ustawienie w duecie</h2>
+    <ol>
+      <li>Ustalcie plan przed rozpoczęciem rundy.</li>
+      <li>
+        Zajmijcie pozycje i sprawdźcie, czy wzajemnie osłaniacie swoje kąty.
+      </li>
+      <li>
+        Użyjcie granatów z planu, by spowolnić przeciwnika i wprowadzić go w
+        ogień krzyżowy.
+      </li>
+      <li>
+        Grajcie na wymianę: jeśli partner zginie, ustawienie wskaże Ci, skąd
+        wychylić się w odpowiedzi.
+      </li>
+    </ol>
+    <p>
+      W aplikacji ustawienia solo, duo i trio są podzielone na bombsite A,
+      środek i bombsite B. Każde ma opis i film. Wykorzystują te same granaty co
+      sekcja <a href={localizedPath('/lineups/', 'pl')}>rzutów granatów</a>.
+      Plany dla całej drużyny znajdziesz w{' '}
+      <a href={localizedPath('/tactics/', 'pl')}>taktykach</a>.
+    </p>
+  </div>
+</ContentSection>

@@ -1,4 +1,12 @@
 ---
+import {
+  localeFromPath,
+  localizedPath,
+  locales,
+  translatedPath,
+  localeConfig,
+} from '../i18n/routes';
+import { messages } from '../i18n/messages';
 import { site } from '../data/site';
 import { serializeJsonLd } from '../lib/metadata';
 import Header from '../components/navigation/Header.astro';
@@ -32,17 +40,48 @@ const {
   preloadHero = false,
   bodyClass,
 } = Astro.props;
-const canonical = `${site.url}${path}`;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = messages(locale);
+const currentPath = localizedPath(path, locale);
+const canonical = `${site.url}${currentPath}`;
+const alternates = locales.flatMap((language) => {
+  const target = translatedPath(currentPath, language);
+  return target ? [{ language, href: `${site.url}${target}` }] : [];
+});
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.length > 1 && (
+      <>
+        {alternates.map(({ language, href }) => (
+          <link rel="alternate" hreflang={language} href={href} />
+        ))}
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={`${site.url}${translatedPath(currentPath, 'en')}`}
+        />
+      </>
+    )}
+    <meta
+      property="og:locale"
+      content={localeConfig[locale].tag.replace('-', '_')}
+    />
+    {alternates
+      .filter(({ language }) => language !== locale)
+      .map(({ language }) => (
+        <meta
+          property="og:locale:alternate"
+          content={localeConfig[language].tag.replace('-', '_')}
+        />
+      ))}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0e0f13" />
     <meta name="apple-itunes-app" content="app-id=6738445061" />
@@ -68,7 +107,7 @@ const canonical = `${site.url}${path}`;
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">
-      Skip to content
+      {copy.skip}
     </a>
     <Header active={active} compact={compact} />
     <slot />

@@ -1,0 +1,80 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import LevelsTable from '../../../sections/content/LevelsTable.astro';
+import { localizedPath } from '../../../i18n/routes';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Poziomy FACEIT i Elo</h2>
+    <p>
+      FACEIT przypisuje Twojemu Elo poziom od 1 do 10. Poziom 10 nie ma górnego
+      limitu, a 1000 najlepszych graczy na tym poziomie otrzymuje rangę
+      Challenger.
+    </p>
+    <LevelsTable />
+    <h2>Jak działa szacunek</h2>
+    <p>
+      FACEIT nie opublikował dokładnego wzoru. Wiadomo jednak, że zysk lub
+      strata Elo zależą od szans drużyny na zwycięstwo: za pokonanie
+      silniejszego rywala otrzymasz więcej, a za porażkę ze słabszym stracisz
+      więcej. Przy wyrównanych drużynach mecz zmienia wynik o około 25 Elo — to
+      domyślna wartość kalkulatora.
+    </p>
+    <p>
+      Kalkulator operuje więc średnimi. Oczekiwana zmiana Elo na mecz to{' '}
+      <em>
+        odsetek zwycięstw × Elo za wygraną − odsetek porażek × Elo za przegraną
+      </em>
+      . Liczbę brakujących punktów dzielimy przez ten wynik. Przy 55% zwycięstw
+      i zmianie o 25 Elo na mecz daje to średnio 2,5 Elo na mecz. Dlatego awans
+      bywa powolny, a odsetek zwycięstw ma tak duże znaczenie.
+    </p>
+    <h2>Czego kalkulator nie uwzględnia</h2>
+    <ul>
+      <li>
+        <strong>Meczów rozstawiających.</strong> Pierwsze 10 meczów sezonu
+        zmienia Elo bardziej niż zwykle.
+      </li>
+      <li>
+        <strong>Indywidualnego wyniku.</strong> Na poziomach 1–9 FACEIT dolicza
+        niewielką premię lub karę za wpływ na mecz.
+      </li>
+      <li>
+        <strong>Opuszczania meczów.</strong> Jeśli kolega wyjdzie, a drużyna
+        mimo to wygra, pozostali otrzymają zwykłe Elo, a on tylko połowę.
+      </li>
+    </ul>
+    <p>
+      Szukasz planu działania, a nie tylko liczby? Przeczytaj{' '}
+      <a href={localizedPath('/guides/faceit-level-10/', 'pl')}>
+        jak osiągnąć poziom 10 FACEIT
+      </a>
+      .
+    </p>
+    <p class="sources">
+      Źródła: FACEIT Support —{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/10525200579740-FACEIT-CS2-Elo-and-skill-level"
+        rel="noopener"
+      >
+        Elo i poziomy umiejętności w FACEIT CS2
+      </a>
+      ,{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/14211743579036-Improved-Elo-Formula-FAQ"
+        rel="noopener"
+      >
+        Pytania i odpowiedzi o zmienionym wzorze Elo
+      </a>
+      ,{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/28898322786076"
+        rel="noopener"
+      >
+        Częściowy reset w sezonie 9
+      </a>
+      ; daty sezonu 10 zgodnie z zapowiedzią FACEIT.
+    </p>
+  </div>
+</ContentSection>

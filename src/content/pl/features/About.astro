@@ -1,0 +1,78 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import { localizedPath } from '../../../i18n/routes';
+const pl = (path: string) => localizedPath(path, 'pl');
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Dlaczego stworzyliśmy RushB</h2>
+    <p>
+      Większość graczy nie przegrywa przez słabe celowanie. Brakuje im
+      znajomości rzutów granatów, taktyk i ustawień, z których lepsi gracze
+      korzystają w każdej rundzie. Ta wiedza jest rozproszona po setkach filmów
+      i starych wpisów na forach.
+    </p>
+    <p>
+      RushB zbiera ją w jednej aplikacji: rzuty granatów na każdą mapę
+      turniejową, taktyki na różne rodzaje rund, ustawienia solo i w duecie,
+      bindy, komendy konsoli oraz trener AI, który odpowiada na Twoje pytania.
+      Nasz cel jest prosty: pomagać graczom się rozwijać — od pierwszych meczów
+      na FACEIT aż po poziom 10.
+    </p>
+    <h2>Kim jesteśmy</h2>
+    <p>
+      RushB tworzy niewielki zespół graczy Counter-Strike, programistów i
+      projektantów. Wydawcą aplikacji jest Mosaic Dynamics LTD.
+    </p>
+    <h2>Niezależny projekt</h2>
+    <p>
+      RushB nie jest powiązane z Valve, FACEIT ani innymi wydawcami gier.
+      Counter-Strike i CS2 są znakami towarowymi Valve Corporation.
+    </p>
+    <h2>Kontakt</h2>
+    <p>
+      Masz pytanie, propozycję współpracy lub opinię? Napisz na{' '}
+      <a href="mailto:support@therushb.com">support@therushb.com</a> albo
+      skorzystaj z <a href={pl('/#contact')}>formularza kontaktowego</a>.
+      Obserwuj nas na <a href="https://www.tiktok.com/@rushb.guide">TikToku</a>,{' '}
+      <a href="https://www.youtube.com/@rushb_guide">YouTube</a> i{' '}
+      <a href="https://www.instagram.com/rushb.guide/">Instagramie</a>.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title="Co znajdziesz w aplikacji" left />
+  <TileGrid
+    items={[
+      {
+        title: 'Granaty',
+        text: 'Ponad 2000 pojedynczych rzutów i zestawów: granaty dymne, błyskowe, HE i mołotowy.',
+        href: pl('/lineups/'),
+        more: 'Rzuty granatów',
+      },
+      {
+        title: 'Taktyki',
+        text: 'Ponad 100 taktyk na rundy z pełnym zakupem, pistoletowe, eco i force.',
+        href: pl('/tactics/'),
+        more: 'Taktyki',
+      },
+      {
+        title: 'Ustawienia',
+        text: 'Ponad 200 ustawień dla jednego, dwóch lub trzech graczy.',
+        href: pl('/setups/'),
+        more: 'Ustawienia',
+      },
+      {
+        title: 'Trener AI',
+        text: 'Zapytaj o dowolny aspekt swojej gry w CS2.',
+        href: pl('/ai-coach/'),
+        more: 'Trener AI',
+      },
+    ]}
+    columns={4}
+    numbered={false}
+  />
+</ContentSection>

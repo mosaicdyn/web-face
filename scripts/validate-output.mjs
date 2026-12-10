@@ -1,3 +1,11 @@
+import {
+  publishedPaths,
+  routeRegistry,
+  locales,
+  defaultLocale,
+  localeFromPath,
+  englishPath,
+} from '../src/i18n/routes.ts';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { parse } from 'parse5';
@@ -63,13 +71,20 @@ function inspect(source) {
     h1: 0,
     schemas: [],
     legal: null,
+    language: null,
+    commands: [],
+    alternates: [],
   };
   function visit(node) {
     const attrs = Object.fromEntries(
       (node.attrs ?? []).map((a) => [a.name, a.value]),
     );
     if (attrs.id) page.ids.push(attrs.id);
+    if (node.tagName === 'html') page.language = attrs.lang;
+    if (node.tagName === 'link' && attrs.rel === 'alternate' && attrs.hreflang)
+      page.alternates.push({ language: attrs.hreflang, href: attrs.href });
     if (node.tagName === 'h1') page.h1++;
+    if (node.tagName === 'pre') page.commands.push(text(node));
     if (node.tagName === 'title') page.title = text(node);
     if (node.tagName === 'meta' && (attrs.name || attrs.property))
       page.meta[attrs.name || attrs.property] = attrs.content;
@@ -100,7 +115,11 @@ const files = await walk(output);
 const pages = new Map();
 for (const file of files.filter((file) => file.endsWith('.html')))
   pages.set(routePath(file), inspect(await readFile(file, 'utf8')));
-assert.equal(pages.size, baseline.pages.length, 'Unexpected HTML page count');
+assert.deepEqual(
+  [...pages.keys()].sort(),
+  [...publishedPaths].sort(),
+  'Unexpected or missing localized HTML paths',
+);
 for (const expected of baseline.pages) {
   const page = pages.get(expected.path);
   assert.ok(page, `Missing exact route ${expected.path}`);
@@ -159,15 +178,42 @@ for (const expected of baseline.pages) {
       expected.approvedCopyBaseline.normalizedBodyTextSha256,
       `Legal copy drift ${expected.path}`,
     );
+}
+for (const [pagePath, page] of pages) {
+  assert.equal(page.h1, 1, `Expected one H1 at ${pagePath}`);
+  assert.equal(
+    new Set(page.ids).size,
+    page.ids.length,
+    `Duplicate IDs at ${pagePath}`,
+  );
+  assert.equal(
+    page.language,
+    localeFromPath(pagePath),
+    `Wrong document language ${pagePath}`,
+  );
   for (const raw of page.links) {
-    const url = new URL(raw, `https://therushb.com${expected.path}`);
+    const url = new URL(raw, `https://therushb.com${pagePath}`);
     if (url.origin !== 'https://therushb.com') continue;
+    if (
+      localeFromPath(pagePath) !== defaultLocale &&
+      !raw.startsWith('#') &&
+      !raw.startsWith('/_astro/') &&
+      !raw.startsWith('/assets/') &&
+      !raw.startsWith('/licenses/')
+    ) {
+      const route = routeRegistry.find((entry) => entry.id === url.pathname);
+      assert.ok(
+        !route?.paths[localeFromPath(pagePath)] ||
+          route.id === englishPath(pagePath),
+        `Localized page links to English counterpart: ${raw} at ${pagePath}`,
+      );
+    }
     let local = path.join(output, decodeURIComponent(url.pathname));
     let info;
     try {
       info = await stat(local);
     } catch {
-      throw new Error(`Missing local reference ${raw} at ${expected.path}`);
+      throw new Error(`Missing local reference ${raw} at ${pagePath}`);
     }
     if (info.isDirectory()) local = path.join(local, 'index.html');
     if (url.hash) {
@@ -176,9 +222,50 @@ for (const expected of baseline.pages) {
       if (target)
         assert.ok(
           target.ids.includes(decodeURIComponent(url.hash.slice(1))),
-          `Missing fragment ${raw} at ${expected.path}`,
+          `Missing fragment ${raw} at ${pagePath}`,
         );
     }
+  }
+}
+for (const route of routeRegistry.filter(
+  (route) => Object.values(route.paths).filter(Boolean).length > 1,
+)) {
+  const available = locales.filter((locale) => route.paths[locale]);
+  const expectedAlternates = [
+    ...available.map((language) => ({
+      language,
+      href: `https://therushb.com${route.paths[language]}`,
+    })),
+    {
+      language: 'x-default',
+      href: `https://therushb.com${route.paths[defaultLocale]}`,
+    },
+  ];
+  for (const locale of available) {
+    const targetPath = route.paths[locale];
+    const page = pages.get(targetPath);
+    assert.ok(page, `Missing localized page ${targetPath}`);
+    assert.equal(page.canonical, `https://therushb.com${targetPath}`);
+    assert.deepEqual(
+      page.alternates,
+      expectedAlternates,
+      `Broken alternates ${targetPath}`,
+    );
+    if (locale === defaultLocale) continue;
+    const source = baseline.pages.find((page) => page.path === route.id);
+    for (const id of source.anchors)
+      assert.ok(page.ids.includes(id), `Missing #${id} at ${targetPath}`);
+    assert.deepEqual(
+      page.commands,
+      pages.get(route.id).commands,
+      `Command literals changed ${targetPath}`,
+    );
+    assert.notEqual(
+      page.title,
+      source.title,
+      `Untranslated title ${targetPath}`,
+    );
+    assert.ok(page.meta.description, `Missing description ${targetPath}`);
   }
 }
 for (const file of baseline.protectedFiles) {
@@ -234,10 +321,22 @@ const sitemapEntries = (source) =>
       lastmod: entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? null,
     }))
     .sort((a, b) => (a.loc ?? '').localeCompare(b.loc ?? '', 'en'));
+const expectedSitemap = sitemapEntries(originalSitemap)
+  .flatMap((entry) => {
+    const route = routeRegistry.find(
+      (route) => `https://therushb.com${route.id}` === entry.loc,
+    );
+    return locales.flatMap((locale) =>
+      route?.paths[locale]
+        ? [{ ...entry, loc: `https://therushb.com${route.paths[locale]}` }]
+        : [],
+    );
+  })
+  .sort((a, b) => a.loc.localeCompare(b.loc, 'en'));
 assert.deepEqual(
   sitemapEntries(sitemap),
-  sitemapEntries(originalSitemap),
-  'Sitemap URL/date drift from the reviewed baseline',
+  expectedSitemap,
+  'Sitemap availability/date drift from source and locale registry',
 );
 assert.ok(!sitemap.includes('/404.html'), '404 must not be indexed in sitemap');
 for (const match of sitemap.matchAll(

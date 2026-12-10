@@ -1,3 +1,5 @@
+import { parseLocale } from '../i18n/routes';
+import { messages } from '../i18n/messages';
 const initialized = new WeakSet<HTMLDialogElement>();
 
 export function initVideoDialogs(): void {
@@ -37,7 +39,9 @@ export function initVideoDialogs(): void {
       if (!source) return;
       event.preventDefault();
       opener = link;
-      title.textContent = link.dataset.title || 'Lineup video';
+      title.textContent =
+        link.dataset.title ||
+        messages(parseLocale(document.documentElement.lang)).video;
       fallback.href = source;
       error.hidden = true;
       video.src = source;

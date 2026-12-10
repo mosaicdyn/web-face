@@ -1,15 +1,18 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
 import { niceDate, STEAM_NEWS, type CsUpdate } from '../../lib/content/updates';
 interface Props {
   update: CsUpdate;
   id: string;
 }
 const { update, id } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const pl = locale === 'pl';
 ---
 
 <article class="update" id={id}>
   <div class="update__meta">
-    <time datetime={update.date}>{niceDate(update.date)}</time>
+    <time datetime={update.date}>{niceDate(update.date, locale)}</time>
     {update.tags.map((tag) => (
       <span class="lineup__tag">{tag}</span>
     ))}
@@ -22,10 +25,15 @@ const { update, id } = Astro.props;
   </ul>
   {update.matters && (
     <p class="update__matters">
-      <strong>What it means for you:</strong> {update.matters}
+      <strong>
+        {pl ? 'Co to oznacza dla ciebie:' : 'What it means for you:'}
+      </strong>{' '}
+      {update.matters}
     </p>
   )}
   <a class="update__source" href={`${STEAM_NEWS}${update.gid}`} rel="noopener">
-    Official patch notes on Steam →
+    {pl
+      ? 'Oficjalna lista zmian na Steam (po angielsku)'
+      : 'Official patch notes on Steam →'}
   </a>
 </article>

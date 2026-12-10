@@ -1,4 +1,6 @@
 ---
+import { localeFromPath, localeTag, localizedPath } from '../../i18n/routes';
+import { messages } from '../../i18n/messages';
 import type { ContentPage } from '../../data/pages';
 import StoreButtons from '../download/StoreButtons.astro';
 import PhoneStack from '../media/PhoneStack.astro';
@@ -7,8 +9,10 @@ interface Props {
   page: ContentPage;
 }
 const { page } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = messages(locale);
 const updated = page.updated
-  ? new Intl.DateTimeFormat('en-US', {
+  ? new Intl.DateTimeFormat(localeTag(locale), {
       month: 'long',
       day: 'numeric',
       year: 'numeric',
@@ -23,12 +27,14 @@ const updated = page.updated
   </div>
   <div class="container page-hero__grid">
     <div>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+      <nav class="breadcrumbs" aria-label={copy.breadcrumb}>
+        <a href={localizedPath('/', locale)}>{copy.home}</a>
         {(page.crumbs ?? []).map(([label, href]) => (
           <>
             <span aria-hidden="true">/</span>
-            <a href={`/${href.replace(/^\//, '')}`}>{label}</a>
+            <a href={localizedPath(`/${href.replace(/^\//, '')}`, locale)}>
+              {label}
+            </a>
           </>
         ))}
         <span aria-hidden="true">/</span>
@@ -38,8 +44,8 @@ const updated = page.updated
       <p class="page-lead" set:html={page.lead} />
       {page.updated && (
         <p class="page-meta">
-          Updated <time datetime={page.updated}>{updated}</time> · by the RushB
-          team
+          {copy.updated} <time datetime={page.updated}>{updated}</time> ·{' '}
+          {copy.byTeam}
         </p>
       )}
       <div class="page-cta">
@@ -47,14 +53,14 @@ const updated = page.updated
         <div class="qr-mini">
           <img
             src="/assets/img/qr-download.svg"
-            alt="QR code to download RushB"
+            alt={copy.qr}
             width="72"
             height="72"
           />
           <span>
-            Scan to get
+            {copy.scan}
             <br />
-            RushB on your phone
+            {copy.phone}
           </span>
         </div>
       </div>

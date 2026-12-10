@@ -36,7 +36,7 @@ Existing CSS was organized by component/page family to retain the design. Cross-
 
 ## Exact output and publishing
 
-Directory output preserves `/feature/index.html`. Seven historical contact/legal `.html` entry points would become `.html/index.html`; `finalize-output` converts only this explicit whitelist into literal files. Validation requires the exact original 33 routes/anchors and metadata. `404.html` stays noindex and is absent from the sitemap. Sitemap inclusion/dates are editorial data, never the current build time.
+Directory output preserves `/feature/index.html`. Seven historical contact/legal `.html` entry points would become `.html/index.html`; `finalize-output` converts only this explicit whitelist into literal files. Validation retains the exact original 33 routes/anchors and metadata and checks all added locale paths against the shared registry (59 HTML pages for EN/PL). `404.html` stays noindex and is absent from the sitemap. Sitemap inclusion/dates are editorial data, never the current build time.
 
 `dist` is the canonical deployable artifact. `stage-pages` mirrors only allowed generated files into the root for compatibility with the former static layout. Its manifest scopes stale-file removal. It performs no Git or remote actions. `check:pages` proves root/dist parity; source, dependencies and tests never enter `dist`.
 
@@ -45,3 +45,7 @@ GitHub Pages settings were verified read-only on 2026-11-29: legacy publishing f
 ## Verification boundary
 
 `validate` checks formatting, Astro/TypeScript, domain/content tests and build/output contracts. E2E runs Chromium, Firefox and WebKit against the static artifact with intercepted external writes/media/store navigation. Axe and viewport/reflow checks complement manual visual review. Desktop WebKit is not proof of real-device coverage or production performance. Actual results and gaps belong in `docs/verification.md` and OpenSpec tasks.
+
+## Localization
+
+English remains the unprefixed default; Polish pages are generated under `/pl/`. Typed locale/page registries, exhaustive UI/view/body catalogs and reviewed content overlays own translation without a runtime API or client text replacement. Existing English legal documents remain authoritative and explicitly labeled in Polish navigation. Source provenance guards make changed English articles/update snapshots require paired translation review. See [localization](localization.md) for ownership, extension workflow and verification.

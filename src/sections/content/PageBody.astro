@@ -1,4 +1,5 @@
 ---
+import { type Locale, localeFromPath } from '../../i18n/routes';
 import type { ContentPage, BodyKey } from '../../data/pages';
 import Lineups from '../../content/features/Lineups.astro';
 import Smokes from '../../content/features/Smokes.astro';
@@ -16,6 +17,21 @@ import LevelTen from '../../content/guides/LevelTen.astro';
 import Calculator from '../../content/guides/Calculator.astro';
 import MapLineups from '../lineups/MapLineups.astro';
 import Updates from '../updates/Updates.astro';
+
+import PlLineups from '../../content/pl/features/Lineups.astro';
+import PlSmokes from '../../content/pl/features/Smokes.astro';
+import PlFlashes from '../../content/pl/features/Flashes.astro';
+import PlHeGrenades from '../../content/pl/features/HeGrenades.astro';
+import PlMolotovs from '../../content/pl/features/Molotovs.astro';
+import PlTactics from '../../content/pl/features/Tactics.astro';
+import PlSetups from '../../content/pl/features/Setups.astro';
+import PlAiCoach from '../../content/pl/features/AiCoach.astro';
+import PlAbout from '../../content/pl/features/About.astro';
+import PlBinds from '../../content/pl/guides/Binds.astro';
+import PlGuides from '../../content/pl/guides/Guides.astro';
+import PlPractice from '../../content/pl/guides/Practice.astro';
+import PlLevelTen from '../../content/pl/guides/LevelTen.astro';
+import PlCalculator from '../../content/pl/guides/Calculator.astro';
 
 interface Props {
   page: ContentPage;
@@ -38,9 +54,31 @@ const bodies = {
   calculator: Calculator,
   updates: Updates,
 } satisfies Partial<Record<BodyKey, typeof Lineups>>;
+const polishBodies = {
+  lineups: PlLineups,
+  smokes: PlSmokes,
+  flashes: PlFlashes,
+  'he-grenades': PlHeGrenades,
+  molotovs: PlMolotovs,
+  tactics: PlTactics,
+  setups: PlSetups,
+  'ai-coach': PlAiCoach,
+  about: PlAbout,
+  binds: PlBinds,
+  guides: PlGuides,
+  practice: PlPractice,
+  level10: PlLevelTen,
+  calculator: PlCalculator,
+  updates: Updates,
+} satisfies Partial<Record<BodyKey, typeof Lineups>>;
+const bodyCatalogs: Record<Locale, typeof bodies> = {
+  en: bodies,
+  pl: polishBodies,
+};
+const localizedBodies = bodyCatalogs[localeFromPath(Astro.url.pathname)];
 const Body =
   page.bodyKey !== 'map' && page.bodyKey !== 'faq'
-    ? bodies[page.bodyKey]
+    ? localizedBodies[page.bodyKey]
     : null;
 ---
 

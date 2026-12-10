@@ -1,24 +1,23 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
 import StoreButtons from './StoreButtons.astro';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 ---
 
 <section class="cta-band">
   <div class="container">
     <div class="cta-band__box">
       <div>
-        <h2 class="cta-band__title">
-          Get <span class="accent">RushB</span> on your phone
-        </h2>
-        <p class="cta-band__text">
-          Lineups, tactics, setups, binds and an AI coach — free to download on
-          iPhone and Android.
-        </p>
+        <h2 class="cta-band__title" set:html={copy.ctaTitle} />
+        <p class="cta-band__text">{copy.ctaText}</p>
         <StoreButtons />
       </div>
       <img
         class="cta-band__qr"
         src="/assets/img/qr-download.svg"
-        alt="QR code to download RushB"
+        alt={copy.qrAlt}
         width="132"
         height="132"
         loading="lazy"

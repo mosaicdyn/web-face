@@ -1,7 +1,11 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
 import StoreButtons from '../../components/download/StoreButtons.astro';
 import PhoneStack from '../../components/media/PhoneStack.astro';
-import { heroScreens } from '../../data/screenshots';
+import { getHeroScreens } from '../../data/screenshots';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -18,13 +22,8 @@ import { heroScreens } from '../../data/screenshots';
 
   <div class="hero__inner">
     <div class="hero__content">
-      <h1 class="hero__title" id="hero-title">
-        Your <span class="accent">CS2 companion</span> for every round
-      </h1>
-      <p class="hero__lead">
-        Learn better lineups, smarter setups, and winning tactics
-        <br class="br-desktop" /> all in one CS2 app.
-      </p>
+      <h1 class="hero__title" id="hero-title" set:html={copy.heroTitle} />
+      <p class="hero__lead" set:html={copy.heroLead} />
 
       <div class="hero__cta">
         <div class="hero__glow" aria-hidden="true"></div>
@@ -34,15 +33,13 @@ import { heroScreens } from '../../data/screenshots';
             <img
               class="download-card__qr"
               src="/assets/img/qr-download.svg"
-              alt="QR code to download RushB"
+              alt={copy.qrAlt}
               width="128"
               height="128"
             />
             <div class="download-card__text">
-              <p class="download-card__title">Scan QR-code to Download</p>
-              <p class="download-card__desc">
-                Get RushB on your phone and take your CS2 knowledge with you.
-              </p>
+              <p class="download-card__title">{copy.scanTitle}</p>
+              <p class="download-card__desc">{copy.scanDescription}</p>
             </div>
           </div>
           <StoreButtons />
@@ -83,7 +80,7 @@ import { heroScreens } from '../../data/screenshots';
           </span>
           <span class="rating__text">
             <strong>4.9</strong>{' '}
-            <span class="rating__count">(512 reviews)</span>
+            <span class="rating__count">{copy.reviews}</span>
           </span>
         </div>
       </div>
@@ -98,6 +95,6 @@ import { heroScreens } from '../../data/screenshots';
       />
     </div>
 
-    <PhoneStack screens={heroScreens} variant="hero" />
+    <PhoneStack screens={getHeroScreens(locale)} variant="hero" />
   </div>
 </section>

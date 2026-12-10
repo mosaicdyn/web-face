@@ -1,7 +1,10 @@
 ---
-import { site } from '../../data/site';
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
 import SocialLinks from '../navigation/SocialLinks.astro';
 import StoreButtons from '../download/StoreButtons.astro';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 ---
 
 <div class="footer-scene" id="footer-scene">
@@ -26,7 +29,7 @@ import StoreButtons from '../download/StoreButtons.astro';
   <img
     class="footer-scene__img footer-scene__img--3"
     src="/assets/img/footer-3.webp"
-    alt="RushB graffiti logo on a wall lit by a lamp"
+    alt={copy.footerArtworkAlt}
     width="1440"
     height="1049"
     loading="lazy"
@@ -40,7 +43,7 @@ import StoreButtons from '../download/StoreButtons.astro';
     loading="lazy"
     aria-hidden="true"
   />
-  <p class="footer-scene__text">{site.description}</p>
+  <p class="footer-scene__text">{copy.description}</p>
   <SocialLinks class="social--scene" />
 </div>
 <script>
@@ -48,7 +51,7 @@ import StoreButtons from '../download/StoreButtons.astro';
   initFooterLamp();
 </script>
 <div class="footer-mobile">
-  <p class="footer-mobile__text">{site.description}</p>
+  <p class="footer-mobile__text">{copy.description}</p>
   <SocialLinks class="social--mobile" />
   <StoreButtons class="store-buttons--footer" />
 </div>

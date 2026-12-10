@@ -1,0 +1,75 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import { localizedPath } from '../../../i18n/routes';
+---
+
+<ContentSection>
+  <SectionHeading title="Co znajdziesz w RushB" left />
+  <TileGrid
+    items={[
+      {
+        title: 'Wejścia i zmyłki',
+        text: 'Wejdź na bombsite z odpowiednimi granatami albo upozoruj atak, wymuś rotację i uderz po drugiej stronie.',
+      },
+      {
+        title: 'Każdy rodzaj rundy',
+        text: 'Filtruj taktyki na rundy z pełnym zakupem, pistoletowe, eco i force. Miej plan także wtedy, gdy brakuje pieniędzy.',
+      },
+      {
+        title: 'Strategie dopasowane do map',
+        text: 'Taktyki powstają z myślą o konkretnych mapach: Mirage, Inferno, Anubis i pozostałych z puli turniejowej.',
+      },
+      {
+        title: 'Rola każdego gracza',
+        text: 'Dowiedz się, kto wchodzi pierwszy, kto rzuca flash, a kto pilnuje pleców, żeby pięciu graczy działało jak drużyna.',
+      },
+      {
+        title: 'Odbicia bombsite’ów',
+        text: 'Podłożona bomba nie oznacza przegranej rundy. Poznaj odbicia krok po kroku, z omówieniem na filmie.',
+      },
+      {
+        title: 'Na FACEIT i do Premier',
+        text: 'Oznaczenia pomogą odróżnić proste zagrania do meczów z losową drużyną od taktyk najlepszych zespołów.',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Jak wykorzystać taktyki w swoich meczach</h2>
+    <p>
+      Wiele meczów przegrywa się przed pierwszym pojedynkiem: pięciu graczy
+      wychyla się pojedynczo, bez granatów i planu. Taktyka daje każdemu zadanie
+      i określa moment działania.
+    </p>
+    <ol>
+      <li>
+        <strong>Wybierz rodzaj rundy.</strong> Wejście z pełnym zakupem wymaga
+        innych środków niż pistoletówka czy eco.
+      </li>
+      <li>
+        <strong>Poznaj role.</strong> Każda taktyka wyjaśnia, kto rzuca dany
+        granat i kto wchodzi pierwszy.
+      </li>
+      <li>
+        <strong>Przećwicz granaty.</strong> Otwórz dymy i flashe z taktyki w
+        sekcji <a href={localizedPath('/lineups/', 'pl')}>rzutów granatów</a> i
+        naucz się ich.
+      </li>
+      <li>
+        <strong>Ustal zagranie przed rundą.</strong> Gdy wszyscy znają plan,
+        wystarczy krótki komunikat.
+      </li>
+    </ol>
+    <h2>Taktyki dla duetów i mniejszych grup</h2>
+    <p>
+      Nie potrzebujesz pełnej piątki. Wiele taktyk sprawdza się dla dwóch lub
+      trzech grających razem osób. Zajrzyj do{' '}
+      <a href={localizedPath('/setups/', 'pl')}>ustawień solo i w duecie</a>.
+    </p>
+  </div>
+</ContentSection>

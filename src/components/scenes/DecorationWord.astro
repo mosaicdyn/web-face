@@ -1,0 +1,66 @@
+---
+import { localeFromPath, type Locale } from '../../i18n/routes';
+interface Props {
+  word: 'features' | 'numbers' | 'contact' | 'webapp';
+}
+const { word } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const labels: Record<Locale, Record<Props['word'], string>> = {
+  en: {
+    features: 'Features',
+    numbers: 'Numbers',
+    contact: 'Contact',
+    webapp: 'Web app',
+  },
+  pl: {
+    features: 'Funkcje',
+    numbers: 'W liczbach',
+    contact: 'Kontakt',
+    webapp: 'Wersja web',
+  },
+};
+const sizes = {
+  features: [922, 165],
+  numbers: [950, 175],
+  contact: [895, 179],
+  webapp: [803, 190],
+};
+---
+
+{locale === 'en' ? (
+  <img
+    class={`bg-word bg-word--${word}`}
+    src={`/assets/img/word-${word}.webp`}
+    alt=""
+    width={sizes[word][0]}
+    height={sizes[word][1]}
+    aria-hidden="true"
+    loading={word === 'features' ? undefined : 'lazy'}
+  />
+) : (
+  <svg
+    class={`bg-word bg-word--${word} bg-word--localized`}
+    viewBox={`0 0 ${sizes[word][0]} ${sizes[word][1]}`}
+    width={sizes[word][0]}
+    height={sizes[word][1]}
+    aria-hidden="true"
+    role="presentation"
+    focusable="false"
+  >
+    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">
+      {labels[locale][word]}
+    </text>
+  </svg>
+)}
+<style>
+  .bg-word--localized {
+    height: auto;
+  }
+  .bg-word--localized text {
+    font-family: var(--font-display);
+    font-size: 150px;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    fill: rgba(255, 255, 255, 0.035);
+  }
+</style>

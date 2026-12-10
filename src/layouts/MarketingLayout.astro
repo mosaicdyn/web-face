@@ -1,4 +1,5 @@
 ---
+import { localeFromPath, localizedPath } from '../i18n/routes';
 import SiteLayout from './SiteLayout.astro';
 import PageHero from '../components/content/PageHero.astro';
 import FaqList from '../components/content/FaqList.astro';
@@ -9,14 +10,15 @@ interface Props {
   page: ContentPage;
 }
 const { page } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
 ---
 
 <SiteLayout
   title={page.title}
   description={page.description}
-  path={`/${page.slug}`}
+  path={localizedPath(`/${page.slug}`, locale)}
   active={page.nav}
-  schema={pageSchema(page)}
+  schema={pageSchema(page, locale)}
 >
   <main id="main">
     <PageHero page={page} />

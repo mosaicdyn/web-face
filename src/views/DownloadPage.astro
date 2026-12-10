@@ -1,0 +1,47 @@
+---
+import { localeFromPath, localizedPath } from '../i18n/routes';
+import { getViewCopy } from '../i18n/views';
+import { messages } from '../i18n/messages';
+import UtilityLayout from '../layouts/UtilityLayout.astro';
+import StoreButtons from '../components/download/StoreButtons.astro';
+import '../styles/pages/download.css';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getViewCopy(locale).download;
+const shared = messages(locale);
+---
+
+<UtilityLayout
+  title={copy.title}
+  description={copy.description}
+  path={localizedPath('/download/', locale)}
+  ogTitle={copy.ogTitle}
+  ogDescription={copy.ogDescription}
+>
+  <main class="download" id="main" data-download-page>
+    <div class="hero__bg" aria-hidden="true">
+      <img src="/assets/img/hero-bg.webp" alt="" width="1440" height="1682" />
+    </div>
+    <div class="download__inner">
+      <h1 class="section-title">
+        {copy.heading} <span class="accent">RushB</span>
+      </h1>
+      <p class="section-lead">{copy.lead}</p>
+      <img
+        class="download__qr"
+        src="/assets/img/qr-download.svg"
+        alt={shared.qr}
+        width="220"
+        height="220"
+      />
+      <p class="download__hint download__hint--qr">{copy.hint}</p>
+      <StoreButtons />
+      <p class="download__hint">
+        <a href={localizedPath('/', locale)}>{copy.back}</a>
+      </p>
+    </div>
+  </main>
+</UtilityLayout>
+<script>
+  import { initDownloadRouting } from '../scripts/download';
+  initDownloadRouting();
+</script>

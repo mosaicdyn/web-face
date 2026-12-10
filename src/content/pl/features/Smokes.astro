@@ -1,0 +1,71 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Jak działają granaty dymne w CS2</h2>
+    <p>
+      Dym w CS2 jest przestrzenny: wypełnia miejsce, w którym się pojawia,
+      reaguje na światło, a pociski i granaty HE mogą go na chwilę rozproszyć.
+      Dobry dym zasłania linię widzenia na tyle długo, by drużyna mogła przejść,
+      podłożyć bombę lub odbić bombsite.
+    </p>
+    <h2>Rodzaje rzutów granatów dymnych</h2>
+    <ul>
+      <li>
+        <strong>Dymy do wejścia</strong> odcinają kąty obrońców podczas
+        zajmowania bombsite’u.
+      </li>
+      <li>
+        <strong>Dymy na przejścia i środek</strong> pozwalają przekroczyć
+        otwartą przestrzeń lub podzielić mapę.
+      </li>
+      <li>
+        <strong>Dymy one-way</strong> dają widok na nogi lub sylwetkę
+        przeciwnika, podczas gdy on nie widzi Ciebie.
+      </li>
+      <li>
+        <strong>Błyskawiczne dymy</strong> rzuca się z respa lub wczesnych
+        pozycji, by wylądowały przed nadejściem przeciwnika.
+      </li>
+      <li>
+        <strong>Dymy do odbicia</strong> odcinają jeden z kątów, aby CT mogli
+        odzyskiwać bombsite, walcząc z pojedynczymi przeciwnikami.
+      </li>
+    </ul>
+    <h2>Jak wykonać rzut</h2>
+    <ol>
+      <li>
+        Stań dokładnie we wskazanym miejscu. Punktem odniesienia mogą być
+        narożniki, krawędzie lub tekstury.
+      </li>
+      <li>Wyceluj w zaznaczony punkt na ścianie, niebie lub obiekcie.</li>
+      <li>
+        Zastosuj wskazany sposób: zwykły rzut, rzut z wyskoku, z biegu albo
+        krótki rzut prawym przyciskiem myszy.
+      </li>
+      <li>
+        Najpierw sprawdź miejsce upadku w treningu, a dopiero potem używaj rzutu
+        w Premier lub na FACEIT.
+      </li>
+    </ol>
+    <JumpThrowNote />
+    <h2>Granaty dymne w RushB</h2>
+    <p>
+      RushB pokazuje każdy dym na radarze mapy. W trybie <strong>Single</strong>
+      dotknij granatu i odtwórz pozycję, punkt celowania oraz sposób rzutu.
+      Pomogą Ci zrzuty ekranu i film. Filtry pozwalają wyświetlić tylko dymy do
+      odbicia, błyskawiczne lub one-way. W trybie <strong>Combo</strong> dymy do
+      całego wejścia są zebrane razem z odpowiednimi flashami i HE, żeby każdy w
+      drużynie wiedział, co rzucić.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title="Pozostałe rodzaje granatów" left />
+  <GrenadeTypes exclude="smokes" />
+</ContentSection>

@@ -1,9 +1,14 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { messages } from '../../i18n/messages';
 interface Props {
   items: readonly (readonly [string, string])[];
   title?: string;
 }
-const { items, title = 'Questions' } = Astro.props;
+const {
+  items,
+  title = messages(localeFromPath(Astro.url.pathname)).questions,
+} = Astro.props;
 ---
 
 {items.length > 0 && (

@@ -1,3 +1,5 @@
+import { parseLocale } from '../i18n/routes';
+import { messages } from '../i18n/messages';
 const initialized = new WeakSet<HTMLFormElement>();
 type ContactField = HTMLInputElement | HTMLTextAreaElement;
 
@@ -13,9 +15,10 @@ function updateFieldError(
   show: boolean,
 ): boolean {
   // Whitespace alone is not a message or a name, even though HTML required accepts it.
-  field.setCustomValidity(
-    field.value.trim() ? '' : 'Please complete this field.',
-  );
+  const copy = messages(parseLocale(form.ownerDocument.documentElement.lang));
+  field.setCustomValidity('');
+  if (!field.value.trim()) field.setCustomValidity(copy.required);
+  else if (field.validity.typeMismatch) field.setCustomValidity(copy.email);
   const valid = field.validity.valid;
   if (show) {
     field.setAttribute('aria-invalid', valid ? 'false' : 'true');
@@ -34,6 +37,7 @@ function snapshot(data: FormData): string {
 }
 
 export function initContactForms(): void {
+  const copy = messages(parseLocale(document.documentElement.lang));
   document
     .querySelectorAll<HTMLFormElement>('[data-contact-form]')
     .forEach((form) => {
@@ -44,7 +48,11 @@ export function initContactForms(): void {
       initialized.add(form);
       let pending = false;
       let attempted = false;
-      const originalLabel = submit.textContent ?? 'Send Message';
+      const originalLabel =
+        submit.textContent ??
+        (document.documentElement.lang === 'pl'
+          ? 'Wyślij wiadomość'
+          : 'Send Message');
       const support = form.dataset.supportEmail || 'support@therushb.com';
       const setStatus = (
         message: string,
@@ -56,7 +64,7 @@ export function initContactForms(): void {
       };
       const syncSubmit = () => {
         if (submit.disabled !== pending) submit.disabled = pending;
-        const label = pending ? 'Sending…' : originalLabel;
+        const label = pending ? copy.sending : originalLabel;
         // A change event may run between pointerdown and click. Replacing even
         // identical button text at that point cancels the click in WebKit.
         if (submit.textContent !== label) submit.textContent = label;
@@ -110,14 +118,14 @@ export function initContactForms(): void {
           .map((field) => updateFieldError(form, field, true))
           .every(Boolean);
         if (!valid) {
-          setStatus('Please check the highlighted fields.', 'error');
+          setStatus(copy.checkFields, 'error');
           fields.find((field) => !field.validity.valid)?.focus();
           form.reportValidity();
           return;
         }
         pending = true;
         syncSubmit();
-        setStatus('Sending…', 'submitting');
+        setStatus(copy.sending, 'submitting');
         const payload = new FormData(form);
         const submittedSnapshot = snapshot(payload);
         const controller = new AbortController();
@@ -144,17 +152,12 @@ export function initContactForms(): void {
               if (error) error.textContent = '';
             });
           }
-          setStatus(
-            unchanged
-              ? 'Request sent! We’ll get back to you soon.'
-              : 'Request sent! Your edits are still here if you want to send another message.',
-            'success',
-          );
+          setStatus(unchanged ? copy.sent : copy.sentEdited, 'success');
         } catch (error) {
           const timedOut =
             error instanceof DOMException && error.name === 'AbortError';
           setStatus(
-            `${timedOut ? 'The request timed out.' : 'The message could not be sent.'} Your message is still here. Try again or email ${support}.`,
+            `${timedOut ? copy.timeout : copy.sendError} ${copy.retained} ${support}.`,
             'error',
           );
         } finally {

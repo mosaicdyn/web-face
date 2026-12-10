@@ -1,4 +1,6 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
 import { site } from '../../data/site';
 interface Props {
   includeName?: boolean;
@@ -6,6 +8,8 @@ interface Props {
 }
 const { includeName = true, id = 'contact-form' } = Astro.props;
 const fieldId = (name: string) => (includeName ? `${id}-${name}` : name);
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 ---
 
 <form
@@ -19,13 +23,13 @@ const fieldId = (name: string) => (includeName ? `${id}-${name}` : name);
   <div class="form__fields">
     {includeName && (
       <label class="field" for={`${id}-name`}>
-        <span class="field__label">Full Name</span>
+        <span class="field__label">{copy.fullName}</span>
         <input
           class="field__input"
           id={`${id}-name`}
           type="text"
           name="name"
-          placeholder="Enter your Full Name"
+          placeholder={copy.namePlaceholder}
           autocomplete="name"
           required
           maxlength="200"
@@ -39,13 +43,13 @@ const fieldId = (name: string) => (includeName ? `${id}-${name}` : name);
       </label>
     )}
     <label class="field" for={fieldId('email')}>
-      <span class="field__label">Email</span>
+      <span class="field__label">{copy.email}</span>
       <input
         class="field__input"
         id={fieldId('email')}
         type="email"
         name="email"
-        placeholder="Enter your Email"
+        placeholder={copy.emailPlaceholder}
         autocomplete="email"
         required
         maxlength="320"
@@ -59,16 +63,14 @@ const fieldId = (name: string) => (includeName ? `${id}-${name}` : name);
     </label>
     <label class="field" for={fieldId('message')}>
       <span class="field__label">
-        {includeName ? 'Your Message' : 'Message'}
+        {includeName ? copy.yourMessage : copy.message}
       </span>
       <textarea
         class="field__input field__input--area"
         id={fieldId('message')}
         name="message"
         placeholder={
-          includeName
-            ? 'Enter Message'
-            : 'Please describe your issue or suggestion in detail'
+          includeName ? copy.messagePlaceholder : copy.issuePlaceholder
         }
         rows={includeName ? 4 : 6}
         required
@@ -96,7 +98,7 @@ const fieldId = (name: string) => (includeName ? `${id}-${name}` : name);
     />
   </div>
   <button class="btn btn--primary form__submit" type="submit">
-    {includeName ? 'Send Message' : 'Send'}
+    {includeName ? copy.sendMessage : copy.send}
   </button>
   <p
     class="form__status"
@@ -105,7 +107,7 @@ const fieldId = (name: string) => (includeName ? `${id}-${name}` : name);
     aria-atomic="true"
   ></p>
   <p class="form__fallback">
-    You can also email{' '}
+    {copy.emailFallback}{' '}
     <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
   </p>
 </form>

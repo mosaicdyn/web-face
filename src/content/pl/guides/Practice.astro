@@ -1,0 +1,208 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import CodeBlock from '../../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+import { localizedPath } from '../../../i18n/routes';
+const commands = [
+  [
+    'sv_cheats 1',
+    'Włącza komendy treningowe na własnym serwerze. Większość komend poniżej wymaga tego ustawienia.',
+  ],
+  [
+    'sv_infinite_ammo 1',
+    'Nieograniczone granaty i amunicja: po rzucie kolejny granat pozostaje w dłoni.',
+  ],
+  [
+    'sv_infinite_ammo 2',
+    'Nieograniczona amunicja z koniecznością przeładowywania.',
+  ],
+  [
+    'ammo_grenade_limit_total 5',
+    'Pozwala nosić wszystkie rodzaje granatów jednocześnie.',
+  ],
+  [
+    'sv_grenade_trajectory_prac_pipreview 1',
+    'Włącza kamerę granatu: małe okno pokazuje miejsce upadku już podczas celowania.',
+  ],
+  [
+    'sv_grenade_trajectory_prac_trailtime 8',
+    'Wyświetla tor lotu rzuconego granatu przez 8 sekund.',
+  ],
+  [
+    'sv_rethrow_last_grenade',
+    'Powtarza ostatni rzut z tego samego miejsca, z tym samym kątem i siłą.',
+  ],
+  [
+    'ent_fire smokegrenade_projectile kill',
+    'Natychmiast usuwa wszystkie dymy z mapy.',
+  ],
+  [
+    'ent_remove_all inferno',
+    'Usuwa ogień mołotowów i granatów zapalających z podłoża.',
+  ],
+  [
+    'noclip',
+    'Pozwala latać przez ściany, aby obejrzeć dym lub flash z perspektywy przeciwnika.',
+  ],
+  [
+    'give weapon_smokegrenade',
+    'Daje granat dymny. Działa również z weapon_flashbang, weapon_hegrenade, weapon_molotov, weapon_incgrenade i weapon_decoy.',
+  ],
+  ['mp_buy_anywhere 1', 'Pozwala kupować granaty w dowolnym miejscu mapy.'],
+  ['mp_buytime 9999', 'Praktycznie znosi limit czasu na zakupy.'],
+  ['mp_freezetime 0', 'Usuwa czas zamrożenia na początku rundy.'],
+  ['mp_roundtime_defuse 60', 'Ustawia 60-minutową rundę na mapach z bombą.'],
+  ['bot_kick', 'Usuwa wszystkie boty.'],
+  ['mp_restartgame 1', 'Restartuje mecz po 1 sekundzie.'],
+];
+---
+
+<ContentSection tight>
+  <SectionHeading
+    title="Opcja 1: tryb treningowy, bez konsoli"
+    lead="CS2 ma wbudowany serwer treningowy. Podstawy ustawisz w czterech krokach."
+    left
+  />
+  <TileGrid
+    items={[
+      {
+        title: 'Otwórz Graj → Trening',
+        text: 'W menu głównym wybierz Graj i przejdź do karty Trening.',
+      },
+      {
+        title: 'Włącz trzy opcje',
+        text: 'Kamera granatu, nieograniczona amunicja i nieograniczona rozgrzewka — przełączniki na liście po lewej.',
+      },
+      {
+        title: 'Wybierz mapę',
+        text: 'Wskaż mapę, której chcesz się nauczyć, na przykład Mirage albo Inferno.',
+      },
+      {
+        title: 'Rozpocznij grę',
+        text: 'Trafisz na pusty serwer z nieograniczonymi granatami i kamerą pokazującą miejsce upadku.',
+      },
+    ]}
+    columns={4}
+    numbered
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Opcja 2: konfiguracja treningowa</h2>
+    <p>
+      Tryb treningowy zapewnia podstawy. Jeśli chcesz powtarzać rzuty klawiszem,
+      usuwać dymy i mieć pełną kontrolę, uruchom mecz offline, otwórz konsolę
+      klawiszem <code>~</code> i wklej poniższą konfigurację. Jeśli konsola się
+      nie otwiera, włącz ją w{' '}
+      <strong>Ustawienia → Gra → Konsola deweloperska</strong>.
+    </p>
+    <CodeBlock
+      text={
+        'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_prac_trailtime 8\nmp_buy_anywhere 1\nmp_buytime 9999\nmp_freezetime 0\nmp_roundtime_defuse 60\nmp_warmup_end\nbind n sv_rethrow_last_grenade'
+      }
+    />
+    <p>
+      Aby wczytywać ją jedną komendą, zapisz te linie jako{' '}
+      <code>practice.cfg</code> w folderze <code>game/csgo/cfg</code> swojej
+      instalacji CS2. Następnie wpisz w konsoli <code>exec practice</code>.
+    </p>
+    <h2>Komendy do ćwiczenia granatów</h2>
+    <p>
+      Wszystkie działają tylko na własnym serwerze lub w meczu offline. Nie
+      zadziałają w Premier, trybie turniejowym ani na FACEIT.
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>Komenda</th>
+          <th>Działanie</th>
+        </tr>
+      </thead>
+      <tbody>
+        {commands.map(([command, description]) => (
+          <tr>
+            <td>
+              <code>{command}</code>
+            </td>
+            <td>{description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <h2>Bindy do treningu granatów</h2>
+    <p>
+      Trzy klawisze oszczędzają najwięcej czasu: powtórzenie ostatniego rzutu,
+      usunięcie dymów i przelot na drugą stronę, by sprawdzić rezultat.
+    </p>
+    <CodeBlock
+      text={
+        'bind n "sv_rethrow_last_grenade"\nbind m "ent_fire smokegrenade_projectile kill; stopsound"\nbind k "noclip"'
+      }
+    />
+    <p>
+      Te bindy wymagają <code>sv_cheats 1</code>, więc działają tylko offline.
+      Przypisania osobnego klawisza dla każdego granatu znajdziesz na stronie{' '}
+      <a href={localizedPath('/binds/', 'pl')}>bindów w CS2</a>.
+    </p>
+    <h2>Komendy ze starych poradników, które już nie działają</h2>
+    <p>
+      Wiele konfiguracji w sieci powstało do CS:GO. W CS2 nie ma już{' '}
+      <code>sv_grenade_trajectory</code> ani{' '}
+      <code>sv_grenade_trajectory_time</code>. Zastępują je kamera granatu i{' '}
+      <code>sv_grenade_trajectory_prac_trailtime</code>. Niektóre poradniki
+      wymieniają też <code>cl_grenadepreview</code> — nie jest potrzebna, bo
+      kamera już pokazuje miejsce upadku.
+    </p>
+    <JumpThrowNote />
+    <h2>Plan ćwiczeń, który pomaga zapamiętać rzut</h2>
+    <ol>
+      <li>
+        <strong>Najpierw poznaj instrukcję.</strong> Znajdź pozycję, punkt
+        celowania i sposób rzutu. W RushB pomogą Ci zrzuty ekranu i film.
+      </li>
+      <li>
+        <strong>Rzuć z włączoną kamerą granatu.</strong> Obserwuj przewidywane
+        miejsce upadku jeszcze przed wypuszczeniem granatu.
+      </li>
+      <li>
+        <strong>Powtórz rzut przypisanym klawiszem</strong> i sprawdź efekt od
+        strony przeciwnika za pomocą noclip.
+      </li>
+      <li>
+        <strong>Usuń dym i ponownie wykonaj rzut ręcznie</strong>, aż trafisz
+        dziesięć razy z rzędu.
+      </li>
+      <li>
+        <strong>Wypróbuj go w deathmatchu lub meczu uproszczonym</strong>, zanim
+        będziesz na nim polegać w Premier lub na FACEIT.
+      </li>
+    </ol>
+    <h2>Mapy z Warsztatu do treningu granatów</h2>
+    <p>
+      W Warsztacie Steam znajdziesz mapy treningowe do granatów.
+      <strong>Yprac Hub</strong> łączy ćwiczenie rzutów z treningiem celowania i
+      prefire. W <strong>Graj → Trening</strong> możesz też otworzyć Warsztat z
+      filtrem poradników do map (Map Guide) i pobrać materiał do wybranej mapy.
+      Przed startem włącz opcję korzystania z poradnika (<em>Use Map Guide</em>
+      ).
+    </p>
+    <h2>Ćwicz ze znajomymi</h2>
+    <p>
+      Na prywatnym serwerze konfigurację uruchamia host lub osoba z dostępem
+      RCON. Wszyscy na serwerze otrzymują nieograniczone granaty i kamerę.
+      Ustalcie, kto rzuca, a kto obserwuje z drugiej strony — to szybki sposób
+      na opanowanie dymów do wspólnego wejścia.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading
+    title="Poznaj rzuty w RushB"
+    lead="Komendy przyspieszają trening. RushB podpowiada, co ćwiczyć: ponad 2000 rzutów na mapach turniejowych, z pozycją, punktem celowania, sposobem wykonania i filmem."
+    left
+  />
+  <GrenadeTypes />
+</ContentSection>

@@ -1,3 +1,4 @@
+import { locales, translatedPath } from '../i18n/routes';
 import type { APIRoute } from 'astro';
 import entries from '../data/sitemap.json';
 import { site } from '../data/site';
@@ -16,7 +17,16 @@ export const GET: APIRoute = () => {
       throw new Error(`Invalid sitemap route ${entry.path}`);
     if (entry.lastmod) assertIsoDate(entry.lastmod, `sitemap ${entry.path}`);
     seen.add(entry.path);
-    return `<url><loc>${site.url}${entry.path}</loc>${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ''}</url>`;
+    return locales
+      .flatMap((locale) => {
+        const path = translatedPath(entry.path, locale);
+        return path
+          ? [
+              `<url><loc>${site.url}${path}</loc>${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ''}</url>`,
+            ]
+          : [];
+      })
+      .join('');
   });
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`,
