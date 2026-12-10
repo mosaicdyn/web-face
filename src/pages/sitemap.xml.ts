@@ -1,4 +1,5 @@
-import { locales, translatedPath } from '../i18n/routes';
+import { locales } from '../i18n/config';
+import { translatedPath } from '../i18n/routing';
 import type { APIRoute } from 'astro';
 import entries from '../data/sitemap.json';
 import { site } from '../data/site';

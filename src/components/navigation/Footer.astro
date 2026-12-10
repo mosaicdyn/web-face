@@ -1,7 +1,8 @@
 ---
 import { footerNavigation } from '../../data/navigation';
 import FooterScene from '../scenes/FooterScene.astro';
-import { localeFromPath, localizedPath } from '../../i18n/routes';
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
 import { getInterfaceCopy } from '../../i18n/interface';
 const locale = localeFromPath(Astro.url.pathname);
 const copy = getInterfaceCopy(locale);

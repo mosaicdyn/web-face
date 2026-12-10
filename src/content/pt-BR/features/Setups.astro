@@ -1,0 +1,63 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <SectionHeading title={'Três maneiras de jogar um round'} left={true} />
+  <TileGrid
+    items={[
+      {
+        kicker: 'Solo',
+        title: 'Jogadas solo',
+        text: 'Posições inteligentes, ângulos inesperados e jogadas de clutch para um jogador: onde ficar, quais granadas guardar e quando recuar.',
+      },
+      {
+        kicker: 'Duo',
+        title: 'Setups em dupla',
+        text: 'Fogo cruzado e granadas coordenadas para dois jogadores, feitos para uma situação comum na FACEIT e no Premier: você e um amigo.',
+      },
+      {
+        kicker: 'Trio',
+        title: 'Execuções em trio',
+        text: 'Defesas e execuções para três jogadores, com a função de cada um e as granadas que deve lançar.',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Por que os setups fazem diferença</h2>
+    <p>
+      O fogo cruzado transforma um duelo equilibrado em um dois contra um.
+      Quando dois jogadores seguram ângulos diferentes da mesma entrada, o
+      adversário só consegue olhar para um deles, e o outro fica livre para
+      eliminar.
+    </p>
+    <h2>Como usar um setup em dupla</h2>
+    <ol>
+      <li>Combinem o setup antes de começar o round.</li>
+      <li>
+        Ocupem suas posições e confiram se os ângulos dão cobertura um ao outro.
+      </li>
+      <li>
+        Usem as granadas do setup para atrasar o adversário e forçá-lo a entrar
+        no fogo cruzado.
+      </li>
+      <li>
+        Façam a troca: se seu parceiro morrer, o setup mostra de onde você deve
+        abrir.
+      </li>
+    </ol>
+    <p>
+      No aplicativo, os setups solo, em dupla e em trio são organizados por
+      bombsite A, meio e bombsite B, com descrição e vídeo para cada um. Eles
+      usam as mesmas granadas da seção de <a href="/pt-br/lineups/">lineups</a>.
+      Para planos da equipe inteira, veja as{' '}
+      <a href="/pt-br/tactics/">táticas</a>.
+    </p>
+  </div>
+</ContentSection>

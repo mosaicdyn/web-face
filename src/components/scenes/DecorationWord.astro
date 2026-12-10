@@ -1,24 +1,13 @@
 ---
-import { localeFromPath, type Locale } from '../../i18n/routes';
+import { localeFromPath } from '../../i18n/config';
+import { getMediaCopy } from '../../i18n/media';
+import type { DecorationWord } from '../../i18n/contracts';
 interface Props {
-  word: 'features' | 'numbers' | 'contact' | 'webapp';
+  word: DecorationWord;
 }
 const { word } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
-const labels: Record<Locale, Record<Props['word'], string>> = {
-  en: {
-    features: 'Features',
-    numbers: 'Numbers',
-    contact: 'Contact',
-    webapp: 'Web app',
-  },
-  pl: {
-    features: 'Funkcje',
-    numbers: 'W liczbach',
-    contact: 'Kontakt',
-    webapp: 'Wersja web',
-  },
-};
+const labels = getMediaCopy(locale).words;
 const sizes = {
   features: [922, 165],
   numbers: [950, 175],
@@ -48,7 +37,7 @@ const sizes = {
     focusable="false"
   >
     <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">
-      {labels[locale][word]}
+      {labels[word]}
     </text>
   </svg>
 )}
@@ -58,6 +47,7 @@ const sizes = {
   }
   .bg-word--localized text {
     font-family: var(--font-display);
+    font-weight: var(--font-display-weight, 400);
     font-size: 150px;
     letter-spacing: -0.04em;
     text-transform: uppercase;

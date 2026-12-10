@@ -1,0 +1,33 @@
+{
+  "sourceRevision": "070e38eaa43980cda7fcf47b1356ea1bc9bda0a7",
+  "reviewState": "agent-reviewed-owner-review-pending",
+  "sources": {
+    "src/content/features/About.astro": "d26f4d7dce0bdef84d35e59425cf8a419e5403e821078edb2e9337283efdc14d",
+    "src/content/features/AiCoach.astro": "4789ce213fd86b92a2516b9ea89a174227169a1314765740770829606fcc31f1",
+    "src/content/features/Flashes.astro": "a29a9004b5349031369fbb4ebb644d72ff8881ea4934cefede92cd8c3c246377",
+    "src/content/features/HeGrenades.astro": "f17a3effadd032fb10f5ff86e4c2eea57fa2db911018ea89f1e006cebb19df7e",
+    "src/content/features/Lineups.astro": "f1558a588d7baa753fc6f76ffdda485fbe6c6c425c5ee3e71d257e3f54f712e9",
+    "src/content/features/Molotovs.astro": "05289e8f06777f472b9611ff0429a5af4da2d3af2978c7521d449468c6f55eca",
+    "src/content/features/Setups.astro": "0086d95e9410698549d05883b56a27f0c194e0d11ad69a4c8e2d615a7b362fd6",
+    "src/content/features/Smokes.astro": "0a44301a0602e81fad54f0895599388aa5d41646aacfe77216728f8590ffdb47",
+    "src/content/features/Tactics.astro": "cad6ad4ffc6290f25022b6795557418dc0b82756773f9d093acd1c4e0cc6b1e1",
+    "src/content/guides/Binds.astro": "edacf6e314c086f77a9ec43549c0e07202b575b3971ee426dfae1891f54326cf",
+    "src/content/guides/Calculator.astro": "8eb3c6b3fb1de5a219979377f96eed7dff4e0d0db2653ce344d9413642220fca",
+    "src/content/guides/Guides.astro": "b375130c587ba7c7d9a7bf0103dc0ed7d91b91c2ab8ced73d6368adfda7b145b",
+    "src/content/guides/LevelTen.astro": "077ba064d5116f93b78d984fc5c810fea6a038fbf4b32b6654de41529af730c7",
+    "src/content/guides/Practice.astro": "050c5a5f5e3ae3336bee621a4c17ecdb805f344d5e3c568e0a91407b0b2c0309",
+    "src/data/pages/features.ts": "dc1d37714596165a9e3b92d9b652fbb4c7496eb63910a73685169cf3322aca0e",
+    "src/data/pages/guides.ts": "e627e0813ed70c7380db443ab88160e1533a5b6ce4416be90f380b43c8191be2",
+    "src/data/pages/maps.ts": "535a2de21b47c22635c8b63f7c4bd34f3f10c70cee3326ed14833b16ee520ea4",
+    "src/data/pages/tools.ts": "659e0e037cab3d30a77ed8e07f5e2c23a834a1308e29a0a8d00a6cfe6d47587b",
+    "src/data/pages/updates.ts": "b9b6585b72596c5d3ffe318ec5cb938cf7ef2325cc2a5833e348dc118b4e0ab8",
+    "src/i18n/locales/en/calculator.ts": "d84b17f39d8ed7061791680da83e29acea8b505b5390d83e841363416e506fba",
+    "src/i18n/locales/en/interface.ts": "18f4bbe5c7d729b52c6186bbdca726c3bba7401b4676e2f86ef354aaea945574",
+    "src/i18n/locales/en/lineups.ts": "22db89af747d320458ffcfb392634e23311f4aa5d9ce6534dd871ccc08f456bc",
+    "src/i18n/locales/en/media.ts": "074a07169ce1ee685b6ee0a5aedf3458ce589305649941d4fc81506615c14295",
+    "src/i18n/locales/en/messages.ts": "e95418aebd890580625d64c6814de85498ef3b9e6557129dd211023afe945c71",
+    "src/i18n/locales/en/sections.ts": "0d3ca2d53de16941f1d721940b5aafb36f8d78987879aadf33e86dc609929785",
+    "src/i18n/locales/en/views.ts": "dbff93b7b0405308a0a16d8f02ba3ccd3ab5d811c8fd099b88008606f221d166",
+    "src/i18n/locales/en/vocabulary.ts": "a0b7dbe903b070c744e6ba4bd56200e0925ef19fea98dd92f07d0218c5c4b46c"
+  }
+}

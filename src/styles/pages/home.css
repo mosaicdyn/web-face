@@ -55,7 +55,7 @@
 }
 .hero__title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight, 400);
   font-size: clamp(48px, 4.45vw, 64px);
   line-height: 1;
   letter-spacing: -0.06em;
@@ -122,6 +122,7 @@
 }
 .download-card__title {
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight, 400);
   font-size: 20px;
   line-height: 1.1;
   letter-spacing: -0.02em;

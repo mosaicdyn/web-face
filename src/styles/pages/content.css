@@ -37,7 +37,7 @@
 }
 .page-title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight, 400);
   text-transform: uppercase;
   font-size: 64px;
   line-height: 1;
@@ -93,7 +93,7 @@
 .stat-line strong {
   display: block;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight, 400);
   font-size: 26px;
   color: var(--white);
   line-height: 1.1;
@@ -213,7 +213,7 @@ a.tile:hover {
 }
 .tile__title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight, 400);
   font-size: 22px;
   line-height: 1.2;
 }
@@ -238,6 +238,7 @@ a.tile:hover {
   background: rgba(0, 255, 196, 0.1);
   color: var(--accent);
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight, 400);
   font-size: 18px;
 }
 
@@ -252,6 +253,7 @@ a.tile:hover {
   border-radius: 322px;
   background: rgba(255, 255, 255, 0.04);
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight, 400);
   font-size: 14px;
 }
 
@@ -260,7 +262,7 @@ a.tile:hover {
 }
 .prose h2 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight, 400);
   text-transform: uppercase;
   font-size: 32px;
   line-height: 1.1;
@@ -476,7 +478,7 @@ a.tile:hover {
 }
 .cta-band__title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight, 400);
   text-transform: uppercase;
   font-size: 40px;
   line-height: 1.05;

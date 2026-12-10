@@ -1,0 +1,474 @@
+{
+  "locale": "pt-BR",
+  "sourceSha256": "6e37db302b3ecba21df361f93125914e8530d34c9bcc962ebc35ab3ab5070a58",
+  "entries": {
+    "1849827110444052": {
+      "title": "Ajustes no Cobblestone após seu retorno",
+      "tags": ["Mapas"],
+      "points": [
+        "Cobblestone: bloqueado um ponto na torre Princess onde era possível jogar a bomba para fora do alcance.",
+        "Cobblestone: corrigidos tiros através de paredes, boosts, bordas acessíveis e frestas indevidas, além de melhorias no deslocamento pelo mapa.",
+        "Cobblestone: as granadas não atravessam mais o chão em um ponto do B.",
+        "As animações de recarga silenciosa em terceira pessoa agora são reproduzidas na velocidade correta."
+      ],
+      "matters": "O Cobblestone acabou de voltar ao matchmaking, então espere mais ajustes desse tipo por algum tempo."
+    },
+    "1849827110426557": {
+      "title": "Exploit de granadas no B do Inferno corrigido e mais ajustes no Cobblestone",
+      "tags": ["Mapas", "Granadas"],
+      "points": [
+        "Inferno: corrigido um ponto que permitia explorar lançamentos de granadas e molotovs de Church para Dark no bombsite B.",
+        "Cobblestone: corrigidas bordas acessíveis no Long A, um skybox vazio e um bloqueio de áudio perto do meio/A. Adicionada colisão para granadas no para-choque da van.",
+        "Nova animação de recarga lenta e silenciosa para a AWP.",
+        "Jogadores na Suíça agora abrem recipientes pelo Scanner de Raio-X no inventário."
+      ],
+      "matters": "Se você usava um lançamento de Church para Dark no B do Inferno, confira-o no treino antes de depender dele."
+    },
+    "1849827110421976": {
+      "title": "Central do Major de Singapura e Cobblestone de volta ao matchmaking",
+      "tags": ["Major", "Mapas"],
+      "points": [
+        "A central do PGL Singapore 2026 Major está disponível, com itens do torneio, Pick’Em e Passe de Espectador com moeda aprimorável e classificação.",
+        "Cobblestone entra no Casual, Competitivo, Braço Direito, Retomada e Mata-Mata. Boulder, Fachwerk e Shelter saem do matchmaking oficial.",
+        "Oito novos kits de música Monstercat.",
+        "Correções no movimento da cabeça em ângulos extremos de mira, na postura de mira baixa do lado TR e nos kits de desarme em Retomada. Bots TR agora atacam CTs que estão desarmando."
+      ]
+    },
+    "1849192144180746": {
+      "title": "Correções de animação e estabilidade",
+      "tags": ["Desempenho"],
+      "points": [
+        "Menos saltos bruscos na animação ao trocar de arma ou recarregar em ângulos extremos.",
+        "Corrigidos o deslocamento dos bots em Retomada e um travamento de renderização no DirectX 11.",
+        "Melhor detecção de processadores AVX e AVX-512, além de ajustes de estabilidade e desempenho."
+      ]
+    },
+    "1848557880481353": {
+      "title": "Retomadas mais rápidas e truques da galinha de estimação",
+      "tags": ["Jogabilidade", "Oficina"],
+      "points": [
+        "Retomada: o desarme termina imediatamente quando há tempo suficiente e não restam granadas que possam impedi-lo. O tempo de congelamento e o atraso para reiniciar foram reduzidos.",
+        "Marque sua galinha de estimação durante o tempo de congelamento para ela fazer um truque. O nome fica oculto quando textos personalizados de itens estão desativados.",
+        "Os scripts de mapas da Oficina foram reorganizados em torno de uma nova exportação Entities, com pontos de integração para controlar bots."
+      ]
+    },
+    "1847920302232686": {
+      "title": "Recarga silenciosa: segurar ou alternar",
+      "tags": ["Jogabilidade"],
+      "points": [
+        "Nova configuração para a recarga silenciosa: segurar ou alternar. No modo de alternância, você pode soltar a tecla depois do início e apertá-la novamente para voltar à recarga rápida.",
+        "O primeiro som da recarga não é mais emitido quando você solicita uma recarga silenciosa.",
+        "Corrigidos líquidos que ficavam pretos em placas AMD e alguns erros ao retroceder demos."
+      ],
+      "matters": "Se segurar a tecla de recarga atrapalha nos clutches, mude a recarga silenciosa para o modo de alternância."
+    },
+    "1847286114034398": {
+      "title": "Grande atualização de scripts para criadores da Oficina",
+      "tags": ["Oficina"],
+      "points": [
+        "Novas ferramentas de script para mapas personalizados: pré-carregamento de recursos, eventos de reféns, leitura e alteração de variáveis do console e regras como aquecimento, placar e encerramento do round.",
+        "Elementos do radar agora podem aparecer em todos os modos, além do Rush.",
+        "Os avisos de script ficaram mais detalhados e mostram a pilha de chamadas."
+      ]
+    },
+    "1846651706675829": {
+      "title": "Melhorias no visualizador de demos",
+      "tags": ["Demos"],
+      "points": [
+        "Os downloads de demos e replays agora mostram uma barra de progresso.",
+        "A câmera é controlada ao clicar e arrastar. As câmeras livre e de acompanhamento funcionam com a demo pausada.",
+        "A navegação para outros momentos da demo ficou mais confiável.",
+        "As animações de recarga da AUG acompanham o novo tempo reduzido. A lista de comandos de rádio permitidos ficou explícita."
+      ],
+      "matters": "Ficou mais fácil analisar suas demos: pause e mova a câmera para conferir onde cada jogador estava."
+    },
+    "1846018067931597": {
+      "title": "AUG recarrega meio segundo mais rápido",
+      "tags": ["Jogabilidade"],
+      "points": [
+        "A recarga da AUG ficou meio segundo mais curta.",
+        "Kits de desarme no chão recebem um ícone de marcação.",
+        "Corrigidos o som da Desert Eagle durante a recarga silenciosa e ruídos de ambiente nas demos."
+      ],
+      "matters": "A recarga mais rápida melhora um pouco a AUG em confrontos longos do lado CT."
+    },
+    "1845383656394875": {
+      "title": "Gerencie mapas da Oficina pelo menu Jogar",
+      "tags": ["Diversos"],
+      "points": [
+        "Novos botões no menu Jogar permitem gerenciar os mapas da Oficina que você baixou.",
+        "As páginas do álbum de fotos do animal de estimação agora têm texto localizado.",
+        "Ajuste no cache de shaders do renderizador Vulkan."
+      ]
+    },
+    "1845383656387875": {
+      "title": "Correção da mira de granadas e iluminação melhor no Warehouse",
+      "tags": ["Mira"],
+      "points": [
+        "A mira de granadas agora é desenhada corretamente com espessura de 3 pixels.",
+        "Os agentes usam as luvas equipadas na cabine de fotos e no menu de compra.",
+        "Melhorias de iluminação no Warehouse. Mapas da Oficina aceitam as novas configurações de mira."
+      ]
+    },
+    "1845383656379136": {
+      "title": "Mira de granadas no tempo de congelamento para smokes instantâneas",
+      "tags": ["Mira", "Granadas"],
+      "points": [
+        "Segure qualquer botão de lançamento de granada durante o tempo de congelamento para ver a mira de granadas e alinhar smokes instantâneas.",
+        "Novas opções de mira: cor do contorno, estilo Static Quadrant e espaçamento negativo no estilo dinâmico clássico.",
+        "O código de compartilhamento da mira mudou de formato e passou a incluir as opções do ponto da mira telescópica.",
+        "Corrigida a exibição da imprecisão e da dispersão das armas."
+      ],
+      "matters": "Ficou mais fácil mirar smokes instantâneas antes do round: segure o botão de lançamento e alinhe com a mira de granadas."
+    },
+    "1844751498232642": {
+      "title": "Correções nos mapas do Rush",
+      "tags": ["Rush"],
+      "points": [
+        "Fechadas pequenas frestas em várias salas do Rush.",
+        "Ajustes de colisão nas salas Castle dos lados TR e CT."
+      ]
+    },
+    "1844751498226015": {
+      "title": "Correções no Rush e opção de clan tags para servidores",
+      "tags": ["Rush", "Jogabilidade"],
+      "points": [
+        "Mais correções de frestas e colisão no Rush.",
+        "Sons de recarga alta não continuam mais quando você tenta recarregar silenciosamente.",
+        "Servidores da comunidade podem desativar clan tags com uma nova configuração."
+      ]
+    },
+    "1844751498222773": {
+      "title": "Atalhos indevidos de recarga silenciosa removidos",
+      "tags": ["Jogabilidade", "Rush"],
+      "points": [
+        "Corrigido um truque que deixava a recarga silenciosa um pouco mais rápida ao tocar na tecla antes de segurá-la.",
+        "A recarga silenciosa não permite mais que escopetas disparem mais rápido.",
+        "O Rush mostra as regras na tela de carregamento e muda os critérios de expulsão por dano à equipe."
+      ]
+    },
+    "1844751498219795": {
+      "title": "Ajustes de tempo no Rush e miras medidas em pixels",
+      "tags": ["Rush", "Mira"],
+      "points": [
+        "Rush: a contagem após uma eliminação passa de 7 para 14 segundos nas salas finais e no Convoy. Ela não começa se uma equipe morrer por suicídio, fogo amigo ou desconexões. Aquecimento, congelamento e pausas ficaram mais curtos.",
+        "Espessura, comprimento e espaçamento da mira agora são definidos em pixels e se ajustam automaticamente à resolução.",
+        "Nova opção de meio contorno e estilo quadrado estático. Os estilos dinâmicos usam uma base de 64 pixels para a dispersão.",
+        "Clan tags aparecem no histórico de eliminações."
+      ],
+      "matters": "Os valores da mira agora representam pixels. Confira a mira depois de trocar a resolução ou carregar uma configuração antiga."
+    },
+    "1844751498216924": {
+      "title": "Nova seleção de mapas no Premier, modo Rush, recarga silenciosa e novas miras",
+      "tags": ["Premier", "Jogabilidade", "Mira", "Mapas", "Granadas"],
+      "points": [
+        "A escolha de mapas no Premier mudou: a equipe 1 escolhe um mapa, a equipe 2 escolhe dois, a equipe 1 escolhe mais um e um dos quatro é sorteado.",
+        "Novo modo 3 contra 3, Rush: atravesse arenas aleatórias até o castelo inimigo e controle a torre para vencer o round.",
+        "Segure a tecla de recarga para recarregar de forma silenciosa e lenta. Sair da mira de uma sniper é silencioso, e as marcas de impacto de tiros ficaram mais claras.",
+        "ammo_grenade_limit_total agora também limita quantas granadas você pode comprar por round.",
+        "As miras deixam de depender da resolução, ganham a aba Mira/Miras telescópicas e usam Dynamic Quad como estilo padrão.",
+        "Correções em Ancient, incluindo colisão de granadas em Jaguar, Cache, Mirage e Train. Clan tags para grupos Steam e adesivos na C4."
+      ],
+      "matters": "No Premier, você jogará com mais frequência nos mapas que sua equipe escolheu. Conhecer bem um pequeno grupo de mapas passa a valer ainda mais."
+    },
+    "1843481262690556": {
+      "title": "Correções no Cache e chat oculto nas demos",
+      "tags": ["Mapas", "Demos"],
+      "points": [
+        "Cache: corrigidas frestas e uma posição de tiro através da parede no B. Adicionado um spawn CT competitivo que faltava e mais spawns TR.",
+        "O chat voltou a ser criptografado nas demos: o chat da equipe não pode ser lido e o chat geral só aparece no visualizador dentro do jogo.",
+        "As ferramentas de script de câmera e HUD personalizados foram reformuladas para criadores de mapas."
+      ]
+    },
+    "1841579228676851": {
+      "title": "Ferramentas de HUD e câmera personalizados para mapas da Oficina",
+      "tags": ["Oficina"],
+      "points": [
+        "Mapas com scripts podem mostrar uma interface própria com uma nova entidade de HUD personalizado estilizada por CSS.",
+        "Uma nova entidade de câmera permite controlar a visão do jogador sem movê-lo.",
+        "Novos eventos de script de plant e desarme da bomba, além de registros de erro melhores."
+      ]
+    },
+    "1841579228663932": {
+      "title": "Mapas da comunidade atualizados e correção de velocidade junto a paredes",
+      "tags": ["Mapas", "Jogabilidade"],
+      "points": [
+        "Boulder e Poseidon foram atualizados para as versões mais recentes da Oficina.",
+        "Corrigida uma situação em que jogadores corriam rápido demais ao se mover contra paredes."
+      ]
+    },
+    "1840944183775194": {
+      "title": "Fachwerk e Shelter atualizados",
+      "tags": ["Mapas"],
+      "points": [
+        "Fachwerk e Shelter foram atualizados para as versões mais recentes da Oficina."
+      ]
+    },
+    "1839676055895877": {
+      "title": "Granadas deixam de atravessar paredes e ajustes no Cache",
+      "tags": ["Granadas", "Mapas"],
+      "points": [
+        "Corrigida uma situação em que era possível lançar granadas através da geometria do mapa.",
+        "Cache: corrigidas frestas, colisões e elementos que piscavam. Removido um ponto de boost em Outside A.",
+        "Novos eventos de granadas e bomba para scripts de mapas."
+      ],
+      "matters": "Lineups que dependiam de atravessar uma parede deixaram de funcionar. Teste novamente os lançamentos que pareciam estranhos."
+    },
+    "1839676055881227": {
+      "title": "Adesivos do Major de Colônia e correção do VACnet",
+      "tags": ["Major", "Mapas"],
+      "points": [
+        "Adesivos Ranked Series de Cologne 2026 à venda, com metade dos royalties destinada a jogadores, equipes e organizador. A loja de Colônia fica aberta até 29 de setembro.",
+        "Corrigido um erro que permitia a alguns jogadores evitar o VACnet.",
+        "Boulder, Fachwerk e Shelter foram atualizados para as versões mais recentes da Oficina."
+      ]
+    },
+    "1838407329267700": {
+      "title": "Explosão da C4 passa a afetar smokes e molotovs",
+      "tags": ["Jogabilidade", "Granadas"],
+      "points": [
+        "A explosão da C4 agora interage com a fumaça e com o fogo de molotovs e incendiárias.",
+        "A prévia de vida após o dano da bomba aparece quando ela se torna audível.",
+        "Fachwerk, Boulder e Debris foram atualizados para as versões mais recentes da Oficina."
+      ],
+      "matters": "Smokes e molotovs de pós-plant junto à bomba são dispersadas quando ela explode. Leve isso em conta nos últimos segundos do retake."
+    },
+    "1838407329252903": {
+      "title": "Atualizações nos mapas da comunidade",
+      "tags": ["Mapas"],
+      "points": [
+        "Fachwerk, Boulder, Shelter e El Dorado foram atualizados para as versões mais recentes da Oficina.",
+        "Correções de estabilidade e segurança."
+      ]
+    },
+    "1836506165584645": {
+      "title": "Ajustes no novo dano da C4",
+      "tags": ["Jogabilidade"],
+      "points": [
+        "A nova explosão da C4 não causa mais pelo menos um ponto de dano em todo o mapa.",
+        "Corrigido dano incorreto da C4 perto dos limites entre áreas do mapa.",
+        "A explosão empurra com mais força as armas no chão."
+      ]
+    },
+    "1836506165581827": {
+      "title": "Quinta temporada do Premier: entra Cache, sai Overpass e muda o dano da C4",
+      "tags": ["Premier", "Mapas", "Jogabilidade"],
+      "points": [
+        "Começa a quinta temporada do Premier. O Cache entra na rotação Active Duty e o Overpass sai.",
+        "O dano da explosão da C4 foi reformulado em todos os mapas oficiais de desarme. Ele segue valores pré-calculados em cada mapa, e a onda de choque se espalha a partir do centro em vez de atingir tudo ao mesmo tempo.",
+        "Mapas da comunidade: Warden, Stronghold, Alpine e Sanctum foram removidos. Boulder, Fachwerk e Shelter entram no Competitivo, Casual e Mata-Mata; Debris e El Dorado entram no Braço Direito.",
+        "Novas coleções de armas e adesivos, atualização do motor Source 2 e correções de colisão no Cache, Dust II e Inferno."
+      ],
+      "matters": "O Cache volta ao competitivo: vale aprender suas smokes básicas. Sua posição na hora da explosão agora faz mais diferença."
+    },
+    "1836506165564135": {
+      "title": "Adesivos dos campeões do Major de Colônia",
+      "tags": ["Major"],
+      "points": [
+        "Adesivos de autógrafos dos campeões de Cologne 2026, Falcons, estão à venda na loja do Major.",
+        "Chaveiros souvenir de destaques com 10 momentos de cada fase do Major."
+      ]
+    },
+    "1835236783558731": {
+      "title": "Histórico de preços na loja do Major e seleção múltipla em unidades de armazenamento",
+      "tags": ["Major", "Diversos"],
+      "points": [
+        "A loja do Major Cologne 2026 mostra o menor e o maior preço dos adesivos nos últimos 7 dias.",
+        "Unidades de armazenamento permitem selecionar vários itens de uma vez.",
+        "Mensagens de erro mais claras quando o inventário está cheio."
+      ]
+    },
+    "1833968530889736": {
+      "title": "Opção de flash para espectadores e correção de boost no Ancient",
+      "tags": ["Mapas", "Diversos"],
+      "points": [
+        "Nova configuração controla a intensidade das flashes para espectadores remotos. O efeito agora é desenhado por baixo do HUD.",
+        "Ancient: ajustes de colisão removeram alguns pontos de boost.",
+        "Sanctum atualizado. É possível salvar adesivos nos favoritos da loja de Colônia."
+      ]
+    },
+    "1833334318570409": {
+      "title": "Central do Major de Colônia e souvenirs em contratos de troca",
+      "tags": ["Major", "Diversos"],
+      "points": [
+        "A central do IEM Cologne 2026 Major foi aberta com Pick’Em e moeda do Passe de Espectador.",
+        "Itens souvenir agora podem ser usados em contratos de troca. Os atributos souvenir são removidos e o resultado é um item comum.",
+        "Espectadores em primeira pessoa veem uma flash mais intensa. A prorrogação aparece corretamente na linha do tempo do placar."
+      ]
+    },
+    "1833334318567523": {
+      "title": "Correções de colisão e passos no Cache",
+      "tags": ["Mapas", "Granadas"],
+      "points": [
+        "Cache: ajustadas as colisões de jogadores e granadas. Materiais das superfícies foram alterados para reproduzir os sons corretos dos passos.",
+        "Cache e Ancient: fechadas frestas relatadas pelos jogadores."
+      ],
+      "matters": "A colisão de granadas no Cache mudou. Confira os lineups aprendidos antes de 20 de maio."
+    },
+    "1832700592799760": {
+      "title": "Jump-throws mais consistentes",
+      "tags": ["Granadas", "Jogabilidade", "Mapas"],
+      "points": [
+        "Os jump-throws de granadas ficaram mais consistentes, e a câmera de prévia desses lançamentos ficou mais precisa.",
+        "Nova configuração aplica a imprecisão de escada a jogadores em cima de uma pilha de dois ou mais jogadores.",
+        "Cache: os revestimentos das janelas agora mostram impactos. Novas colisões de jogadores e granadas ao redor de janelas e da ventilação.",
+        "Correções no modo espectador e novas funções de script de dinheiro e jogadores para criadores de mapas."
+      ],
+      "matters": "Boa notícia para os lineups: jump-throws caem de forma mais consistente e a câmera mostra o local de queda com mais precisão."
+    },
+    "1832700592790456": {
+      "title": "Janelas do Cache bloqueiam tiros e erro de cancelamento de granada corrigido",
+      "tags": ["Mapas", "Granadas"],
+      "points": [
+        "Cache: grades adicionadas a algumas janelas para bloquear tiros. Corrigidos buracos, materiais de superfície e colisões de jogadores e granadas.",
+        "Não é mais possível cancelar um lançamento que já começou ao terminar de puxar o pino.",
+        "Nova versão do hino de MVP dos kits de música NIGHTMODE II."
+      ]
+    },
+    "1832065502813482": {
+      "title": "Ajustes no Cache e kits de música NIGHTMODE II",
+      "tags": ["Mapas", "Granadas", "Diversos"],
+      "points": [
+        "Cache: buracos corrigidos, colisão de granadas simplificada em várias áreas e ajustes de sons e materiais de superfície.",
+        "Kits de música NIGHTMODE II à venda na loja.",
+        "O campo de visão do viewmodel aparece corretamente para outros jogadores. Transições de pouso e pós-processamento ficaram mais suaves.",
+        "Os guias de mapa do Ancient noturno voltaram a carregar. Ajustes na pontuação de armas e nos limites de XP do Mata-Mata."
+      ],
+      "matters": "Colisões mais simples no Cache podem mudar o quique de uma smoke. Teste os lineups depois desta atualização."
+    },
+    "1831432155569878": {
+      "title": "Colisões e posições da bomba no Cache; impacto na mira limitado",
+      "tags": ["Mapas", "Jogabilidade"],
+      "points": [
+        "Cache: correções de colisão e geometria por todo o mapa. A bomba não pode mais cair fora do alcance em alguns pontos.",
+        "O deslocamento da mira causado por dano foi limitado a 90 graus.",
+        "As mãos não mudam mais bruscamente de posição ao fazer counter-strafe com uma granada equipada.",
+        "Corrigido um travamento na compilação de shaders em algumas GPUs antigas."
+      ]
+    },
+    "1831432155566354": {
+      "title": "Várias áreas do Cache refeitas e canto do Xbox bloqueado",
+      "tags": ["Mapas", "Granadas"],
+      "points": [
+        "Cache: raio de explosão da bomba ampliado, e-box do A reformulado, moldura de Checkers em B Main rebaixada e ar-condicionado sobre Sandbags removido. Corrigidos tiros através de paredes em A Main e ajustadas colisões de granadas e jogadores pelo mapa.",
+        "Dust II: não é mais possível enxergar através do canto de Mid Box, o Xbox.",
+        "Iluminação das smokes mais consistente e possível correção de uma falha que cortava todo o áudio."
+      ],
+      "matters": "A colisão de granadas mudou por todo o Cache um dia após sua chegada. Confira os lineups feitos antes de 29 de abril."
+    },
+    "1831432155563523": {
+      "title": "Cache chega ao matchmaking e ponto de salto do Xbox retorna",
+      "tags": ["Mapas"],
+      "points": [
+        "Cache adicionado ao Competitivo, Casual, Mata-Mata e Retomada.",
+        "Dust II: Mid Box, o Xbox, foi aberto de novo para trazer de volta um ponto de salto escondido. Desta vez foi intencional, segundo a Valve.",
+        "Office: a lona sobre as caixas perto do spawn CT agora tem colisão. Stronghold e Poseidon atualizados.",
+        "As facas Talon e Karambit são seguradas corretamente durante o desarme."
+      ]
+    },
+    "1830797770237569": {
+      "title": "Correções de animação e guias adaptados à nova suavização do chão",
+      "tags": ["Animação", "Granadas"],
+      "points": [
+        "Várias correções de animação: Dual Berettas, posição dos pés, passos interrompidos, movimentos bruscos das pernas e plant da bomba em terceira pessoa.",
+        "Os guias oficiais de mapa foram ajustados à nova suavização das superfícies.",
+        "Armas silenciadas no chão exibem o silenciador corretamente. Corrigido um travamento ao iniciar com dispositivo de áudio diferente do padrão."
+      ],
+      "matters": "Os guias foram adaptados à nova suavização do chão. Use as versões atuais, não capturas de tela anteriores a abril."
+    },
+    "1830797770231786": {
+      "title": "Suavização em bordas estreitas e limite de ofertas de troca",
+      "tags": ["Jogabilidade", "Diversos"],
+      "points": [
+        "Ajustada a suavização do chão em bordas muito estreitas onde é possível ficar em pé.",
+        "Ofertas de troca com itens de CS2 foram limitadas a 1000 itens."
+      ]
+    },
+    "1830797770229332": {
+      "title": "Câmera de recuo volta a lembrar o CS:GO",
+      "tags": ["Jogabilidade"],
+      "points": [
+        "O movimento da câmera causado pelo recuo ficou mais parecido com o CS:GO. As balas continuam seguindo o comportamento do CS2.",
+        "Você sente todo o impacto na câmera ao receber um tiro, independentemente do ping. O efeito sobre as balas continua sendo aplicado imediatamente no servidor.",
+        "Corrigidas transições instantâneas para agachar no ar."
+      ]
+    },
+    "1830163047267453": {
+      "title": "Intervalo entre tiros em rajada restaurado",
+      "tags": ["Jogabilidade"],
+      "points": [
+        "Corrigido um erro que removia o intervalo entre as balas no disparo em rajada."
+      ]
+    },
+    "1830163047267301": {
+      "title": "Novo sistema de animação disponível para todos",
+      "tags": ["Animação", "Jogabilidade"],
+      "points": [
+        "Todas as mudanças do beta Animgraph 2 chegaram à versão principal.",
+        "Corrigido um truque que permitia subir escadas silenciosamente na velocidade de corrida.",
+        "Ajustada a suavização no encontro de declives com chão plano. Granadas mantêm o tamanho correto depois de serem largadas e recolhidas.",
+        "Corrigido um travamento na troca de CT para TR no intervalo."
+      ],
+      "matters": "O Animgraph 2 altera a altura do jogador em declives, como explicado em 1º de abril. Lineups lançados de rampas podem cair em outro lugar."
+    },
+    "1830163047261361": {
+      "title": "Beta Animgraph 2: correções no lançamento de HE e no plant",
+      "tags": ["Beta", "Animação"],
+      "points": [
+        "Apenas no beta: corrigidas a animação de lançamento da HE, a posição dos pés em repouso e as animações de giro durante o plant.",
+        "Corrigida a troca rápida de armas enquanto se segura a inspeção. Ajustado o movimento da cabeça no counter-strafe."
+      ]
+    },
+    "1830163047252212": {
+      "title": "Beta Animgraph 2: correções de postura e troca de armas",
+      "tags": ["Beta", "Animação"],
+      "points": [
+        "Apenas no beta: corrigidas posturas incorretas ao recuar para cantos, travadinhas na mira em terceira pessoa e saltos de animação ao trocar de arma depois de lançar uma granada.",
+        "Corrigida uma maneira de descer escadas mais rápido que antes."
+      ]
+    },
+    "1829528821308514": {
+      "title": "Beta Animgraph 2: menos tráfego de rede",
+      "tags": ["Beta", "Desempenho"],
+      "points": ["Apenas no beta: menor consumo de banda de rede."]
+    },
+    "1828894815556043": {
+      "title": "Beta Animgraph 2: novas animações e altura consistente em declives",
+      "tags": ["Beta", "Animação", "Granadas"],
+      "points": [
+        "O novo sistema de animação Animgraph 2 chega ao beta. Todas as animações em terceira pessoa foram refeitas e usam menos CPU e rede.",
+        "A altura do jogador nas rampas passa a ser a mesma, independentemente da direção de entrada. A Valve alerta que lineups lançados de declives podem ter mudado.",
+        "Uma verificação de visibilidade na GPU impede que jogadores apareçam através de paredes finas quando nenhuma parte do corpo está visível.",
+        "Ajustes na mixagem deixam os sons de aterrissagem de saltos mais fáceis de ouvir durante confrontos. Novo som ao equipar a C4."
+      ],
+      "matters": "Se um lineup começa em uma rampa ou declive, teste novamente: sua altura de visão ali pode ter mudado desde abril."
+    },
+    "1827626365751572": {
+      "title": "Recargas descartam o carregador e guias de mapa chegam ao Competitivo",
+      "tags": ["Jogabilidade", "Granadas"],
+      "points": [
+        "Ao recarregar uma arma de carregador, as balas restantes nele são descartadas e um carregador novo é retirado da reserva, exibida como carregadores, cartuchos ou balas.",
+        "A quantidade de carregadores de reserva foi ajustada por arma. O nível de preenchimento do carregador aparece abaixo da contagem de munição.",
+        "Guias de mapa são permitidos de forma limitada no Competitivo e em Retomada: nos primeiros 5 rounds de cada metade e com até 30 pontos. Guias básicos foram adicionados a cada mapa Active Duty.",
+        "Você pode entrar na partida de amigos em mapas de Treino ou da Oficina pelo menu de amigos, se o grupo estiver aberto."
+      ],
+      "matters": "Evite recarregar por hábito: cada recarga antecipada agora custa balas. Você também pode levar um pequeno conjunto de lineups para o Competitivo pelos guias de mapa."
+    },
+    "1826992588602521": {
+      "title": "Scanner de Raio-X para Alemanha e Países Baixos",
+      "tags": ["Diversos"],
+      "points": [
+        "Na Alemanha e nos Países Baixos, recipientes só podem ser abertos pelo Scanner de Raio-X no inventário. Ele inclui uma P250 | X-Ray gratuita e inegociável.",
+        "Recipientes sem chave, como pacotes souvenir, continuam abrindo normalmente."
+      ]
+    },
+    "1826992588591189": {
+      "title": "Coleção Dead Hand",
+      "tags": ["Diversos", "Mapas"],
+      "points": [
+        "A coleção Dead Hand traz 17 acabamentos da comunidade e 22 novas luvas como itens especiais raros, disponíveis pelo Dead Hand Terminal dos drops semanais.",
+        "Dust II: fechada uma pequena fresta em uma porta de Outside Long. Alpine atualizado."
+      ]
+    }
+  }
+}

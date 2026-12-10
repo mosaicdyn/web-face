@@ -1,0 +1,116 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import ModeCards from '../../../sections/lineups/ModeCards.astro';
+import MapLinks from '../../../sections/lineups/MapLinks.astro';
+import CodeBlock from '../../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection>
+  <SectionHeading
+    title={'Вибери тип гранати'}
+    lead={
+      'У RushB розкидки впорядковано за картою, типом гранати й стороною, щоб знайти потрібний кидок за кілька дотиків.'
+    }
+    left={true}
+  />
+  <GrenadeTypes />
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading
+    title={'Одиночні гранати та комбінації'}
+    lead={
+      'Для кожної карти в RushB є два режими. Перемикай їх угорі екрана карти.'
+    }
+    left={true}
+  />
+  <ModeCards
+    items={[
+      {
+        kicker: 'Single',
+        title: 'Одна граната — одна розкидка',
+        img: [
+          'screen-nades-single.webp',
+          'RushB: режим Single на радарі Mirage з кидками з однієї позиції; інтерфейс англійською',
+        ],
+        text: 'Натисни на гранату на радарі, щоб побачити кидок: де стати, куди цілитися та як кинути — наприклад, у бігу лівою кнопкою. Покрокові зображення починаються зі стартової позиції, а відео показує весь кидок.',
+      },
+      {
+        kicker: 'Combo',
+        title: 'Набір гранат для спільної дії',
+        img: [
+          'screen-nades-combo.webp',
+          'RushB: режим Combo на радарі Mirage зі значками гранат і гравців; інтерфейс англійською',
+        ],
+        text: 'Combo об’єднує гранати для одного задуму: наприклад два смоки, флешку та HE для виходу на B. Натисни на гранату або гравця на радарі, щоб відкрити комбінацію й побачити всі її кидки.',
+      },
+    ]}
+  />
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Як працюють розкидки в RushB'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: 'Вибери карту',
+        text: 'Відкрий карту та вибери Single для одного кидка або Combo для набору гранат.',
+      },
+      {
+        title: 'Налаштуй фільтри',
+        text: 'Вибери потрібний тип гранати або фільтри ретейків, миттєвих та односторонніх смоків.',
+      },
+      {
+        title: 'Натисни на місце падіння',
+        text: 'Радар показує, куди падає кожна граната. Натисни на точку, щоб побачити всі способи туди докинути.',
+      },
+      {
+        title: 'Повтори кидок',
+        text: 'Звір позицію, орієнтир і техніку, переглянь покрокові зображення та відео.',
+      },
+    ]}
+    columns={4}
+    numbered={true}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2 id="maps">Розкидки для змагального пулу карт</h2>
+    <p>
+      Active Duty від Valve — це карти Premier і мейджорів. Від липня 2026 року
+      до пулу входять ці сім карт. Відкрий потрібну, щоб переглянути безкоштовні
+      розкидки з відео:
+    </p>
+  </div>
+  <MapLinks />
+  <div class="prose">
+    <p class="prose-spaced">
+      У RushB понад 2000 розкидок для змагальних карт — від стандартних смоків,
+      які використовує кожна команда, до професійних гранат. Одиночні кидки,
+      комбінації та кілька варіантів з однієї позиції впорядковано за картою й
+      ситуацією.
+    </p>
+    <h2>Як швидше тренувати розкидки</h2>
+    <p>
+      Вивчи розкидку в приватному матчі, перш ніж використовувати її в Premier
+      чи на FACEIT. Запусти офлайн-гру, відкрий консоль і встав цей конфіг:
+    </p>
+    <CodeBlock
+      text={
+        'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_prac_trailtime 8\nmp_buy_anywhere 1\nmp_buytime 9999\nmp_freezetime 0\nmp_roundtime_defuse 60\nmp_warmup_end\nbind n sv_rethrow_last_grenade'
+      }
+    />
+    <p>
+      Тепер у тебе необмежені гранати, камера місця падіння, а <code>N</code>{' '}
+      повторює останній кидок без повернення на стартову позицію. Усі команди,
+      бінди й план тренування — у посібнику{' '}
+      <a href="/uk/guides/cs2-practice-commands/">
+        як тренувати розкидки в CS2
+      </a>
+      .
+    </p>
+    <JumpThrowNote />
+  </div>
+</ContentSection>

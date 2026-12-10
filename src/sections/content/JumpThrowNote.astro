@@ -1,23 +1,12 @@
 ---
-import { localeFromPath } from '../../i18n/routes';
-const pl = localeFromPath(Astro.url.pathname) === 'pl';
+import { localeFromPath } from '../../i18n/config';
+import { sectionCopy } from '../../i18n/sections';
+const copy = sectionCopy(localeFromPath(Astro.url.pathname)).jumpThrow;
 ---
 
-{pl ? (
-  <p class="note">
-    <strong>Bindy do jumpthrow.</strong> Od aktualizacji z sierpnia 2024 r.
-    bindy łączące kilka działań związanych z ruchem lub atakiem (np. jumpthrow
-    lub null bind) nie działają na serwerach Valve. Jumpthrow jest powtarzalny
-    bez binda: skocz i wypuść granat w tej samej chwili. Bind wykonujący jedną
-    czynność, np. <code>bind mwheelup +jump</code>, nadal działa.
-  </p>
-) : (
-  <p class="note">
-    <strong>About jump-throw binds.</strong> Since the August 2024 update, binds
-    that combine more than one movement or attack action (for example a
-    jump-throw or null bind) no longer work on Valve servers. Valve made the
-    jump-throw reliable without a bind: jump and release the grenade at the same
-    time. A single-action bind such as <code>bind mwheelup +jump</code>
-    is still fine.
-  </p>
-)}
+<p class="note">
+  <strong>{copy.heading}</strong> {copy.beforeCode}{' '}
+  <code>bind mwheelup +jump</code>
+  {copy.afterCode.startsWith(',') ? '' : ' '}
+  {copy.afterCode}
+</p>

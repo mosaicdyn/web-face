@@ -1,0 +1,129 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import CodeBlock from '../../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>O que é um bind</h2>
+    <p>
+      Um bind associa uma tecla a um comando. Em vez de digitar no console toda
+      vez, você aperta uma tecla. Binds servem para pular com a roda do mouse,
+      executar comandos de treino, controlar voz e volume, comprar e muito mais.
+    </p>
+    <h2>Como abrir o console no CS2</h2>
+    <ol>
+      <li>
+        Vá a <strong>Configurações → Jogo</strong> e habilite{' '}
+        <strong>Ativar console de desenvolvedor (~)</strong>.
+      </li>
+      <li>
+        Pressione <code>~</code> no jogo para abrir o console.
+      </li>
+      <li>
+        Digite um comando e pressione Enter. Um bind tem este formato:{' '}
+        <code>bind "KEY" "command"</code>.
+      </li>
+    </ol>
+    <h2>Binds que funcionam em 2026</h2>
+    <p>
+      Nos servidores da Valve, um bind é permitido quando uma tecla executa uma
+      ação. Um dos mais usados é o pulo na roda do mouse:
+    </p>
+    <CodeBlock text={'bind mwheelup +jump\nbind mwheeldown +jump'} />
+    <JumpThrowNote />
+    <h2>Binds de granadas: uma tecla para cada uma</h2>
+    <p>
+      Por padrão, <code>4</code> alterna entre as granadas. No meio da troca,
+      você pode puxar uma flash quando queria uma smoke. Configure uma tecla
+      para cada granada. Como cada tecla seleciona apenas uma granada, esses
+      binds são permitidos em todos os servidores. Cole estas linhas no console
+      ou no autoexec:
+    </p>
+    <CodeBlock
+      text={'bind z "slot7"\nbind x "slot8"\nbind c "slot6"\nbind v "slot10"'}
+    />
+    <p>
+      A flash fica no <code>Z</code>, a smoke no <code>X</code>, a HE no{' '}
+      <code>C</code> e a molotov no <code>V</code>. Use as teclas que preferir.
+      Estes são os comandos de slot de cada granada:
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>Comando</th>
+          <th>Seleciona</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>slot6</code>
+          </td>
+          <td>Granada HE</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot7</code>
+          </td>
+          <td>Flash</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot8</code>
+          </td>
+          <td>Smoke</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot9</code>
+          </td>
+          <td>Granada de distração</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot10</code>
+          </td>
+          <td>Molotov (TR) ou incendiária (CT)</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Como lançar granadas mais rápido</h2>
+    <ul>
+      <li>
+        <strong>Selecione a granada com a tecla própria</strong> em vez de
+        alternar com <code>4</code>.
+      </li>
+      <li>
+        <strong>Escolha a técnica no caminho:</strong> botão esquerdo para um
+        lançamento longo, direito para um curto por baixo e ambos para uma
+        distância intermediária.
+      </li>
+      <li>
+        <strong>O jump-throw não precisa de bind:</strong> pule e solte a
+        granada ao mesmo tempo.
+      </li>
+      <li>
+        <strong>Conheça o lineup antes do round:</strong> achar a posição e o
+        ponto de mira é o que leva tempo, não o lançamento.
+      </li>
+    </ul>
+    <h2>Comandos para treinar granadas</h2>
+    <p>
+      Granadas infinitas, câmera, repetição do lançamento e remoção de smokes
+      são comandos para o seu próprio servidor. Reunimos tudo, com uma
+      configuração pronta e binds de treino, no guia{' '}
+      <a href="/pt-br/guides/cs2-practice-commands/">
+        como treinar granadas no CS2
+      </a>
+      .
+    </p>
+    <h2>Binds e comandos no RushB</h2>
+    <p>
+      A seção Binds do aplicativo tem binds prontos e uma aba de console com
+      comandos que você copia em um toque, sem precisar procurar em fóruns e
+      guias antigos de CS:GO.
+    </p>
+  </div>
+</ContentSection>

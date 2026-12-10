@@ -1,5 +1,7 @@
 ---
-import { localeFromPath, localeTag, localizedPath } from '../../i18n/routes';
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { formatDate } from '../../i18n/format';
 import { messages } from '../../i18n/messages';
 import type { ContentPage } from '../../data/pages';
 import StoreButtons from '../download/StoreButtons.astro';
@@ -11,14 +13,7 @@ interface Props {
 const { page } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const copy = messages(locale);
-const updated = page.updated
-  ? new Intl.DateTimeFormat(localeTag(locale), {
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format(new Date(`${page.updated}T12:00:00Z`))
-  : '';
+const updated = page.updated ? formatDate(page.updated, locale) : '';
 ---
 
 <section class="page-hero" aria-labelledby="page-title">

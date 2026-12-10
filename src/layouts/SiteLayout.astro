@@ -1,11 +1,10 @@
 ---
+import { localeFromPath, localeConfig } from '../i18n/config';
 import {
-  localeFromPath,
   localizedPath,
-  locales,
   translatedPath,
-  localeConfig,
-} from '../i18n/routes';
+  localeDestinations,
+} from '../i18n/routing';
 import { messages } from '../i18n/messages';
 import { site } from '../data/site';
 import { serializeJsonLd } from '../lib/metadata';
@@ -44,10 +43,10 @@ const locale = localeFromPath(Astro.url.pathname);
 const copy = messages(locale);
 const currentPath = localizedPath(path, locale);
 const canonical = `${site.url}${currentPath}`;
-const alternates = locales.flatMap((language) => {
-  const target = translatedPath(currentPath, language);
-  return target ? [{ language, href: `${site.url}${target}` }] : [];
-});
+const alternates = localeDestinations(currentPath).flatMap(
+  ({ locale, path }) =>
+    path ? [{ language: locale, href: `${site.url}${path}` }] : [],
+);
 ---
 
 <!doctype html>

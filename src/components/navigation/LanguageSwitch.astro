@@ -1,26 +1,11 @@
 ---
-import {
-  type Locale,
-  locales,
-  localeConfig,
-  localeFromPath,
-  translatedPath,
-  englishPath,
-} from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
+import { localeConfig, localeFromPath } from '../../i18n/config';
+import { localeDestinations, englishPath } from '../../i18n/routing';
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const isDownload = englishPath(path) === '/download/';
-const labels: Record<Locale, { language: string; unavailable: string }> = {
-  en: {
-    language: 'Website language',
-    unavailable: 'This document is available in English only',
-  },
-  pl: {
-    language: 'Język strony',
-    unavailable: 'Ten dokument jest dostępny tylko po angielsku',
-  },
-};
-const copy = labels[locale];
+const copy = getInterfaceCopy(locale).languagePicker;
 ---
 
 <nav class="language-switch" aria-label={copy.language}>
@@ -59,8 +44,7 @@ const copy = labels[locale];
       </svg>
     </summary>
     <div class="language-switch__options">
-      {locales.map((target) => {
-        const destination = translatedPath(path, target);
+      {localeDestinations(path).map(({ locale: target, path: destination }) => {
         return destination ? (
           <a
             href={`${destination}${isDownload ? '?stay=1' : ''}`}

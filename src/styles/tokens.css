@@ -6,8 +6,16 @@
   --accent-2: #05e0b2;
   --white: #fff;
   --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-display-weight: 400;
   --font-body:
     'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --container: 1200px;
   --gutter: 120px;
+}
+
+/* Archivo Black has no Cyrillic face. Use the bundled Manrope at its display
+   weight for the entire Ukrainian heading, including Latin CS2 terminology. */
+:root:lang(uk) {
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-display-weight: 800;
 }

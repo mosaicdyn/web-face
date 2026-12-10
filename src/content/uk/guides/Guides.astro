@@ -1,0 +1,55 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+---
+
+<ContentSection tight>
+  <TileGrid
+    items={[
+      {
+        kicker: 'Тренування',
+        title: 'Як тренувати розкидки в CS2',
+        text: 'Тренувальний режим, готовий конфіг, команди для необмежених гранат, повторення кидків і очищення смоків, а також план для запам’ятовування розкидок.',
+        href: '/uk/guides/cs2-practice-commands/',
+        more: 'Читати',
+      },
+      {
+        kicker: 'Бінди',
+        title: 'Бінди CS2 та клавіші для гранат',
+        text: 'Бінди, що працюють на серверах Valve, окремі клавіші для гранат і способи кидати швидше.',
+        href: '/uk/binds/',
+        more: 'Читати',
+      },
+      {
+        kicker: 'FACEIT',
+        title: 'Як досягти рівня 10 FACEIT',
+        text: 'Рівень 10 у цифрах, зміни сезону 10 та звички для підвищення відсотка перемог.',
+        href: '/uk/guides/faceit-level-10/',
+        more: 'Читати',
+      },
+      {
+        kicker: 'Інструмент',
+        title: 'Калькулятор Elo FACEIT',
+        text: 'Твій рівень, Elo до наступного та кількість матчів за твого відсотка перемог.',
+        href: '/uk/tools/faceit-elo-calculator/',
+        more: 'Відкрити',
+      },
+      {
+        kicker: 'Оновлення',
+        title: 'Оновлення CS2 та описи змін',
+        text: 'Останні 50 оновлень Counter-Strike 2 зрозумілою мовою та їхній вплив на твою гру.',
+        href: '/uk/updates/',
+        more: 'Читати',
+      },
+      {
+        kicker: 'Смоки',
+        title: 'Розкидки смоків CS2',
+        text: 'Смоки для виходів і ретейків, односторонні й миттєві розкидки на змагальних картах.',
+        href: '/uk/lineups/smokes/',
+        more: 'Читати',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>

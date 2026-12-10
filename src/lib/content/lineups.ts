@@ -1,10 +1,20 @@
-import type { Locale } from '../../i18n/routes';
-import { polishGrenades, throwTechnique, lineupTag } from '../../i18n/content';
+import type { Locale } from '../../i18n/config';
+import {
+  getVocabulary,
+  grenadeName,
+  throwTechnique,
+  lineupTag,
+} from '../../i18n/vocabulary';
+import { lineupCopy, lineupTitle } from '../../i18n/lineups';
 import { assertCount, assertRecord, assertText } from './validation';
 
-export const GRENADE_ORDER = ['smoke', 'flash', 'molotov', 'he'] as const;
-export type GrenadeType = (typeof GRENADE_ORDER)[number];
-export type Side = 'T' | 'CT';
+import { GRENADE_ORDER, type GrenadeType, type Side } from './grenade-types';
+export {
+  GRENADE_ORDER,
+  grenadeLabels,
+  type GrenadeType,
+  type Side,
+} from './grenade-types';
 
 export interface Lineup {
   side: Side;
@@ -27,13 +37,6 @@ export interface LineupSnapshot {
   cdn: string;
   maps: Record<string, LineupMap>;
 }
-
-export const grenadeLabels: Record<GrenadeType, [string, string]> = {
-  smoke: ['Smoke', 'smokes'],
-  flash: ['Flash', 'flashes'],
-  molotov: ['Molotov', 'molotovs'],
-  he: ['HE grenade', 'HE grenades'],
-};
 
 /** Read only the reviewed free-content snapshot; no runtime API/export is involved. */
 export function parseLineupSnapshot(
@@ -125,39 +128,19 @@ export function groupLineupCards(
     group.push(row);
     groups.set(key, group);
   }
+  const copy = lineupCopy(locale);
   return Array.from(groups.values(), (group) => {
     const first = group[0]!;
-    const word =
-      first.type === 'molotov' && first.side === 'CT'
-        ? 'incendiary'
-        : { smoke: 'smoke', flash: 'flash', molotov: 'molotov', he: 'HE' }[
-            first.type
-          ];
     return {
-      title:
-        locale === 'pl'
-          ? `${first.to} — ${first.type === 'molotov' && first.side === 'CT' ? 'granat zapalający' : polishGrenades[first.type][0].toLocaleLowerCase('pl-PL')}${first.from !== first.to ? ` z pozycji ${first.from}` : ''}`
-          : first.from !== first.to
-            ? `${first.to} ${word} from ${first.from}`
-            : `${first.to} ${word}`,
-      typeLabel:
-        locale === 'pl' && first.type === 'molotov' && first.side === 'CT'
-          ? 'Granat zapalający'
-          : (locale === 'pl' ? polishGrenades : grenadeLabels)[first.type][0],
+      title: lineupTitle(first.to, first.from, first.type, first.side, locale),
+      typeLabel: grenadeName(first.type, first.side, locale),
       tags: Array.from(
         new Set(
           group.flatMap((row) => (row.tag ? [lineupTag(row.tag, locale)] : [])),
         ),
       ).sort(),
       throws: group.map((row, index) => ({
-        label:
-          locale === 'pl'
-            ? group.length === 1
-              ? 'Obejrzyj rzut'
-              : `Obejrzyj rzut ${index + 1}`
-            : group.length === 1
-              ? 'Watch the throw'
-              : `Watch throw ${index + 1}`,
+        label: copy.watch(group.length === 1 ? undefined : index + 1),
         technique: throwTechnique(row.throw, locale),
         url: `${cdn}${encodeURIComponent(row.video)}`,
       })),
@@ -172,18 +155,11 @@ export function mapGroups(map: LineupMap, locale: Locale = 'en') {
       return {
         side,
         count: rows.length,
-        sideName:
-          locale === 'pl'
-            ? side === 'T'
-              ? 'terrorystów'
-              : 'antyterrorystów'
-            : side === 'T'
-              ? 'Terrorist'
-              : 'Counter-Terrorist',
+        sideName: lineupCopy(locale).sideNames[side],
         groups: GRENADE_ORDER.map((type) => ({
           type,
           anchor: `${side.toLowerCase()}-${type}`,
-          plural: (locale === 'pl' ? polishGrenades : grenadeLabels)[type][1],
+          plural: getVocabulary(locale).grenades[type][1],
           rows: rows.filter((row) => row.type === type),
         })).filter((group) => group.rows.length),
       };

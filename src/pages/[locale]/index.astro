@@ -1,0 +1,9 @@
+---
+import Page from '../../views/HomePage.astro';
+import { localizedStaticPaths } from '../../i18n/routing';
+export function getStaticPaths() {
+  return localizedStaticPaths();
+}
+---
+
+<Page />

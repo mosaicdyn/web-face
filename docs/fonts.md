@@ -44,3 +44,9 @@ The downloaded files were identified as WOFF2 by the local `file` utility, and w
 | Manrope Latin Extended variable | `2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b` |
 | Archivo Black OFL               | `3173acd82f8c6159b5b1037b539fcbd4edff68e65c2ea8b9412b5a5ca97b08ff` |
 | Manrope OFL                     | `58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b` |
+
+## Ukrainian coverage — 2026-12-10
+
+Added the official Manrope v23 variable Cyrillic subset, weight 400–800: [Google Fonts source](https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2). The unmodified local `manrope/manrope-cyrillic-variable-400-800.woff2` is 14,368 bytes, SHA-256 `93bef303b8220d2f59dbe8db119891c9f38d94f48a26d373c28256fb2b50cba7`. It uses the same family/license and is self-hosted; there is no runtime Google Fonts request.
+
+Its official unicode range includes Ukrainian Є/І/Ї/Ґ and both letter cases (`U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116`). The five font faces now total 86,996 bytes across all subsets. Latin-only visitors do not request the Cyrillic file. Archivo Black has no Cyrillic face, so Ukrainian display text uses Manrope at weight 800 consistently across both Cyrillic and Latin words in a heading. Body text keeps the existing Manrope weights. Other locales retain Archivo Black display typography. Browser/font-load and visual evidence belongs in the localization verification record.

@@ -1,4 +1,4 @@
-import type { Locale } from '../i18n/routes';
+import type { Locale } from '../i18n/config';
 import { getInterfaceCopy } from '../i18n/interface';
 
 export const features = [
@@ -7,32 +7,24 @@ export const features = [
     width: 570,
     height: 538,
     displayWidth: 285,
-    title: '<span class="accent">2000+</span> Nades',
-    text: 'A large database of single and combo grenades on all maps. From the most standard to professional.',
   },
   {
     image: '/assets/img/feature-tactics.webp',
     width: 460,
     height: 434,
     displayWidth: 230,
-    title: '<span class="accent">100+</span> Tactics',
-    text: 'Collected tactics for players of different skill levels. Includes standard and professional.',
   },
   {
     image: '/assets/img/feature-setups.webp',
     width: 460,
     height: 434,
     displayWidth: 230,
-    title: '<span class="accent">200+</span> Setups',
-    text: 'Only playing in 2? No problem, duet sets open up more opportunities to improve your duet game.',
   },
   {
     image: '/assets/img/feature-ai.webp',
     width: 460,
     height: 434,
     displayWidth: 230,
-    title: '<span class="accent">AI</span> CS Coach',
-    text: "Get access to our AI coach, get more information that's just right for you, and be the first to know about new things!",
   },
 ] as const;
 

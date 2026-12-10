@@ -1,0 +1,66 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <SectionHeading title={'Tire dúvidas sobre CS2'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: '“Não saio dos níveis 4 a 6 da FACEIT. Como chegar ao 10?”',
+        text: 'Receba um plano para seus pontos fracos, em vez de dicas genéricas.',
+      },
+      {
+        title: '“Como analisar demos como um profissional?”',
+        text: 'Aprenda o que observar nas suas demos e o que mudar.',
+      },
+      {
+        title: '“O que estou fazendo de errado? Como identifico meus erros?”',
+        text: 'Descreva um round e receba uma análise direta das suas decisões.',
+      },
+      {
+        title: '“Como eliminar o input lag e deixar os tiros mais fluidos?”',
+        text: 'Configurações, ajustes e hábitos para melhorar a resposta da sua mira.',
+      },
+    ]}
+    columns={2}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Como o Coach IA pode ajudar</h2>
+    <ul>
+      <li>
+        <strong>Táticas e setups.</strong> Entenda por que uma tática funciona e
+        quando usá-la.
+      </li>
+      <li>
+        <strong>Decisões.</strong> Rotacionar ou segurar, salvar ou fazer o
+        retake, abrir ou esperar: converse sobre a situação.
+      </li>
+      <li>
+        <strong>Seu estilo de jogo.</strong> Conte sua função e seu nível para
+        receber orientações adequadas a você.
+      </li>
+      <li>
+        <strong>Progresso.</strong> Transforme uma meta como “chegar ao nível 10
+        da FACEIT” em etapas que você pode treinar.
+      </li>
+    </ul>
+    <p>
+      O nível 10 da FACEIT começa em 2001 Elo. O Coach IA está ao lado dos{' '}
+      <a href="/pt-br/lineups/">lineups</a>, das{' '}
+      <a href="/pt-br/tactics/">táticas</a> e dos{' '}
+      <a href="/pt-br/setups/">setups</a> no aplicativo. Assim, as dicas viram
+      algo que você pode praticar.
+    </p>
+    <p class="note">
+      O Coach IA oferece orientações, sem garantir resultados. Confira
+      configurações importantes e lineups em uma partida de treino antes de
+      depender deles.
+    </p>
+  </div>
+</ContentSection>

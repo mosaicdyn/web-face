@@ -83,6 +83,7 @@
 }
 .ribbon__track span {
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight, 400);
   font-size: 40px;
   line-height: 1;
   text-transform: uppercase;

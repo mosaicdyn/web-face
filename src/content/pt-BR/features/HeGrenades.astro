@@ -1,0 +1,60 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Para que serve uma granada HE</h2>
+    <p>
+      A HE causa dano em área e abre a fumaça por um instante. Ela raramente
+      elimina sozinha, mas prepara o duelo: um defensor que perdeu vida pode
+      perder uma troca que venceria em outras condições.
+    </p>
+    <h2>Como usar granadas HE</h2>
+    <ul>
+      <li>
+        <strong>Some o dano</strong> das granadas da equipe nas posições comuns
+        de defesa.
+      </li>
+      <li>
+        <strong>Finalize adversários com pouca vida</strong> depois de uma
+        troca, sem precisar abrir contra eles.
+      </li>
+      <li>
+        <strong>Pare um rush</strong> em uma passagem estreita no começo do
+        round.
+      </li>
+      <li>
+        <strong>Abra a smoke</strong> por um instante para surpreender quem
+        atravessa atrás dela.
+      </li>
+    </ul>
+    <h2>Dicas para lineups de HE</h2>
+    <ol>
+      <li>
+        Lance nas posições mais usadas pelos defensores: o lineup mostra onde.
+      </li>
+      <li>
+        Combine duas HEs no mesmo momento para causar mais dano na mesma
+        posição.
+      </li>
+      <li>
+        Use som e informação primeiro: uma HE em um lugar vazio desperdiça $300.
+      </li>
+    </ol>
+    <h2>Lineups de HE no RushB</h2>
+    <p>
+      O RushB mostra as HEs no mesmo radar das outras granadas. No modo{' '}
+      <strong>Single</strong>, filtre pelo tipo, toque no local de queda e
+      reproduza o lançamento com o vídeo de cada lineup. No modo{' '}
+      <strong>Combo</strong>, a HE faz parte de uma jogada completa, por exemplo
+      contra uma posição de defesa depois das smokes e da flash de entrada.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Outros tipos de granada'} left={true} />
+  <GrenadeTypes exclude={'he-grenades'} />
+</ContentSection>

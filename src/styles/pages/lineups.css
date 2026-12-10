@@ -51,7 +51,7 @@
   margin-top: 48px;
   scroll-margin-top: 110px;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight, 400);
   font-size: 24px;
   display: flex;
   align-items: baseline;

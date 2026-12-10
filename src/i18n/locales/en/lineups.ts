@@ -1,0 +1,34 @@
+import type { LineupCopy } from '../../contracts';
+
+export const lineupCopy: LineupCopy = {
+  sideNames: { T: 'Terrorist', CT: 'Counter-Terrorist' },
+  cardTitle: (to, from, grenade) =>
+    `${to} ${grenade}${from !== to ? ` from ${from}` : ''}`,
+  watch: (index) => (index ? `Watch throw ${index}` : 'Watch the throw'),
+  intro: (map, free, t, ct, destinations) =>
+    `These are the free ${map} lineups from RushB: ${free} throws with video — ${t} for the T side and ${ct} for CT. Most of them land on ${destinations}. Every card shows where to stand, where the nade lands and how to throw it.`,
+  jump: 'Jump to a group',
+  sideTitle: (map, side) => `${map} ${side} side lineups`,
+  sideLead: (count, _side, name) =>
+    `${count} free ${name} lineups. Press Watch to see the full throw.`,
+  groupTitle: (side, plural) => `${side} side ${plural}`,
+  moreTitle: (map, extra) => `${extra} more ${map} lineups in RushB`,
+  moreLead: (map, total) =>
+    `The app has ${total} ${map} lineups, plus combos — sets of nades for one play — and filters for one-ways, insta smokes and retakes.`,
+  practice: {
+    title: 'Practise faster',
+    text: 'Unlimited nades, the grenade camera and a rethrow key: set up in two minutes.',
+    more: 'Practice guide',
+  },
+  maps: {
+    title: 'Other maps',
+    text: 'Free lineups with video for the rest of the competitive map pool.',
+    more: 'All maps',
+  },
+  download: {
+    title: 'Get RushB',
+    text: (map, total) =>
+      `All ${total} ${map} lineups, combos and filters on iPhone and Android.`,
+    more: 'Download',
+  },
+};
