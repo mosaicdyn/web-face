@@ -11,7 +11,7 @@ import {
   niceDate,
 } from '../../src/lib/content/updates';
 import { groupLineupCards, mapGroups } from '../../src/lib/content/lineups';
-import { throwTechnique, lineupTag } from '../../src/i18n/content';
+import { throwTechnique, lineupTag } from '../../src/i18n/vocabulary';
 
 const sourceHash = createHash('sha256')
   .update(JSON.stringify(source))
@@ -40,7 +40,7 @@ test('all Polish update summaries preserve immutable identities, dates and ancho
 
 test('stale, incomplete or structurally incorrect translation overlays stop the build', () => {
   assert.throws(
-    () => applyUpdateTranslations(updates, overlay, 'changed-source'),
+    () => applyUpdateTranslations(updates, overlay, 'changed-source', 'pl'),
     /stale source/,
   );
   const missing = structuredClone(overlay) as {
@@ -50,25 +50,25 @@ test('stale, incomplete or structurally incorrect translation overlays stop the 
   };
   delete missing.entries[updates[0]!.gid];
   assert.throws(
-    () => applyUpdateTranslations(updates, missing, sourceHash),
+    () => applyUpdateTranslations(updates, missing, sourceHash, 'pl'),
     /missing or extra/,
   );
   const extra = structuredClone(overlay) as typeof missing;
   extra.entries['unreviewed'] = extra.entries[updates[0]!.gid];
   assert.throws(
-    () => applyUpdateTranslations(updates, extra, sourceHash),
+    () => applyUpdateTranslations(updates, extra, sourceHash, 'pl'),
     /missing or extra/,
   );
   const malformed = structuredClone(overlay);
   malformed.entries['1849827110444052'].points.pop();
   assert.throws(
-    () => applyUpdateTranslations(updates, malformed, sourceHash),
+    () => applyUpdateTranslations(updates, malformed, sourceHash, 'pl'),
     /preserve source item count/,
   );
   const blank = structuredClone(overlay);
   blank.entries['1849827110444052'].title = ' ';
   assert.throws(
-    () => applyUpdateTranslations(updates, blank, sourceHash),
+    () => applyUpdateTranslations(updates, blank, sourceHash, 'pl'),
     /non-empty text/,
   );
 });

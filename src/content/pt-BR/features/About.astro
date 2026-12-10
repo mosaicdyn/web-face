@@ -1,0 +1,77 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Por que criamos o RushB</h2>
+    <p>
+      A maioria dos jogadores não perde por causa da mira. Falta conhecer os
+      lineups, as táticas e os setups que jogadores de nível mais alto usam em
+      cada round. Esse conhecimento está espalhado por centenas de vídeos e
+      publicações antigas em fóruns.
+    </p>
+    <p>
+      O RushB reúne tudo em um aplicativo: lineups para cada mapa competitivo,
+      táticas para cada tipo de round, setups solo e em dupla, binds, comandos
+      de console e um Coach IA que responde às suas perguntas. Nosso objetivo é
+      simples: ajudar você a evoluir, das primeiras partidas na FACEIT até o
+      nível 10.
+    </p>
+    <h2>Quem somos</h2>
+    <p>
+      O RushB é desenvolvido por uma pequena equipe de jogadores de
+      Counter-Strike, desenvolvedores e designers. O aplicativo é publicado pela
+      Mosaic Dynamics LTD.
+    </p>
+    <h2>Projeto independente</h2>
+    <p>
+      O RushB não tem ligação com a Valve, a FACEIT ou outras publicadoras de
+      jogos. Counter-Strike e CS2 são marcas da Valve Corporation.
+    </p>
+    <h2>Contato</h2>
+    <p>
+      Dúvidas, parcerias ou sugestões:{' '}
+      <a href="mailto:support@therushb.com">support@therushb.com</a> ou o{' '}
+      <a href="/pt-br/#contact">formulário de contato</a>. Siga o RushB no{' '}
+      <a href="https://www.tiktok.com/@rushb.guide">TikTok</a>, no{' '}
+      <a href="https://www.youtube.com/@rushb_guide">YouTube</a> e no{' '}
+      <a href="https://www.instagram.com/rushb.guide/">Instagram</a>.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'O que há no aplicativo'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: 'Granadas',
+        text: 'Mais de 2000 lineups individuais e combos: smokes, flashes, HEs e molotovs.',
+        href: '/pt-br/lineups/',
+        more: 'Lineups',
+      },
+      {
+        title: 'Táticas',
+        text: 'Mais de 100 táticas para rounds armados, pistol, eco e forçado.',
+        href: '/pt-br/tactics/',
+        more: 'Táticas',
+      },
+      {
+        title: 'Setups',
+        text: 'Mais de 200 setups solo, em dupla e em trio.',
+        href: '/pt-br/setups/',
+        more: 'Setups',
+      },
+      {
+        title: 'Coach IA',
+        text: 'Tire dúvidas sobre CS2 e seu jogo.',
+        href: '/pt-br/ai-coach/',
+        more: 'Coach IA',
+      },
+    ]}
+    columns={4}
+    numbered={false}
+  />
+</ContentSection>

@@ -1,6 +1,8 @@
 ---
-import { polishThrows } from '../../i18n/content';
-import { localeFromPath, localizedPath } from '../../i18n/routes';
+import { formatList } from '../../i18n/format';
+import { lineupCopy } from '../../i18n/lineups';
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
 import { getMap, lineups } from '../../data/lineups';
 import {
   groupLineupCards,
@@ -18,37 +20,20 @@ interface Props {
 }
 const { slug } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
-const pl = locale === 'pl';
+const copy = lineupCopy(locale);
 const map = getMap(slug);
 const groups = mapGroups(map, locale);
 const t = map.lineups.filter((row) => row.side === 'T').length;
 const ct = map.lineups.length - t;
 const spots = popularLandingSpots(map);
-const destinations = `${spots.slice(0, -1).join(', ')} ${pl ? 'i' : 'and'} ${spots.at(-1)}`;
+const destinations = formatList(spots, locale);
 ---
 
 <ContentSection tight>
   <div class="prose">
-    {pl ? (
-      <p>
-        Darmowe rzuty na {map.label} z RushB. Liczba nagrań: {map.free}, w tym{' '}
-        {t} po stronie T i {ct} po stronie CT. Najczęstsze miejsca lądowania to{' '}
-        {destinations}. Każda karta pokazuje pozycję gracza, miejsce lądowania
-        granatu i sposób wykonania rzutu.
-      </p>
-    ) : (
-      <p>
-        These are the free {map.label} lineups from RushB: {map.free} throws
-        with video — {t} for the T side and {ct} for CT. Most of them land on{' '}
-        {destinations}. Every card shows where to stand, where the nade lands
-        and how to throw it.
-      </p>
-    )}
+    <p>{copy.intro(map.label, map.free, t, ct, destinations)}</p>
   </div>
-  <nav
-    class="lineup-nav"
-    aria-label={pl ? 'Przejdź do grupy rzutów' : 'Jump to a group'}
-  >
+  <nav class="lineup-nav" aria-label={copy.jump}>
     {groups.flatMap((side) =>
       side.groups.map((group) => (
         <a href={`#${group.anchor}`}>
@@ -62,23 +47,13 @@ const destinations = `${spots.slice(0, -1).join(', ')} ${pl ? 'i' : 'and'} ${spo
 {groups.map((side) => (
   <ContentSection tight>
     <SectionHeading
-      title={
-        pl
-          ? `${map.label} — rzuty po stronie ${side.side}`
-          : `${map.label} ${side.side} side lineups`
-      }
-      lead={
-        pl
-          ? `Darmowe rzuty po stronie ${side.side}: ${side.count}. Wybierz „Obejrzyj rzut”, aby zobaczyć pełne wykonanie.`
-          : `${side.count} free ${side.sideName} lineups. Press Watch to see the full throw.`
-      }
+      title={copy.sideTitle(map.label, side.side)}
+      lead={copy.sideLead(side.count, side.side, side.sideName)}
     />
     {side.groups.map((group) => (
       <>
         <h3 class="lineup-group__title" id={group.anchor}>
-          {pl
-            ? `${side.side} — ${group.plural}`
-            : `${side.side} side ${group.plural}`}{' '}
+          {copy.groupTitle(side.side, group.plural)}{' '}
           <span>{group.rows.length}</span>
         </h3>
         <div class="lineup-grid">
@@ -93,42 +68,23 @@ const destinations = `${spots.slice(0, -1).join(', ')} ${pl ? 'i' : 'and'} ${spo
 
 <ContentSection tight>
   <SectionHeading
-    title={
-      pl
-        ? `Więcej rzutów na ${map.label} w RushB`
-        : `${map.total - map.free} more ${map.label} lineups in RushB`
-    }
-    lead={
-      pl
-        ? `W aplikacji znajdziesz całą kolekcję na ${map.label} (${polishThrows(map.total)}), w tym ${map.total - map.free} poza tą stroną. Są też kombinacje granatów do jednej akcji oraz filtry one-way, insta-smoke’ów i odbijania bombsite’ów.`
-        : `The app has ${map.total} ${map.label} lineups, plus combos — sets of nades for one play — and filters for one-ways, insta smokes and retakes.`
-    }
+    title={copy.moreTitle(map.label, map.total - map.free)}
+    lead={copy.moreLead(map.label, map.total, map.total - map.free)}
   />
   <TileGrid
     items={[
       {
-        title: pl ? 'Trenuj sprawniej' : 'Practise faster',
-        text: pl
-          ? 'Nielimitowane granaty, kamera granatu i klawisz powtarzania rzutu — konfiguracja zajmie dwie minuty.'
-          : 'Unlimited nades, the grenade camera and a rethrow key: set up in two minutes.',
+        ...copy.practice,
         href: localizedPath('/guides/cs2-practice-commands/', locale),
-        more: pl ? 'Poradnik treningowy' : 'Practice guide',
       },
       {
-        title: pl ? 'Pozostałe mapy' : 'Other maps',
-        text: pl
-          ? 'Darmowe rzuty z nagraniami na pozostałych mapach turniejowych.'
-          : 'Free lineups with video for the rest of the competitive map pool.',
+        ...copy.maps,
         href: localizedPath('/lineups/#maps', locale),
-        more: pl ? 'Wszystkie mapy' : 'All maps',
       },
       {
-        title: pl ? 'Pobierz RushB' : 'Get RushB',
-        text: pl
-          ? `Cała kolekcja na ${map.label} (${polishThrows(map.total)}), kombinacje i filtry na iPhone’a i Androida.`
-          : `All ${map.total} ${map.label} lineups, combos and filters on iPhone and Android.`,
+        ...copy.download,
+        text: copy.download.text(map.label, map.total),
         href: localizedPath('/download/', locale),
-        more: pl ? 'Pobierz' : 'Download',
       },
     ]}
   />

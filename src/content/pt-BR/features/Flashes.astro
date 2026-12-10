@@ -1,0 +1,60 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Por que aprender lineups de flash</h2>
+    <p>
+      Uma flash pode decidir o duelo antes de ele começar. O que separa uma boa
+      flash de uma ruim é o timing e a posição: ela deve explodir na visão do
+      adversário, sem cegar a sua equipe.
+    </p>
+    <h2>Tipos de flash</h2>
+    <ul>
+      <li>
+        <strong>Pop flashes</strong> passam por cima ou ao redor de uma parede e
+        explodem assim que aparecem na tela do adversário.
+      </li>
+      <li>
+        <strong>Flashes para si</strong> permitem abrir um ângulo sozinho sem se
+        cegar.
+      </li>
+      <li>
+        <strong>Flashes para a equipe</strong> são lançadas por um companheiro
+        para quem vai entrar no bombsite.
+      </li>
+      <li>
+        <strong>Flashes de retake</strong> cegam quem defende a bomba plantada
+        para os CTs abrirem juntos.
+      </li>
+    </ul>
+    <h2>Como usar bem as flashes</h2>
+    <ol>
+      <li>
+        Avise antes de lançar para seus companheiros virarem o rosto ou abrirem
+        no momento certo.
+      </li>
+      <li>Abra logo após a explosão: o efeito dura pouco.</li>
+      <li>
+        Faça a flash bater em paredes ou no teto quando o lançamento direto
+        ficaria visível ao adversário.
+      </li>
+      <li>Treine cada lineup offline e depois use-o nas partidas.</li>
+    </ol>
+    <h2>Lineups de flash no RushB</h2>
+    <p>
+      As flashes do RushB têm filtros por mapa e lado e mostram a posição, o
+      ponto de mira e a técnica. Aprenda uma flash no modo{' '}
+      <strong>Single</strong> ou abra um <strong>Combo</strong> para ver quais
+      flashes acompanham as smokes da execução. Assim, uma dupla ou a equipe
+      inteira pode usá-las em conjunto.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Outros tipos de granada'} left={true} />
+  <GrenadeTypes exclude={'flashes'} />
+</ContentSection>

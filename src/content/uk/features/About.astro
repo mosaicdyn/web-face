@@ -1,0 +1,74 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Чому ми створили RushB</h2>
+    <p>
+      Багато гравців програють не через влучність. Їм бракує розкидок, тактик і
+      сетапів, які сильніші гравці використовують щораунду. Ці знання розкидані
+      сотнями відео й старих дописів на форумах.
+    </p>
+    <p>
+      RushB об’єднує їх в одному застосунку: гранати для кожної змагальної
+      карти, тактики для різних типів раундів, одиночні й парні сетапи, бінди та
+      консольні команди, а також ШІ-коуча для твоїх запитань. Наша мета проста —
+      допомогти гравцям зростати від перших матчів на FACEIT до рівня 10.
+    </p>
+    <h2>Хто ми</h2>
+    <p>
+      RushB створює невелика команда гравців Counter-Strike, розробників і
+      дизайнерів. Застосунок видає Mosaic Dynamics LTD.
+    </p>
+    <h2>Незалежний проєкт</h2>
+    <p>
+      RushB не пов’язаний із Valve, FACEIT та іншими видавцями ігор.
+      Counter-Strike та CS2 — торговельні марки Valve Corporation.
+    </p>
+    <h2>Контакти</h2>
+    <p>
+      Запитання, співпраця чи відгуки:{' '}
+      <a href="mailto:support@therushb.com">support@therushb.com</a> або{' '}
+      <a href="/uk/#contact">контактна форма</a>. Стеж за нами в{' '}
+      <a href="https://www.tiktok.com/@rushb.guide">TikTok</a>,{' '}
+      <a href="https://www.youtube.com/@rushb_guide">YouTube</a> та{' '}
+      <a href="https://www.instagram.com/rushb.guide/">Instagram</a>.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Що є в застосунку'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: 'Гранати',
+        text: 'Понад 2000 одиночних розкидок і комбінацій: смоки, флешки, HE та молотови.',
+        href: '/uk/lineups/',
+        more: 'Розкидки',
+      },
+      {
+        title: 'Тактики',
+        text: 'Понад 100 тактик для повного закупу, пістолетних, еко- та форс-раундів.',
+        href: '/uk/tactics/',
+        more: 'Тактики',
+      },
+      {
+        title: 'Сетапи',
+        text: 'Понад 200 одиночних, парних і потрійних сетапів.',
+        href: '/uk/setups/',
+        more: 'Сетапи',
+      },
+      {
+        title: 'ШІ-коуч',
+        text: 'Запитуй про CS2 та свою гру.',
+        href: '/uk/ai-coach/',
+        more: 'ШІ-коуч',
+      },
+    ]}
+    columns={4}
+    numbered={false}
+  />
+</ContentSection>

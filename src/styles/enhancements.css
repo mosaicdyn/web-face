@@ -123,6 +123,7 @@
   top: 64.4%;
   width: 35%;
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight, 400);
   text-align: center;
   text-transform: uppercase;
   font-size: clamp(10px, 1.05cqw, 20px);

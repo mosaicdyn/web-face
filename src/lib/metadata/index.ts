@@ -1,5 +1,7 @@
-import { type Locale, localizedPath } from '../../i18n/routes';
+import { type Locale } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
 import { site } from '../../data/site';
+import { messages } from '../../i18n/messages';
 import type { ContentPage } from '../../data/pages';
 
 export function stripTags(value: string): string {
@@ -21,7 +23,7 @@ export function pageSchema(page: ContentPage, locale: Locale = 'en') {
     {
       '@type': 'ListItem',
       position: 1,
-      name: locale === 'pl' ? 'Strona główna' : 'Home',
+      name: messages(locale).home,
       item: home,
     },
     ...(page.crumbs ?? []).map(([name, href], index) => ({

@@ -1,0 +1,118 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import ModeCards from '../../../sections/lineups/ModeCards.astro';
+import MapLinks from '../../../sections/lineups/MapLinks.astro';
+import CodeBlock from '../../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection>
+  <SectionHeading
+    title={'Escolha o tipo de granada'}
+    lead={
+      'Todos os lineups do RushB são organizados por mapa, tipo de granada e lado para você encontrar o lançamento em poucos toques.'
+    }
+    left={true}
+  />
+  <GrenadeTypes />
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading
+    title={'Granadas individuais e combos'}
+    lead={
+      'Cada mapa tem dois modos no RushB. Alterne entre eles no topo da tela do mapa.'
+    }
+    left={true}
+  />
+  <ModeCards
+    items={[
+      {
+        kicker: 'Single',
+        title: 'Uma granada, um lineup',
+        img: [
+          'screen-nades-single.webp',
+          'Aplicativo RushB: modo Single no radar do Mirage com lançamentos da mesma posição; interface em inglês',
+        ],
+        text: 'Toque em uma granada no radar para ver o lançamento: onde ficar, onde mirar e como lançar, por exemplo correndo com o botão esquerdo. As capturas de tela começam na posição inicial e o vídeo mostra o lançamento completo.',
+      },
+      {
+        kicker: 'Combo',
+        title: 'Granadas que funcionam juntas',
+        img: [
+          'screen-nades-combo.webp',
+          'Aplicativo RushB: modo Combo no radar do Mirage com ícones de granadas e jogadores; interface em inglês',
+        ],
+        text: 'Um combo reúne as granadas de uma jogada, por exemplo duas smokes, uma flash e uma HE para entrar no B. Toque em qualquer granada ou jogador no radar para abrir o combo e ver todos os lançamentos.',
+      },
+    ]}
+  />
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Como usar um lineup no RushB'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: 'Escolha o mapa',
+        text: 'Abra um mapa e escolha Single para um lançamento ou Combo para um conjunto de granadas.',
+      },
+      {
+        title: 'Filtre as granadas',
+        text: 'Mostre o tipo de granada necessário ou filtre por retakes, smokes instantâneas e smokes one-way.',
+      },
+      {
+        title: 'Toque no local de queda',
+        text: 'O radar mostra onde cada granada cai. Toque no ponto para ver as maneiras de acertá-lo.',
+      },
+      {
+        title: 'Reproduza o lançamento',
+        text: 'Siga a posição, o ponto de mira e a técnica, confira as capturas de tela e assista ao vídeo.',
+      },
+    ]}
+    columns={4}
+    numbered={true}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2 id="maps">Lineups para a rotação competitiva</h2>
+    <p>
+      A rotação Active Duty da Valve reúne os mapas usados no Premier e nos
+      Majors. Desde julho de 2026, são estes sete mapas. Abra um deles para ver
+      os lineups gratuitos com vídeo:
+    </p>
+  </div>
+  <MapLinks />
+  <div class="prose">
+    <p class="prose-spaced">
+      O RushB tem mais de 2000 lineups nos mapas competitivos, desde as smokes
+      básicas usadas por qualquer equipe até granadas do cenário profissional.
+      Granadas individuais, combos e diferentes lançamentos da mesma posição
+      podem ser filtrados por mapa e situação.
+    </p>
+    <h2>Como treinar granadas mais rápido</h2>
+    <p>
+      Aprenda o lineup em uma partida privada antes de usá-lo no Premier ou na
+      FACEIT. Inicie uma partida offline, abra o console e cole esta
+      configuração:
+    </p>
+    <CodeBlock
+      text={
+        'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_prac_trailtime 8\nmp_buy_anywhere 1\nmp_buytime 9999\nmp_freezetime 0\nmp_roundtime_defuse 60\nmp_warmup_end\nbind n sv_rethrow_last_grenade'
+      }
+    />
+    <p>
+      Agora você tem granadas infinitas, uma câmera que mostra onde cada
+      lançamento vai cair e a tecla <code>N</code> repete a última granada sem
+      precisar voltar à posição. Veja todos os comandos, binds e uma rotina de
+      treino no guia{' '}
+      <a href="/pt-br/guides/cs2-practice-commands/">
+        como treinar granadas no CS2
+      </a>
+      .
+    </p>
+    <JumpThrowNote />
+  </div>
+</ContentSection>

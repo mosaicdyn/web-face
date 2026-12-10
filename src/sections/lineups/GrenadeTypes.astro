@@ -1,5 +1,7 @@
 ---
-import { localeFromPath, localizedPath } from '../../i18n/routes';
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { sectionCopy } from '../../i18n/sections';
 import TileGrid from '../content/TileGrid.astro';
 
 interface Props {
@@ -7,46 +9,13 @@ interface Props {
 }
 const { exclude } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
-const pl = locale === 'pl';
-const types = [
-  {
-    slug: 'smokes',
-    kicker: pl ? 'Granat dymny' : 'Smoke',
-    title: pl ? 'Rzuty granatów dymnych' : 'Smoke lineups',
-    text: pl
-      ? 'Odetnij widoczność w przejściach i na trasach rotacji. Wykorzystaj smoke’i one-way oraz rzuty do wejść i odbijania bombsite’ów.'
-      : 'Block vision on chokepoints, cut rotations and take sites with one-ways, execute smokes and retake smokes.',
-  },
-  {
-    slug: 'flashes',
-    kicker: pl ? 'Granat błyskowy' : 'Flashbang',
-    title: pl ? 'Rzuty granatów błyskowych' : 'Flash lineups',
-    text: pl
-      ? 'Pop flashe przy wejściu, błyski dla drużyny i bezpieczne rzuty, które nie oślepią ciebie.'
-      : 'Pop flashes for entries, flashes for your teammates and safe flashes you can throw without blinding yourself.',
-  },
-  {
-    slug: 'he-grenades',
-    kicker: pl ? 'Granat odłamkowy' : 'HE grenade',
-    title: pl ? 'Rzuty granatów odłamkowych' : 'HE grenade lineups',
-    text: pl
-      ? 'Zadaj obrażenia zgrupowanym obrońcom, wykończ rannych przeciwników lub na moment odsłoń dym dobrze rzuconym HE.'
-      : 'Damage stacked defenders, finish low players and open a smoke for a moment with a well-timed HE.',
-  },
-  {
-    slug: 'molotovs',
-    kicker: pl ? 'Mołotow / granat zapalający' : 'Molotov / Incendiary',
-    title: pl ? 'Rzuty mołotowów' : 'Molotov lineups',
-    text: pl
-      ? 'Wypieraj przeciwników z zakamarków, zatrzymuj ataki i opóźniaj rozbrajanie za pomocą mołotowów i granatów zapalających z bezpiecznych pozycji.'
-      : 'Clear close corners, stop pushes and delay a defuse with molotovs and incendiaries thrown from safe spots.',
-  },
-]
+const copy = sectionCopy(locale);
+const types = copy.grenades
   .filter((item) => item.slug !== exclude)
   .map((item) => ({
     ...item,
     href: localizedPath(`/lineups/${item.slug}/`, locale),
-    more: pl ? 'Zobacz' : 'Open',
+    more: copy.open,
   }));
 ---
 

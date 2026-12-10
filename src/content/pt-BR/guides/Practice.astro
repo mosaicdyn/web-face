@@ -1,0 +1,271 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import CodeBlock from '../../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection tight>
+  <SectionHeading
+    title={'Opção 1: modo de treino, sem console'}
+    lead={
+      'O CS2 tem um servidor de treino integrado. Quatro passos cobrem o básico.'
+    }
+    left={true}
+  />
+  <TileGrid
+    items={[
+      {
+        title: 'Abra Jogar → Treino',
+        text: 'No menu principal, entre em Jogar e abra a aba Treino.',
+      },
+      {
+        title: 'Ative três opções',
+        text: 'Câmera de granada, munição infinita e aquecimento infinito, na lista à esquerda.',
+      },
+      {
+        title: 'Escolha um mapa',
+        text: 'Selecione o mapa que quer aprender, como Mirage ou Inferno.',
+      },
+      {
+        title: 'Clique em Jogar',
+        text: 'Você entra em um servidor vazio com granadas infinitas e uma câmera que mostra onde cada uma cai.',
+      },
+    ]}
+    columns={4}
+    numbered={true}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Opção 2: configuração de treino</h2>
+    <p>
+      O modo de treino cobre o básico. Para repetir lançamentos com uma tecla,
+      remover smokes e ter controle completo, inicie uma partida offline, abra o
+      console com <code>~</code> e cole esta configuração. Se o console não
+      abrir, habilite-o em{' '}
+      <strong>Configurações → Jogo → Ativar console de desenvolvedor</strong>.
+    </p>
+    <CodeBlock
+      text={
+        'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_prac_trailtime 8\nmp_buy_anywhere 1\nmp_buytime 9999\nmp_freezetime 0\nmp_roundtime_defuse 60\nmp_warmup_end\nbind n sv_rethrow_last_grenade'
+      }
+    />
+    <p>
+      Para carregar tudo com um comando, salve as linhas em{' '}
+      <code>practice.cfg</code> na pasta <code>game/csgo/cfg</code> da
+      instalação do CS2. Depois, digite <code>exec practice</code> no console.
+    </p>
+    <h2>Comandos para treinar granadas</h2>
+    <p>
+      Todos estes comandos funcionam apenas no seu próprio servidor ou em uma
+      partida offline. Eles não funcionam no Premier, no Competitivo nem na
+      FACEIT.
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>Comando</th>
+          <th>O que faz</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>sv_cheats 1</code>
+          </td>
+          <td>
+            Ativa os comandos de cheat no seu próprio servidor. A maioria dos
+            comandos abaixo depende dele.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_infinite_ammo 1</code>
+          </td>
+          <td>
+            Granadas e munição infinitas: a granada continua na sua mão depois
+            do lançamento.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_infinite_ammo 2</code>
+          </td>
+          <td>Munição infinita, mas ainda é necessário recarregar.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ammo_grenade_limit_total 5</code>
+          </td>
+          <td>Permite carregar todos os tipos de granada ao mesmo tempo.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_grenade_trajectory_prac_pipreview 1</code>
+          </td>
+          <td>
+            Câmera de granada: uma pequena janela mostra onde ela vai cair
+            enquanto você mira.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_grenade_trajectory_prac_trailtime 8</code>
+          </td>
+          <td>Mantém a trajetória da granada na tela por 8 segundos.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_rethrow_last_grenade</code>
+          </td>
+          <td>
+            Repete a última granada da mesma posição, com o mesmo ângulo e a
+            mesma força.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>ent_fire smokegrenade_projectile kill</code>
+          </td>
+          <td>Remove todas as smokes do mapa de uma vez.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ent_remove_all inferno</code>
+          </td>
+          <td>Remove o fogo de molotovs e incendiárias do chão.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>noclip</code>
+          </td>
+          <td>
+            Permite voar através das paredes para ver sua smoke ou flash do lado
+            adversário.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>give weapon_smokegrenade</code>
+          </td>
+          <td>
+            Entrega uma smoke. Também funciona com weapon_flashbang,
+            weapon_hegrenade, weapon_molotov, weapon_incgrenade e weapon_decoy.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_buy_anywhere 1</code>
+          </td>
+          <td>Permite comprar granadas em qualquer lugar do mapa.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_buytime 9999</code>
+          </td>
+          <td>O tempo de compra não termina.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_freezetime 0</code>
+          </td>
+          <td>Remove o tempo de congelamento no início do round.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_roundtime_defuse 60</code>
+          </td>
+          <td>Define rounds de 60 minutos em mapas de bomba.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>bot_kick</code>
+          </td>
+          <td>Remove todos os bots.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_restartgame 1</code>
+          </td>
+          <td>Reinicia a partida após 1 segundo.</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Binds para treinar granadas</h2>
+    <p>
+      Três teclas economizam tempo: repetir a última granada, remover as smokes
+      e voar até o outro lado para conferir o resultado.
+    </p>
+    <CodeBlock
+      text={
+        'bind n "sv_rethrow_last_grenade"\nbind m "ent_fire smokegrenade_projectile kill; stopsound"\nbind k "noclip"'
+      }
+    />
+    <p>
+      Esses binds exigem <code>sv_cheats 1</code>, então só funcionam offline.
+      Os binds que selecionam granadas com uma tecla estão na página de{' '}
+      <a href="/pt-br/binds/">binds de CS2</a>.
+    </p>
+    <h2>Comandos de guias antigos que não funcionam mais</h2>
+    <p>
+      Muitas configurações da internet foram feitas para CS:GO. No CS2,{' '}
+      <code>sv_grenade_trajectory</code> e{' '}
+      <code>sv_grenade_trajectory_time</code> foram removidos. A câmera de
+      granada e <code>sv_grenade_trajectory_prac_trailtime</code> os substituem.
+      Alguns guias ainda citam <code>cl_grenadepreview</code>, mas ele é
+      desnecessário: a câmera já mostra onde a granada cai.
+    </p>
+    <JumpThrowNote />
+    <h2>Uma rotina de treino que funciona</h2>
+    <ol>
+      <li>
+        <strong>Aprenda o lineup primeiro.</strong> Encontre a posição, o ponto
+        de mira e a técnica. Cada lineup do RushB tem capturas de tela e vídeo.
+      </li>
+      <li>
+        <strong>Lance com a câmera de granada ligada.</strong> Veja onde a
+        granada vai cair antes mesmo de soltá-la.
+      </li>
+      <li>
+        <strong>Repita com a tecla de relançamento</strong> e confira do ponto
+        de vista adversário usando noclip.
+      </li>
+      <li>
+        <strong>Remova a smoke e lance manualmente de novo</strong> até acertar
+        dez vezes seguidas.
+      </li>
+      <li>
+        <strong>Use em um mata-mata ou partida casual</strong> antes de depender
+        do lineup no Premier ou na FACEIT.
+      </li>
+    </ol>
+    <h2>Mapas da Oficina para treinar granadas</h2>
+    <p>
+      A Oficina Steam tem mapas de treino de granadas. O{' '}
+      <strong>Yprac Hub</strong> combina esse treino com exercícios de mira e
+      prefire. Em <strong>Jogar → Treino</strong>, você também pode abrir a
+      Oficina com o filtro de guias de mapa e baixar um guia do mapa em que
+      joga. Ative <em>Usar guia de mapa</em> antes de começar.
+    </p>
+    <h2>Treine com amigos</h2>
+    <p>
+      Em um servidor privado, o anfitrião ou alguém com acesso RCON executa a
+      configuração. Todos recebem granadas infinitas e a câmera de granada.
+      Combinem quem lança e quem observa do outro lado: é a maneira mais rápida
+      de aprender as smokes de uma execução completa.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading
+    title={'Aprenda os lineups no RushB'}
+    lead={
+      'Os comandos agilizam o treino. O RushB mostra o que treinar: mais de 2000 lineups nos mapas competitivos com posição, mira, técnica e vídeo.'
+    }
+    left={true}
+  />
+  <GrenadeTypes />
+</ContentSection>

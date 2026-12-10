@@ -1,11 +1,9 @@
+import { locales, defaultLocale, localeFromPath } from '../src/i18n/config.ts';
 import {
   publishedPaths,
   routeRegistry,
-  locales,
-  defaultLocale,
-  localeFromPath,
   englishPath,
-} from '../src/i18n/routes.ts';
+} from '../src/i18n/routing.ts';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { parse } from 'parse5';

@@ -8,7 +8,7 @@
 }
 .section-title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight, 400);
   font-size: 72px;
   line-height: 1;
   letter-spacing: -0.04em;

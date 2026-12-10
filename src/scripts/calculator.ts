@@ -1,4 +1,4 @@
-import { parseLocale } from '../i18n/routes';
+import { parseLocale } from '../i18n/config';
 import { messages } from '../i18n/messages';
 import {
   estimate,

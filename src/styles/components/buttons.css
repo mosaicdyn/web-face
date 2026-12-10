@@ -7,6 +7,7 @@
   padding: 10px 24px;
   border-radius: 322px;
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight, 400);
   font-size: 14px;
   line-height: 1;
   white-space: nowrap;

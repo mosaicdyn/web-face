@@ -1,5 +1,7 @@
 ---
-import { localeFromPath, localizedPath } from '../../i18n/routes';
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { sectionCopy } from '../../i18n/sections';
 import { getUpdates } from '../../data/updates';
 import { groupUpdates } from '../../lib/content/updates';
 import ContentSection from '../content/ContentSection.astro';
@@ -7,33 +9,15 @@ import SectionHeading from '../content/SectionHeading.astro';
 import TileGrid from '../content/TileGrid.astro';
 import UpdateCard from './UpdateCard.astro';
 const locale = localeFromPath(Astro.url.pathname);
-const pl = locale === 'pl';
+const copy = sectionCopy(locale).updates;
 const months = groupUpdates(getUpdates(locale), locale);
 ---
 
 <ContentSection tight>
   <div class="prose">
-    {pl ? (
-      <p>
-        Valve publikuje aktualizację Counter-Strike 2 co tydzień lub dwa.
-        Poniżej znajdziesz 50 ostatnich, od najnowszej: prostym językiem
-        opisujemy zmiany, a przy poprawkach map, granatów i rozgrywki
-        wyjaśniamy, co oznaczają dla twojej gry. Każdy wpis prowadzi do
-        oficjalnej listy zmian Valve na Steam.
-      </p>
-    ) : (
-      <p>
-        Valve ships a Counter-Strike 2 update every week or two. Below are the
-        last 50, newest first, in plain words: what changed, and for the updates
-        that touch maps, grenades or gameplay, what it means for your game. Each
-        one links to Valve’s official notes on Steam.
-      </p>
-    )}
+    <p>{copy.intro}</p>
   </div>
-  <nav
-    class="lineup-nav"
-    aria-label={pl ? 'Przejdź do miesiąca' : 'Jump to a month'}
-  >
+  <nav class="lineup-nav" aria-label={copy.jump}>
     {months.map((month) => (
       <a href={`#month-${month.key}`}>
         {month.label} <span>{month.entries.length}</span>
@@ -58,44 +42,14 @@ const months = groupUpdates(getUpdates(locale), locale);
 </ContentSection>
 
 <ContentSection tight>
-  <SectionHeading
-    title={
-      pl
-        ? 'Sprawdzaj swoje rzuty po aktualizacjach'
-        : 'Keep your lineups up to date'
-    }
-  />
+  <SectionHeading title={copy.heading} />
   <TileGrid
-    items={[
-      {
-        kicker: pl ? 'Granaty' : 'Nades',
-        title: pl ? 'Darmowe rzuty według map' : 'Free lineups by map',
-        text: pl
-          ? 'Granaty dymne, błyskowe, odłamkowe i mołotowy z nagraniami na siedmiu mapach turniejowych.'
-          : 'Smokes, flashes, molotovs and HE grenades with video for the seven competitive maps.',
-        href: localizedPath('/lineups/#maps', locale),
-        more: pl ? 'Zobacz' : 'Open',
-      },
-      {
-        kicker: pl ? 'Trening' : 'Practice',
-        title: pl ? 'Jak trenować rzuty granatów' : 'How to practice nades',
-        text: pl
-          ? 'Sprawdź rzut po aktualizacji: w dwie minuty ustawisz nielimitowane granaty, kamerę granatu i powtarzanie rzutu.'
-          : 'Re-test a lineup after an update in two minutes: unlimited nades, grenade camera, rethrow.',
-        href: localizedPath('/guides/cs2-practice-commands/', locale),
-        more: pl ? 'Przeczytaj' : 'Read',
-      },
-      {
-        kicker: pl ? 'Bindy' : 'Binds',
-        title: pl
-          ? 'Bindy, które nadal działają w CS2'
-          : 'CS2 binds that still work',
-        text: pl
-          ? 'Bindy na granaty, skok na rolce myszy i wyjaśnienie, dlaczego bind jump-throw już nie działa.'
-          : 'Grenade binds, the mouse-wheel jump and why the jump-throw bind is gone.',
-        href: localizedPath('/binds/', locale),
-        more: pl ? 'Przeczytaj' : 'Read',
-      },
-    ]}
+    items={copy.tiles.map((tile, index) => ({
+      ...tile,
+      href: localizedPath(
+        ['/lineups/#maps', '/guides/cs2-practice-commands/', '/binds/'][index]!,
+        locale,
+      ),
+    }))}
   />
 </ContentSection>

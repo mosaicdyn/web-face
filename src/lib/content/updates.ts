@@ -1,4 +1,5 @@
-import type { Locale } from '../../i18n/routes';
+import type { Locale, TranslatedLocale } from '../../i18n/config';
+import { formatDate, formatMonth } from '../../i18n/format';
 import { assertIsoDate, assertRecord, assertText } from './validation';
 
 export interface CsUpdate {
@@ -9,8 +10,6 @@ export interface CsUpdate {
   points: string[];
   matters?: string;
 }
-
-const dateLocales: Record<Locale, string> = { en: 'en-US', pl: 'pl-PL' };
 
 export const STEAM_NEWS = 'https://store.steampowered.com/news/app/730/view/';
 
@@ -58,12 +57,7 @@ export function parseUpdates(input: unknown): CsUpdate[] {
 
 export function niceDate(iso: string, locale: Locale = 'en') {
   assertIsoDate(iso, 'display date');
-  return new Intl.DateTimeFormat(dateLocales[locale], {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(`${iso}T00:00:00Z`));
+  return formatDate(iso, locale);
 }
 
 export function groupUpdates(
@@ -83,11 +77,7 @@ export function groupUpdates(
   }
   return Array.from(months, ([month, entries]) => ({
     key: month,
-    label: new Intl.DateTimeFormat(dateLocales[locale], {
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format(new Date(`${month}-01T00:00:00Z`)),
+    label: formatMonth(month, locale),
     entries,
   }));
 }
@@ -97,22 +87,25 @@ export function applyUpdateTranslations(
   updates: readonly CsUpdate[],
   overlay: unknown,
   sourceSha256: string,
+  locale: TranslatedLocale,
 ): CsUpdate[] {
-  assertRecord(overlay, 'updates PL overlay');
-  if (overlay.locale !== 'pl' || overlay.sourceSha256 !== sourceSha256)
+  assertRecord(overlay, `updates ${locale} overlay`);
+  if (overlay.locale !== locale || overlay.sourceSha256 !== sourceSha256)
     throw new Error(
-      'updates PL overlay: stale source snapshot or incorrect locale',
+      `updates ${locale} overlay: stale source snapshot or incorrect locale`,
     );
-  assertRecord(overlay.entries, 'updates PL entries');
+  assertRecord(overlay.entries, `updates ${locale} entries`);
   const entries = overlay.entries;
   const ids = new Set(updates.map((update) => update.gid));
   if (
     Object.keys(entries).length !== ids.size ||
     Object.keys(entries).some((id) => !ids.has(id))
   )
-    throw new Error('updates PL overlay: missing or extra announcement IDs');
+    throw new Error(
+      `updates ${locale} overlay: missing or extra announcement IDs`,
+    );
   return updates.map((update) => {
-    const at = `updates PL ${update.gid}`;
+    const at = `updates ${locale} ${update.gid}`;
     const translated = entries[update.gid];
     assertRecord(translated, at);
     if (

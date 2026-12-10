@@ -1,4 +1,6 @@
-import { type Locale, localeTag } from '../../i18n/routes';
+import type { Locale } from '../../i18n/config';
+import { formatNumber as localeNumber } from '../../i18n/format';
+export { formatInteger as formatNumber } from '../../i18n/format';
 import { calculatorLabels, calculatorText } from '../../i18n/calculator';
 import { messages } from '../../i18n/messages';
 
@@ -56,10 +58,6 @@ export interface Estimate {
   note: string;
 }
 
-export function formatNumber(value: number, locale: Locale = 'en'): string {
-  return Math.round(value).toLocaleString(localeTag(locale));
-}
-
 export function validateInput(
   input: CalculatorInput,
   locale: Locale = 'en',
@@ -112,12 +110,9 @@ export function estimate(
   const diff = Math.max(target - elo, 0);
   const net = (wr * gain - (100 - wr) * loss) / 100;
   const breakEven = (loss / (gain + loss)) * 100;
-  const threshold = Number(breakEven.toFixed(2)).toLocaleString(
-    localeTag(locale),
-    {
-      maximumFractionDigits: 2,
-    },
-  );
+  const threshold = localeNumber(Number(breakEven.toFixed(2)), locale, {
+    maximumFractionDigits: 2,
+  });
   const result: Estimate = {
     level,
     next: nextThreshold === undefined ? null : nextThreshold - elo,

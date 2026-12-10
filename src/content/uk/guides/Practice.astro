@@ -1,0 +1,269 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import CodeBlock from '../../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+---
+
+<ContentSection tight>
+  <SectionHeading
+    title={'Спосіб 1: тренувальний режим без консолі'}
+    lead={
+      'У CS2 є вбудований тренувальний сервер. Базові можливості можна налаштувати за чотири кроки.'
+    }
+    left={true}
+  />
+  <TileGrid
+    items={[
+      {
+        title: 'Відкрий Грати → Тренування',
+        text: 'У головному меню відкрий Грати й вибери вкладку тренування.',
+      },
+      {
+        title: 'Увімкни три опції',
+        text: 'Камера гранати, необмежені боєприпаси й необмежена розминка — перемикачі у списку ліворуч.',
+      },
+      {
+        title: 'Вибери карту',
+        text: 'Вибери карту, яку хочеш вивчити, наприклад Mirage або Inferno.',
+      },
+      {
+        title: 'Запусти гру',
+        text: 'Ти опинишся на порожньому сервері з необмеженими гранатами й камерою, яка показує місце падіння.',
+      },
+    ]}
+    columns={4}
+    numbered={true}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Спосіб 2: тренувальний конфіг</h2>
+    <p>
+      Тренувальний режим покриває основи. Для клавіші повторення кидка, очищення
+      смоків і повного контролю запусти офлайн-гру, відкрий консоль клавішею{' '}
+      <code>~</code> та встав цей конфіг. Якщо консоль не відкривається, увімкни
+      її в <strong>Налаштування → Гра → Консоль розробника</strong>.
+    </p>
+    <CodeBlock
+      text={
+        'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_prac_trailtime 8\nmp_buy_anywhere 1\nmp_buytime 9999\nmp_freezetime 0\nmp_roundtime_defuse 60\nmp_warmup_end\nbind n sv_rethrow_last_grenade'
+      }
+    />
+    <p>
+      Щоб завантажувати конфіг однією командою, збережи рядки у файлі{' '}
+      <code>practice.cfg</code> в папці <code>game/csgo/cfg</code> своєї CS2.
+      Потім введи <code>exec practice</code> у консолі.
+    </p>
+    <h2>Усі команди для тренування гранат</h2>
+    <p>
+      Вони працюють лише на власному сервері або в офлайн-матчі. У Premier,
+      Competitive та на FACEIT ці команди не діють.
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>Команда</th>
+          <th>Що робить</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>sv_cheats 1</code>
+          </td>
+          <td>
+            Умикає чит-команди на власному сервері. Потрібна для більшості
+            команд нижче.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_infinite_ammo 1</code>
+          </td>
+          <td>
+            Необмежені гранати й боєприпаси: після кидка граната залишається в
+            руці.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_infinite_ammo 2</code>
+          </td>
+          <td>Необмежені боєприпаси з необхідністю перезаряджання.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ammo_grenade_limit_total 5</code>
+          </td>
+          <td>Дозволяє носити всі типи гранат одночасно.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_grenade_trajectory_prac_pipreview 1</code>
+          </td>
+          <td>
+            Камера гранати: невелике вікно показує місце падіння ще під час
+            прицілювання.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_grenade_trajectory_prac_trailtime 8</code>
+          </td>
+          <td>Залишає траєкторію кинутої гранати на екрані на 8 секунд.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>sv_rethrow_last_grenade</code>
+          </td>
+          <td>
+            Повторює останню гранату з того самого місця, з тим самим кутом і
+            силою.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>ent_fire smokegrenade_projectile kill</code>
+          </td>
+          <td>Одразу прибирає всі смоки на карті.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ent_remove_all inferno</code>
+          </td>
+          <td>Прибирає вогонь молотовів і запалювальних гранат на землі.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>noclip</code>
+          </td>
+          <td>
+            Дозволяє літати крізь стіни, щоб перевірити смок або флешку з боку
+            суперника.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>give weapon_smokegrenade</code>
+          </td>
+          <td>
+            Видає смок. Також працює з weapon_flashbang, weapon_hegrenade,
+            weapon_molotov, weapon_incgrenade та weapon_decoy.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_buy_anywhere 1</code>
+          </td>
+          <td>Дозволяє купувати гранати будь-де на карті.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_buytime 9999</code>
+          </td>
+          <td>Час для закупу не закінчується.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_freezetime 0</code>
+          </td>
+          <td>Прибирає очікування на початку раунду.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_roundtime_defuse 60</code>
+          </td>
+          <td>Раунд триває 60 хвилин на картах зі встановленням бомби.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>bot_kick</code>
+          </td>
+          <td>Прибирає всіх ботів.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>mp_restartgame 1</code>
+          </td>
+          <td>Перезапускає матч за 1 секунду.</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Бінди для тренування розкидок</h2>
+    <p>
+      Три клавіші заощаджують найбільше часу: повторити гранату, прибрати смоки
+      й перелетіти на інший бік для перевірки результату.
+    </p>
+    <CodeBlock
+      text={
+        'bind n "sv_rethrow_last_grenade"\nbind m "ent_fire smokegrenade_projectile kill; stopsound"\nbind k "noclip"'
+      }
+    />
+    <p>
+      Ці бінди потребують <code>sv_cheats 1</code>, тому працюють лише офлайн.
+      Бінди для вибору гранати однією клавішею — на сторінці{' '}
+      <a href="/uk/binds/">біндів CS2</a>.
+    </p>
+    <h2>Команди зі старих посібників, які більше не працюють</h2>
+    <p>
+      Чимало конфігів у мережі писали для CS:GO. У CS2 більше немає{' '}
+      <code>sv_grenade_trajectory</code> і{' '}
+      <code>sv_grenade_trajectory_time</code>: їх замінили камера гранати та{' '}
+      <code>sv_grenade_trajectory_prac_trailtime</code>. Деякі посібники також
+      згадують <code>cl_grenadepreview</code>, але вона не потрібна: камера вже
+      показує місце падіння.
+    </p>
+    <JumpThrowNote />
+    <h2>План ефективного тренування</h2>
+    <ol>
+      <li>
+        <strong>Спочатку вивчи розкидку.</strong> Знайди позицію, орієнтир і
+        техніку. У RushB кожен кидок має покрокові зображення та відео.
+      </li>
+      <li>
+        <strong>Кидай з увімкненою камерою гранати.</strong> Перевір місце
+        падіння ще до відпускання.
+      </li>
+      <li>
+        <strong>Повтори кидок спеціальною клавішею</strong> й перевір результат
+        із боку суперника через noclip.
+      </li>
+      <li>
+        <strong>Прибери смок і кинь знову вручну,</strong> доки не повториш
+        кидок десять разів поспіль.
+      </li>
+      <li>
+        <strong>Спробуй кидок у Deathmatch або Casual,</strong> перш ніж
+        покладатися на нього в Premier чи на FACEIT.
+      </li>
+    </ol>
+    <h2>Карти Майстерні для тренування гранат</h2>
+    <p>
+      У Майстерні Steam є спеціальні карти для гранат.{' '}
+      <strong>Yprac Hub</strong> поєднує тренажер розкидок із вправами на
+      влучність і префайри. У <strong>Грати → Тренування</strong> також можна
+      відкрити Майстерню з фільтром посібників карт і завантажити потрібний.
+      Перед початком увімкни <em>Використовувати посібник карти</em>.
+    </p>
+    <h2>Тренуйся з друзями</h2>
+    <p>
+      На приватному сервері власник або гравець із доступом RCON запускає
+      конфіг, і всі отримують необмежені гранати й камеру. Домовтеся, хто кидає,
+      а хто спостерігає з іншого боку: так швидше вивчити смоки для повного
+      виходу.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading
+    title={'Вивчай розкидки в RushB'}
+    lead={
+      'Команди пришвидшують тренування, а RushB підказує, що тренувати: понад 2000 розкидок для змагальних карт із позицією, орієнтиром, технікою та відео.'
+    }
+    left={true}
+  />
+  <GrenadeTypes />
+</ContentSection>

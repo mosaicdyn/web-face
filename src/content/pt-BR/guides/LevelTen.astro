@@ -1,0 +1,147 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import ClimbTable from '../../../sections/content/ClimbTable.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>O nível 10 em números</h2>
+    <p>
+      O nível 10 começa em <strong>2001 Elo</strong>. Subtraia seu Elo de 2001
+      para saber quanto falta. Considerando cerca de 25 Elo por vitória ou
+      derrota em partidas equilibradas, divida essa diferença por 25 para obter
+      o <em>saldo</em> de vitórias necessário: vitórias menos derrotas. Partindo
+      de 1500 Elo, são 21 vitórias a mais que derrotas.
+    </p>
+    <p>
+      O número de partidas depende de um fator: sua taxa de vitória. Veja as
+      partidas até o nível 10 com 25 Elo por vitória e por derrota:
+    </p>
+    <ClimbTable />
+    <p>
+      Informe seu Elo e sua taxa de vitória na{' '}
+      <a href="/pt-br/tools/faceit-elo-calculator/">
+        calculadora de Elo FACEIT
+      </a>
+      .
+    </p>
+    <h2>Sua taxa de vitória faz a diferença</h2>
+    <p>
+      A tabela deixa claro: subir de 52% para 55% reduz o caminho em mais da
+      metade, e chegar a 60% o reduz pela metade de novo. O Elo acompanha
+      vitórias, não eliminações: nos níveis 1 a 9, o impacto individual rende
+      apenas um pequeno ajuste. A pergunta útil é “o que faz minha equipe ganhar
+      mais um round a cada dez?”. Grande parte disso é preparação, além da mira.
+    </p>
+    <h2>A temporada 10 começa em 9 de dezembro</h2>
+    <p>
+      A temporada 10 da FACEIT começa em 9 de dezembro de 2026, e a temporada 9
+      termina na véspera. A nova temporada começa com um reajuste parcial do
+      Elo, maior para quem tem mais pontos, e 10 partidas de colocação,
+      inclusive para quem joga em grupo. Nessas partidas, o Elo varia mais que o
+      normal e o nível fica oculto até você concluir as dez. Manter-se ativo
+      antes do fim da temporada reduz o reajuste, e boas partidas de colocação
+      podem colocar você em um ponto de partida mais alto.
+    </p>
+    <h2>Hábitos que aumentam sua taxa de vitória</h2>
+    <ol>
+      <li>
+        <strong>Escolha dois ou três mapas e aprenda-os.</strong> Conhecer as
+        smokes, flashes e molotovs básicas ganha rounds antes do primeiro duelo.
+        Comece pelos lineups gratuitos de{' '}
+        <a href="/pt-br/lineups/mirage/">Mirage</a>,{' '}
+        <a href="/pt-br/lineups/inferno/">Inferno</a> e{' '}
+        <a href="/pt-br/lineups/dust2/">Dust 2</a>.
+      </li>
+      <li>
+        <strong>Use as granadas de que sua equipe precisa.</strong> Cinco
+        jogadores sem granadas perdem para dois com um plano. Aprenda duas
+        execuções e um retake por bombsite.
+      </li>
+      <li>
+        <strong>Jogue com um amigo e combine setups.</strong> Uma dupla com fogo
+        cruzado combinado é uma situação comum na FACEIT. Veja os{' '}
+        <a href="/pt-br/setups/">setups solo e em dupla</a>.
+      </li>
+      <li>
+        <strong>Tenha um plano para cada tipo de round.</strong> Pistol, eco,
+        forçado e armado precisam de uma base. As{' '}
+        <a href="/pt-br/tactics/">táticas</a> por tipo de round ajudam nisso.
+      </li>
+      <li>
+        <strong>Analise suas derrotas, além das vitórias.</strong> Rever uma
+        demo de derrota por dia mostra os erros que se repetem. Pergunte ao{' '}
+        <a href="/pt-br/ai-coach/">Coach IA</a> o que observar.
+      </li>
+      <li>
+        <strong>Não abandone nem entre na fila no tilt.</strong> Quem abandona
+        recebe apenas metade do Elo mesmo se a equipe vencer. Após duas derrotas
+        seguidas, faça uma pausa antes da próxima partida.
+      </li>
+    </ol>
+    <h2>Quanto tempo leva na prática?</h2>
+    <p>
+      Com três partidas por dia e 55% de vitórias, quem começa em 1200 Elo
+      precisa de cerca de 321 partidas: aproximadamente três meses e meio. Com
+      60%, são cerca de 161 partidas, menos de dois meses. Cada ponto percentual
+      de vitória conquistado com preparação vale mais que muitas partidas
+      jogadas no automático.
+    </p>
+    <p class="sources">
+      Fontes: Suporte FACEIT —{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/10525200579740-FACEIT-CS2-Elo-and-skill-level"
+        rel="noopener"
+      >
+        Elo e níveis de habilidade no CS2 da FACEIT
+      </a>
+      ,{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/14211743579036-Improved-Elo-Formula-FAQ"
+        rel="noopener"
+      >
+        Perguntas sobre a fórmula aprimorada de Elo
+      </a>
+      ,{' '}
+      <a
+        href="https://support.faceit.com/hc/en-us/articles/28898322786076"
+        rel="noopener"
+      >
+        Reajuste parcial da temporada 9
+      </a>
+      ; datas da temporada 10 conforme anunciado pela FACEIT.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'Ferramentas para evoluir'} left={true} />
+  <TileGrid
+    items={[
+      {
+        kicker: 'Ferramenta',
+        title: 'Calculadora de Elo FACEIT',
+        text: 'Seu nível, os pontos até o próximo e quantas partidas você precisa conforme sua taxa de vitória.',
+        href: '/pt-br/tools/faceit-elo-calculator/',
+        more: 'Abrir',
+      },
+      {
+        kicker: 'Granadas',
+        title: 'Lineups gratuitos por mapa',
+        text: 'Smokes, flashes, molotovs e HEs com vídeo nos sete mapas competitivos.',
+        href: '/pt-br/lineups/#maps',
+        more: 'Abrir',
+      },
+      {
+        kicker: 'Treino',
+        title: 'Como treinar granadas',
+        text: 'Granadas infinitas, câmera e tecla para repetir lançamentos. Configure em dois minutos.',
+        href: '/pt-br/guides/cs2-practice-commands/',
+        more: 'Ler',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>

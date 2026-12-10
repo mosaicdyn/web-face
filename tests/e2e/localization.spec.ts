@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { publishedPaths } from '../../src/i18n/routes';
+import { publishedPaths } from '../../src/i18n/routing';
 
 async function switchLanguage(
   page: Page,

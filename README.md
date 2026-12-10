@@ -64,4 +64,4 @@ Validation CI has read-only repository permissions and no deployment step. Domai
 
 ## Languages
 
-The source builds complete English and Polish visitor flows. English URLs remain unchanged; `/pl/` contains the Polish counterparts with an explicit English/Polski selector. Legal documents remain English and are labeled accordingly. See [localization architecture and maintenance](docs/localization.md).
+The source builds complete English, Polish, Ukrainian and Brazilian Portuguese visitor flows. English URLs remain unchanged; `/pl/`, `/uk/` and `/pt-br/` contain the localized counterparts with a compact native language dropdown. Legal documents remain English and are labeled accordingly. See [localization architecture and maintenance](docs/localization.md).

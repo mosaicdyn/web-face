@@ -1,0 +1,73 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <SectionHeading title={'O que você encontra'} left={true} />
+  <TileGrid
+    items={[
+      {
+        title: 'Entradas e fakes',
+        text: 'Entre no bombsite com as granadas certas ou simule uma entrada para puxar rotações antes de atacar o outro lado.',
+      },
+      {
+        title: 'Cada tipo de round',
+        text: 'Filtre táticas por rounds armados, pistol, eco e forçado para ter um plano mesmo sem dinheiro.',
+      },
+      {
+        title: 'Estratégias por mapa',
+        text: 'As táticas são feitas para cada mapa: Mirage, Inferno, Anubis e os demais da rotação competitiva.',
+      },
+      {
+        title: 'Funções de cada jogador',
+        text: 'Aprenda quem entra, quem faz a flash e quem segura as costas para que os cinco joguem como uma equipe.',
+      },
+      {
+        title: 'Retakes',
+        text: 'Uma bomba plantada não significa round perdido. Aprenda retakes passo a passo com análise em vídeo.',
+      },
+      {
+        title: 'Para FACEIT e Premier',
+        text: 'As táticas têm marcadores que indicam quais funcionam em partidas com jogadores avulsos e quais vêm de equipes de elite.',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>Como usar táticas de CS2 nas suas partidas</h2>
+    <p>
+      A maioria das partidas é perdida antes do primeiro duelo: cinco jogadores
+      abrem um de cada vez, sem granadas e sem plano. Uma tática define a função
+      e o timing de cada jogador.
+    </p>
+    <ol>
+      <li>
+        <strong>Escolha o tipo de round.</strong> Uma execução de round armado
+        exige recursos diferentes de um pistol ou eco.
+      </li>
+      <li>
+        <strong>Leia as funções.</strong> Cada tática indica quem lança cada
+        granada e quem entra primeiro.
+      </li>
+      <li>
+        <strong>Aprenda as granadas.</strong> Abra as smokes e flashes da tática
+        na seção de <a href="/pt-br/lineups/">lineups</a> e treine.
+      </li>
+      <li>
+        <strong>Combine antes do round.</strong> Uma chamada curta basta quando
+        todos conhecem o plano.
+      </li>
+    </ol>
+    <h2>Táticas para duplas e pequenos grupos</h2>
+    <p>
+      Você não precisa de uma equipe completa. Muitas táticas funcionam para
+      dois ou três jogadores que entram juntos na fila. Veja os{' '}
+      <a href="/pt-br/setups/">setups solo e em dupla</a>.
+    </p>
+  </div>
+</ContentSection>

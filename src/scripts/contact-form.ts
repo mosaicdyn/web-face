@@ -1,4 +1,4 @@
-import { parseLocale } from '../i18n/routes';
+import { parseLocale } from '../i18n/config';
 import { messages } from '../i18n/messages';
 const initialized = new WeakSet<HTMLFormElement>();
 type ContactField = HTMLInputElement | HTMLTextAreaElement;
@@ -48,11 +48,7 @@ export function initContactForms(): void {
       initialized.add(form);
       let pending = false;
       let attempted = false;
-      const originalLabel =
-        submit.textContent ??
-        (document.documentElement.lang === 'pl'
-          ? 'Wyślij wiadomość'
-          : 'Send Message');
+      const originalLabel = submit.textContent ?? '';
       const support = form.dataset.supportEmail || 'support@therushb.com';
       const setStatus = (
         message: string,

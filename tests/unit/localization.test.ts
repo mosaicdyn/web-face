@@ -1,22 +1,21 @@
-import { assertSourceDigest } from '../../src/i18n/review';
+import { assertSourceDigest } from '../../src/i18n/build/source-review';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { localeFromPath, parseLocale } from '../../src/i18n/config';
 import {
   englishPath,
-  localeFromPath,
   localizedPath,
-  parseLocale,
   publishedPaths,
   translatedPath,
-} from '../../src/i18n/routes';
+} from '../../src/i18n/routing';
 import {
   DEFAULT_INPUT,
   estimate,
   formatNumber,
   validateInput,
 } from '../../src/lib/elo';
-import { polishThrows } from '../../src/i18n/content';
-import { polishMatches } from '../../src/i18n/calculator';
+import { throwsCount } from '../../src/i18n/vocabulary';
+import { matchNoun } from '../../src/i18n/locales/pl/calculator';
 
 test('locale routing preserves exact historical URLs and explicit counterparts', () => {
   assert.equal(localizedPath('/contact-us.html', 'pl'), '/pl/contact/');
@@ -33,8 +32,27 @@ test('locale routing preserves exact historical URLs and explicit counterparts',
   assert.equal(localeFromPath('/player/'), 'en');
   assert.equal(parseLocale('pl-PL'), 'pl');
   assert.equal(parseLocale('unknown'), 'en');
-  assert.equal(new Set(publishedPaths).size, 59);
-  assert.equal(publishedPaths.length, 59);
+  assert.equal(new Set(publishedPaths).size, 111);
+  assert.equal(publishedPaths.length, 111);
+});
+
+test('regional language resolution keeps Brazilian Portuguese distinct and maps equivalent paths', () => {
+  for (const value of ['pt-BR', 'pt-br', 'PT_br'])
+    assert.equal(parseLocale(value), 'pt-BR');
+  for (const value of ['pt', 'pt-PT', 'pt-AO', 'br', 'ua', null, undefined])
+    assert.equal(parseLocale(value), 'en');
+  assert.equal(parseLocale('uk-UA'), 'uk');
+  assert.equal(parseLocale('en-US'), 'en');
+  assert.equal(localeFromPath('/pt-br/guides/'), 'pt-BR');
+  assert.equal(localeFromPath('/pt-bravo/'), 'en');
+  assert.equal(localeFromPath('/uk/contact/'), 'uk');
+  assert.equal(
+    localizedPath('/pt-br/guides/?utm_source=fixture#main', 'uk'),
+    '/uk/guides/?utm_source=fixture#main',
+  );
+  assert.equal(localizedPath('/uk/contact/', 'pt-BR'), '/pt-br/contact/');
+  assert.equal(translatedPath('/terms.html', 'uk'), undefined);
+  assert.equal(translatedPath('/privacy.html', 'pt-BR'), undefined);
 });
 
 test('English-only legal documents and literal destinations are never fabricated', () => {
@@ -71,26 +89,25 @@ test('Polish calculator presentation preserves domain results and localizes real
     estimate({ ...DEFAULT_INPUT, target: 1201 }, 'pl').note,
     'Cel został już osiągnięty.',
   );
-  assert.deepEqual(
-    [1, 2, 5, 12, 21, 22, 25, 101, 102, 112].map(polishMatches),
-    [
-      'mecz',
-      'mecze',
-      'meczów',
-      'meczów',
-      'meczów',
-      'mecze',
-      'meczów',
-      'meczów',
-      'mecze',
-      'meczów',
-    ],
-  );
+  assert.deepEqual([1, 2, 5, 12, 21, 22, 25, 101, 102, 112].map(matchNoun), [
+    'mecz',
+    'mecze',
+    'meczów',
+    'meczów',
+    'meczów',
+    'mecze',
+    'meczów',
+    'meczów',
+    'mecze',
+    'meczów',
+  ]);
 });
 
 test('Polish lineup quantities use real cardinal categories including Dust II 243', () => {
   assert.deepEqual(
-    [1, 2, 5, 12, 21, 22, 25, 101, 102, 112, 243].map(polishThrows),
+    [1, 2, 5, 12, 21, 22, 25, 101, 102, 112, 243].map((count) =>
+      throwsCount(count, 'pl'),
+    ),
     [
       '1 rzut',
       '2 rzuty',

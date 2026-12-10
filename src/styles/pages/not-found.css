@@ -10,6 +10,7 @@
 }
 .nf__code {
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight, 400);
   font-size: clamp(96px, 22vw, 200px);
   line-height: 1;
   color: var(--accent);

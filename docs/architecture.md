@@ -16,7 +16,7 @@ styles → tokens + component/page declarations
 grouped assets → compatibility manifest / Vite font imports
 ```
 
-Layouts own the document shell and shared metadata/navigation. Routes choose the page family and content. `PageBody` explicitly dispatches known content keys. Long prose is semantic Astro markup rather than HTML strings in a page registry. Reviewed short rich text is limited to authored headings/FAQs/stat values and social SVG paths; it is never populated from untrusted runtime data. JSON-LD serialization escapes HTML delimiters.
+Layouts own the document shell and shared metadata/navigation. Routes choose the page family and content. `content/registry.ts` selects exhaustive per-locale authored body maps; `PageBody` only renders the selected body or shared map section. Long prose is semantic Astro markup rather than HTML strings in a page registry. Reviewed short rich text is limited to authored headings/FAQs/stat values and social SVG paths; it is never populated from untrusted runtime data. JSON-LD serialization escapes HTML delimiters.
 
 Content validation rejects unknown slugs, duplicate routes, invalid dates, unreviewed media origins/path traversal, incorrect enums and mismatched counts. Public lineup rows remain free-only; paid totals are counts. Live ingestion is outside this change.
 
@@ -36,7 +36,7 @@ Existing CSS was organized by component/page family to retain the design. Cross-
 
 ## Exact output and publishing
 
-Directory output preserves `/feature/index.html`. Seven historical contact/legal `.html` entry points would become `.html/index.html`; `finalize-output` converts only this explicit whitelist into literal files. Validation retains the exact original 33 routes/anchors and metadata and checks all added locale paths against the shared registry (59 HTML pages for EN/PL). `404.html` stays noindex and is absent from the sitemap. Sitemap inclusion/dates are editorial data, never the current build time.
+Directory output preserves `/feature/index.html`. Seven historical contact/legal `.html` entry points would become `.html/index.html`; `finalize-output` converts only this explicit whitelist into literal files. Validation retains the exact original 33 routes/anchors and metadata and checks all added locale paths against the shared registry (111 HTML pages for EN/PL/UK/pt-BR). `404.html` stays noindex and is absent from the sitemap. Sitemap inclusion/dates are editorial data, never the current build time.
 
 `dist` is the canonical deployable artifact. `stage-pages` mirrors only allowed generated files into the root for compatibility with the former static layout. Its manifest scopes stale-file removal. It performs no Git or remote actions. `check:pages` proves root/dist parity; source, dependencies and tests never enter `dist`.
 
@@ -48,4 +48,6 @@ GitHub Pages settings were verified read-only on 2026-11-29: legacy publishing f
 
 ## Localization
 
-English remains the unprefixed default; Polish pages are generated under `/pl/`. Typed locale/page registries, exhaustive UI/view/body catalogs and reviewed content overlays own translation without a runtime API or client text replacement. Existing English legal documents remain authoritative and explicitly labeled in Polish navigation. Source provenance guards make changed English articles/update snapshots require paired translation review. See [localization](localization.md) for ownership, extension workflow and verification.
+`i18n/config.ts` is browser-safe locale identity/parsing; `routing.ts` owns server-side page availability and equivalent URLs. All four languages use the same eight topic catalogs under `i18n/locales/<locale>`, with exhaustive topic contracts/registries. Formatting mechanics, grammatical templates, media labels, metadata construction and build-only provenance have distinct owners. Components contain no mixed-language dictionaries; browser interaction imports exclude routes, canonical data, page/body catalogs and Node review code.
+
+English stays unprefixed; Polish, Ukrainian and Brazilian Portuguese use `/pl/`, `/uk/` and `/pt-br/`. Existing English legal documents remain authoritative and explicitly labeled. All 27 reviewed English article/metadata/UI source files are guarded for each translated locale. The extension and behavior-preserving refactor retain 111 static pages, original EN/protected contracts and four-language SEO. See [localization](localization.md) for the directory map, source ownership, maintenance and adding a language.

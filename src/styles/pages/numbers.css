@@ -29,6 +29,7 @@
 }
 .stat__value {
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight, 400);
   font-size: 98px;
   line-height: 0.8;
   letter-spacing: -0.06em;
