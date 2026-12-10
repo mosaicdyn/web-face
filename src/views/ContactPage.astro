@@ -1,0 +1,23 @@
+---
+import { localeFromPath, localizedPath } from '../i18n/routes';
+import { getViewCopy } from '../i18n/views';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getViewCopy(locale).contact;
+---
+
+<SiteLayout
+  title={copy.title}
+  description={copy.lead}
+  path={localizedPath('/contact-us.html', locale)}
+  active="Contact"
+>
+  <main id="main" class="contact-page container">
+    <div class="section-head">
+      <h1 class="page-title">{copy.heading}</h1>
+      <p class="section-lead">{copy.lead}</p>
+    </div>
+    <ContactForm includeName={false} id="support-contact" />
+  </main>
+</SiteLayout>

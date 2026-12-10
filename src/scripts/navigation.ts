@@ -11,7 +11,12 @@ export function initNavigation(): void {
       header.dataset.menuOpen = String(open);
       nav.classList.toggle('is-open', open);
       button.setAttribute('aria-expanded', String(open));
-      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      button.setAttribute(
+        'aria-label',
+        open
+          ? button.dataset.labelClose || 'Close menu'
+          : button.dataset.labelOpen || 'Open menu',
+      );
       if (restoreFocus) button.focus();
     };
     button.addEventListener('click', () =>

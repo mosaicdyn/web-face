@@ -1,0 +1,113 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import ModeCards from '../../../sections/lineups/ModeCards.astro';
+import MapLinks from '../../../sections/lineups/MapLinks.astro';
+import CodeBlock from '../../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+import { localizedPath } from '../../../i18n/routes';
+---
+
+<ContentSection>
+  <SectionHeading
+    title="Wybierz rodzaj granatu"
+    lead="Rzuty w RushB są uporządkowane według mapy, rodzaju granatu i strony. Wystarczy kilka dotknięć, by znaleźć potrzebny rzut."
+    left
+  />
+  <GrenadeTypes />
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading
+    title="Pojedyncze rzuty i zestawy granatów"
+    lead="Każda mapa w RushB ma dwa tryby. Przełączysz je u góry ekranu mapy."
+    left
+  />
+  <ModeCards
+    items={[
+      {
+        kicker: 'Single',
+        title: 'Jeden granat, jeden rzut',
+        img: [
+          'screen-nades-single.webp',
+          'Aplikacja RushB: tryb Single na radarze Mirage z rzutami z jednego miejsca',
+        ],
+        text: 'Dotknij granatu na radarze, by zobaczyć, gdzie stanąć, gdzie celować i jak rzucić — na przykład z biegu lewym przyciskiem myszy. Zrzuty ekranu prowadzą od pozycji startowej, a film pokazuje cały rzut.',
+      },
+      {
+        kicker: 'Combo',
+        title: 'Zestaw granatów do jednego zagrania',
+        img: [
+          'screen-nades-combo.webp',
+          'Aplikacja RushB: tryb Combo na radarze Mirage z ikonami granatów i graczy',
+        ],
+        text: 'Combo łączy granaty potrzebne do jednego zagrania — na przykład dwa dymne, flash i HE przy wejściu na B. Dotknij dowolnego granatu lub gracza na radarze, by otworzyć zestaw i zobaczyć wszystkie rzuty.',
+      },
+    ]}
+  />
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title="Jak znaleźć i opanować rzut w RushB" left />
+  <TileGrid
+    items={[
+      {
+        title: 'Wybierz mapę',
+        text: 'Otwórz mapę i wybierz Single, aby poznać jeden rzut, albo Combo, aby zobaczyć cały zestaw.',
+      },
+      {
+        title: 'Ustaw filtry',
+        text: 'Wybierz rodzaj granatu lub wyświetl tylko rzuty do odbicia, błyskawiczne granaty dymne albo dymy one-way.',
+      },
+      {
+        title: 'Dotknij miejsca upadku',
+        text: 'Radar pokazuje, gdzie ląduje granat. Dotknij miejsca, by zobaczyć wszystkie sposoby dorzucenia go tam.',
+      },
+      {
+        title: 'Odtwórz rzut',
+        text: 'Ustaw się we wskazanym miejscu, wyceluj i zastosuj odpowiedni sposób rzutu. Pomogą Ci zrzuty ekranu oraz film.',
+      },
+    ]}
+    columns={4}
+    numbered
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2 id="maps">Rzuty na mapy z puli turniejowej</h2>
+    <p>
+      Active Duty to pula map Valve używana w Premier i na Majorach. Od lipca
+      2026 obejmuje te siedem map. Otwórz wybraną mapę, by zobaczyć bezpłatne
+      rzuty z filmami:
+    </p>
+  </div>
+  <MapLinks />
+  <div class="prose">
+    <p class="prose-spaced">
+      RushB zawiera ponad 2000 rzutów na mapy turniejowe — od standardowych
+      granatów dymnych po zagrania zawodowców. Pojedyncze rzuty, zestawy i różne
+      warianty z tego samego miejsca możesz filtrować według mapy oraz sytuacji.
+    </p>
+    <h2>Jak szybciej ćwiczyć granaty</h2>
+    <p>
+      Zanim wykorzystasz rzut w Premier lub na FACEIT, przećwicz go w prywatnym
+      meczu. Uruchom grę offline, otwórz konsolę i wklej tę konfigurację
+      treningową:
+    </p>
+    <CodeBlock
+      text={
+        'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_prac_trailtime 8\nmp_buy_anywhere 1\nmp_buytime 9999\nmp_freezetime 0\nmp_roundtime_defuse 60\nmp_warmup_end\nbind n sv_rethrow_last_grenade'
+      }
+    />
+    <p>
+      Masz teraz nieograniczoną liczbę granatów i kamerę pokazującą miejsce
+      upadku, a klawisz <code>N</code> powtarza ostatni rzut bez wracania na
+      pozycję. Wszystkie komendy, bindy i plan ćwiczeń znajdziesz w poradniku{' '}
+      <a href={localizedPath('/guides/cs2-practice-commands/', 'pl')}>
+        jak ćwiczyć rzuty granatów w CS2
+      </a>
+      .
+    </p>
+    <JumpThrowNote />
+  </div>
+</ContentSection>

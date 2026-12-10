@@ -1,0 +1,57 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import { localizedPath } from '../../../i18n/routes';
+const pl = (path: string) => localizedPath(path, 'pl');
+---
+
+<ContentSection tight>
+  <TileGrid
+    items={[
+      {
+        kicker: 'Trening',
+        title: 'Jak ćwiczyć rzuty granatów w CS2',
+        text: 'Tryb treningowy, gotowa konfiguracja, komendy na nieograniczone granaty, powtarzanie rzutów i usuwanie dymów oraz plan ćwiczeń, który pomaga zapamiętać rzuty.',
+        href: pl('/guides/cs2-practice-commands/'),
+        more: 'Czytaj',
+      },
+      {
+        kicker: 'Bindy',
+        title: 'Bindy w CS2 i klawisze na granaty',
+        text: 'Bindy działające na serwerach Valve, osobny klawisz dla każdego granatu i sposoby na szybsze rzuty.',
+        href: pl('/binds/'),
+        more: 'Czytaj',
+      },
+      {
+        kicker: 'FACEIT',
+        title: 'Jak osiągnąć poziom 10 FACEIT',
+        text: 'Poziom 10 w liczbach, zmiany w sezonie 10 i nawyki, które zwiększają odsetek zwycięstw.',
+        href: pl('/guides/faceit-level-10/'),
+        more: 'Czytaj',
+      },
+      {
+        kicker: 'Narzędzie',
+        title: 'Kalkulator Elo FACEIT',
+        text: 'Sprawdź swój poziom, brakujące Elo i liczbę meczów potrzebną przy Twoim odsetku zwycięstw.',
+        href: pl('/tools/faceit-elo-calculator/'),
+        more: 'Otwórz',
+      },
+      {
+        kicker: 'Aktualizacje',
+        title: 'Aktualizacje i zmiany w CS2',
+        text: 'Ostatnie 50 aktualizacji Counter-Strike 2 prostym językiem, z wyjaśnieniem ich wpływu na grę.',
+        href: pl('/updates/'),
+        more: 'Czytaj',
+      },
+      {
+        kicker: 'Granaty dymne',
+        title: 'Rzuty granatów dymnych w CS2',
+        text: 'Dymy do wejścia i odbicia, one-way oraz błyskawiczne rzuty na mapach turniejowych.',
+        href: pl('/lineups/smokes/'),
+        more: 'Czytaj',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>

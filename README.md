@@ -61,3 +61,7 @@ Read [architecture](docs/architecture.md), [font provenance](docs/fonts.md), [fo
 ## Release boundary
 
 Validation CI has read-only repository permissions and no deployment step. Domain/DNS, hosting settings, commits, pushes, publication, real support messages and service changes require separate authorization. A push can trigger the existing host even though this workflow only validates.
+
+## Languages
+
+The source builds complete English and Polish visitor flows. English URLs remain unchanged; `/pl/` contains the Polish counterparts with an explicit English/Polski selector. Legal documents remain English and are labeled accordingly. See [localization architecture and maintenance](docs/localization.md).

@@ -1,4 +1,7 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { messages } from '../../i18n/messages';
+import { calculatorLabels } from '../../i18n/calculator';
 import {
   DEFAULT_INPUT,
   estimate,
@@ -6,11 +9,15 @@ import {
   INPUT_RULES,
   LEVELS,
 } from '../../lib/elo';
-const result = estimate(DEFAULT_INPUT);
+const locale = localeFromPath(Astro.url.pathname);
+const copy = messages(locale);
+const labels = calculatorLabels(locale);
+const result = estimate(DEFAULT_INPUT, locale);
+const number = (value: number) => formatNumber(value, locale);
 const fields = [
-  { key: 'elo' as const, label: 'Your Elo' },
-  { key: 'wr' as const, label: 'Win rate, %' },
-  { key: 'perday' as const, label: 'Matches per day' },
+  { key: 'elo' as const, label: labels.elo },
+  { key: 'wr' as const, label: `${labels.wr}, %` },
+  { key: 'perday' as const, label: labels.perday },
 ];
 ---
 
@@ -40,7 +47,7 @@ const fields = [
         </label>
         {index === 0 && (
           <label class="field">
-            <span class="field__label">Goal</span>
+            <span class="field__label">{copy.goal}</span>
             <select
               class="field__input"
               name="target"
@@ -51,7 +58,7 @@ const fields = [
                   value={minimum}
                   selected={minimum === DEFAULT_INPUT.target}
                 >
-                  Level {level} ({formatNumber(minimum)} Elo)
+                  {copy.level} {level} ({number(minimum)} Elo)
                 </option>
               ))}
             </select>
@@ -65,12 +72,12 @@ const fields = [
       </>
     ))}
     <details class="elo-calc__more">
-      <summary>Elo per win and per loss</summary>
+      <summary>{copy.perWinLoss}</summary>
       <div class="elo-calc__pair">
         {(['gain', 'loss'] as const).map((key) => (
           <label class="field">
             <span class="field__label">
-              {key === 'gain' ? 'Per win' : 'Per loss'}
+              {key === 'gain' ? copy.perWin : copy.perLoss}
             </span>
             <input
               class="field__input"
@@ -96,27 +103,27 @@ const fields = [
   </div>
   <div class="elo-calc__result" aria-live="polite" aria-atomic="true">
     <div class="elo-stat">
-      <span>Your level</span>
+      <span>{copy.yourLevel}</span>
       <strong data-out="level">{result.level}</strong>
     </div>
     <div class="elo-stat">
-      <span>Elo to next level</span>
+      <span>{copy.nextElo}</span>
       <strong data-out="next">
-        {result.next === null ? '—' : formatNumber(result.next)}
+        {result.next === null ? '—' : number(result.next)}
       </strong>
     </div>
     <div class="elo-stat">
-      <span>Elo to your goal</span>
-      <strong data-out="diff">{formatNumber(result.diff)}</strong>
+      <span>{copy.goalElo}</span>
+      <strong data-out="diff">{number(result.diff)}</strong>
     </div>
     <div class="elo-stat">
-      <span>Net wins needed</span>
-      <strong data-out="netwins">{formatNumber(result.netwins)}</strong>
+      <span>{copy.netWins}</span>
+      <strong data-out="netwins">{number(result.netwins)}</strong>
     </div>
     <div class="elo-stat elo-stat--main">
-      <span>Matches to your goal</span>
+      <span>{copy.matches}</span>
       <strong data-out="matches">
-        {result.matches === null ? '—' : formatNumber(result.matches)}
+        {result.matches === null ? '—' : number(result.matches)}
       </strong>
     </div>
     <p class="elo-calc__note" data-out="note">
@@ -125,10 +132,7 @@ const fields = [
   </div>
   <p class="sr-only" role="status" data-calculator-errors></p>
   <noscript>
-    <p class="elo-calc__note">
-      This is an estimate for the default values above. Enable JavaScript to
-      calculate different values.
-    </p>
+    <p class="elo-calc__note">{copy.noScript}</p>
   </noscript>
 </form>
 <script>

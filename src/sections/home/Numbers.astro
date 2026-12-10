@@ -1,39 +1,31 @@
-<section class="numbers" aria-label="RushB in numbers" data-claim="numbers">
-  <img
-    class="bg-word bg-word--numbers"
-    src="/assets/img/word-numbers.webp"
-    alt=""
-    width="950"
-    height="175"
-    aria-hidden="true"
-    loading="lazy"
-  />
+---
+import DecorationWord from '../../components/scenes/DecorationWord.astro';
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
+---
+
+<section class="numbers" aria-label={copy.numbers} data-claim="numbers">
+  <DecorationWord word="numbers" />
   <div class="container numbers__grid">
     <div class="stat">
       <p class="stat__value">
         <span class="count" data-to="100">
           +100
         </span>
-        <span class="accent">k</span>
+        <span class="accent">{copy.thousands}</span>
       </p>
-      <p class="stat__text">
-        Over 100,000 players from all over the world have already trusted our
-        platform to improve their game. From beginners to pros, we have helped
-        countless players improve their performance.
-      </p>
+      <p class="stat__text">{copy.numbersPlayers}</p>
     </div>
     <div class="stat">
       <p class="stat__value">
         <span class="count" data-to="5">
           +5
         </span>
-        <span class="accent">k</span>
+        <span class="accent">{copy.thousands}</span>
       </p>
-      <p class="stat__text">
-        Our platform offers a vast collection of training resources — from
-        standard grenade lineups to professional esports strategies and advanced
-        mechanics.
-      </p>
+      <p class="stat__text">{copy.numbersResources}</p>
     </div>
     <div class="stat">
       <p class="stat__value">
@@ -42,11 +34,7 @@
         </span>
         <span class="accent">%</span>
       </p>
-      <p class="stat__text">
-        98% positive feedback on our platform. Players love the simplicity,
-        clarity, and real-world results of our training. We listen, adapt, and
-        continue to improve because your progress is our goal.
-      </p>
+      <p class="stat__text">{copy.numbersFeedback}</p>
     </div>
   </div>
 </section>

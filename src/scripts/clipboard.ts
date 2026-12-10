@@ -1,6 +1,9 @@
+import { parseLocale } from '../i18n/routes';
+import { messages } from '../i18n/messages';
 const initialized = new WeakSet<HTMLElement>();
 
 export function initClipboard(): void {
+  const copy = messages(parseLocale(document.documentElement.lang));
   document.querySelectorAll<HTMLElement>('.code-block').forEach((block) => {
     const button = block.querySelector<HTMLButtonElement>('.code-block__copy');
     const pre = block.querySelector<HTMLPreElement>('pre');
@@ -17,20 +20,14 @@ export function initClipboard(): void {
       pre.focus();
       const selection = window.getSelection();
       if (!selection) {
-        announce(
-          'Select the text',
-          'Copy is unavailable. Select the command text and use your device’s copy action.',
-        );
+        announce(copy.select, copy.selectHelp);
         return;
       }
       const range = document.createRange();
       range.selectNodeContents(pre);
       selection.removeAllRanges();
       selection.addRange(range);
-      announce(
-        'Text selected',
-        'Command text selected. Use your device’s copy action.',
-      );
+      announce(copy.selected, copy.selectedHelp);
     };
     button.addEventListener('click', async () => {
       clearTimeout(timer);
@@ -41,9 +38,9 @@ export function initClipboard(): void {
           return;
         }
         await navigator.clipboard.writeText(text);
-        announce('Copied', 'Command copied.');
+        announce(copy.copied, copy.copyDone);
         timer = setTimeout(() => {
-          button.textContent = 'Copy';
+          button.textContent = copy.copy;
           if (feedback) feedback.textContent = '';
         }, 1600);
       } catch {

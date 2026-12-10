@@ -1,3 +1,7 @@
+import { type Locale, localeTag } from '../../i18n/routes';
+import { calculatorLabels, calculatorText } from '../../i18n/calculator';
+import { messages } from '../../i18n/messages';
+
 /** The same domain rules drive static HTML and interactive calculator results. */
 export const LEVELS = [
   [1, 100],
@@ -52,28 +56,32 @@ export interface Estimate {
   note: string;
 }
 
-export function formatNumber(value: number): string {
-  return Math.round(value).toLocaleString('en-US');
+export function formatNumber(value: number, locale: Locale = 'en'): string {
+  return Math.round(value).toLocaleString(localeTag(locale));
 }
 
-export function validateInput(input: CalculatorInput): InputErrors {
+export function validateInput(
+  input: CalculatorInput,
+  locale: Locale = 'en',
+): InputErrors {
   const errors: InputErrors = {};
+  const labels = calculatorLabels(locale);
+  const copy = calculatorText(locale);
   for (const key of Object.keys(INPUT_RULES) as Array<
     keyof typeof INPUT_RULES
   >) {
     const rule = INPUT_RULES[key];
     const value = input[key];
     if (!Number.isFinite(value)) {
-      errors[key] = `Enter ${rule.label.toLowerCase()}.`;
+      errors[key] = copy.required(labels[key]);
     } else if (!Number.isInteger(value)) {
-      errors[key] = `${rule.label} must be a whole number.`;
+      errors[key] = copy.integer(labels[key]);
     } else if (value < rule.min || value > rule.max) {
-      errors[key] =
-        `${rule.label} must be between ${rule.min} and ${rule.max}.`;
+      errors[key] = copy.range(labels[key], rule.min, rule.max);
     }
   }
   if (!LEVELS.slice(1).some(([, minimum]) => minimum === input.target)) {
-    errors.target = 'Choose a goal from the listed levels.';
+    errors.target = messages(locale).goalError;
   }
   return errors;
 }
@@ -87,12 +95,16 @@ export function levelOf(elo: number): number {
   return level;
 }
 
-export function estimate(input: CalculatorInput): Estimate {
-  const errors = validateInput(input);
+export function estimate(
+  input: CalculatorInput,
+  locale: Locale = 'en',
+): Estimate {
+  const errors = validateInput(input, locale);
   if (Object.keys(errors).length) {
     throw new RangeError(Object.values(errors).join(' '));
   }
   const { elo, target, wr, perday, gain, loss } = input;
+  const copy = calculatorText(locale);
   const level = levelOf(elo);
   const nextThreshold = LEVELS.find(
     ([candidate]) => candidate === level + 1,
@@ -100,9 +112,12 @@ export function estimate(input: CalculatorInput): Estimate {
   const diff = Math.max(target - elo, 0);
   const net = (wr * gain - (100 - wr) * loss) / 100;
   const breakEven = (loss / (gain + loss)) * 100;
-  const threshold = Number(breakEven.toFixed(2)).toLocaleString('en-US', {
-    maximumFractionDigits: 2,
-  });
+  const threshold = Number(breakEven.toFixed(2)).toLocaleString(
+    localeTag(locale),
+    {
+      maximumFractionDigits: 2,
+    },
+  );
   const result: Estimate = {
     level,
     next: nextThreshold === undefined ? null : nextThreshold - elo,
@@ -117,15 +132,15 @@ export function estimate(input: CalculatorInput): Estimate {
   if (diff === 0) {
     result.matches = 0;
     result.days = 0;
-    result.note = 'You are already there.';
+    result.note = copy.reached;
   } else if (Math.abs(net) < 1e-9) {
-    result.note = `At ${wr}% your wins and losses cancel out, so you stay where you are. With these Elo values, raise your win rate above ${threshold}%.`;
+    result.note = copy.balanced(wr, threshold);
   } else if (net < 0) {
-    result.note = `At ${wr}% you lose Elo on average, so you won’t climb. With these Elo values, raise your win rate above ${threshold}%.`;
+    result.note = copy.negative(wr, threshold);
   } else {
     result.matches = Math.ceil(diff / net);
     result.days = Math.ceil(result.matches / perday);
-    result.note = `At ${wr}% you gain about ${net.toFixed(1)} Elo per match. At ${perday} matches a day that is about ${formatNumber(result.days)} days.`;
+    result.note = copy.positive(wr, net, perday, result.days);
   }
   return result;
 }

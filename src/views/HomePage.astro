@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../sections/home/Hero.astro';
+import Features from '../sections/home/Features.astro';
+import TrustedPlayers from '../sections/home/TrustedPlayers.astro';
+import Numbers from '../sections/home/Numbers.astro';
+import WebApp from '../sections/home/WebApp.astro';
+import Contact from '../sections/home/Contact.astro';
+import { getViewCopy } from '../i18n/views';
+import { site } from '../data/site';
+import { localeFromPath, localizedPath } from '../i18n/routes';
+import { homeSchema } from '../data/home-schema';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getViewCopy(locale).home;
+const home = `${site.url}${localizedPath('/', locale)}`;
+const schema =
+  locale === 'en'
+    ? homeSchema
+    : {
+        ...homeSchema,
+        '@graph': homeSchema['@graph'].map((entry) =>
+          entry['@type'] === 'WebSite'
+            ? {
+                ...entry,
+                '@id': `${home}#website`,
+                url: home,
+                inLanguage: locale,
+              }
+            : entry['@type'] === 'MobileApplication'
+              ? {
+                  ...entry,
+                  description: copy.appDescription,
+                  inLanguage: locale,
+                }
+              : entry,
+        ),
+      };
+---
+
+<SiteLayout
+  title={copy.title}
+  description={copy.description}
+  path={localizedPath('/', locale)}
+  active="Home"
+  schema={schema}
+  ogTitle={copy.ogTitle}
+  ogDescription={copy.ogDescription}
+  preloadHero
+>
+  <main id="main">
+    <Hero />
+    <Features />
+    <TrustedPlayers />
+    <Numbers />
+    <WebApp />
+    <Contact />
+  </main>
+</SiteLayout>

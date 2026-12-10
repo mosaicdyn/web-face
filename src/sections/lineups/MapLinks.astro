@@ -1,5 +1,7 @@
 ---
+import { localeFromPath, localizedPath } from '../../i18n/routes';
 import { MAP_ORDER, getMap } from '../../data/lineups';
+const locale = localeFromPath(Astro.url.pathname);
 const maps = [...MAP_ORDER].sort((a, b) =>
   getMap(a).label.localeCompare(getMap(b).label, 'en'),
 );
@@ -8,7 +10,7 @@ const maps = [...MAP_ORDER].sort((a, b) =>
 <ul class="chips chips--links">
   {maps.map((slug) => (
     <li>
-      <a href={`/lineups/${slug}/`}>
+      <a href={localizedPath(`/lineups/${slug}/`, locale)}>
         {getMap(slug).label} <span>{getMap(slug).free}</span>
       </a>
     </li>

@@ -1,0 +1,476 @@
+{
+  "locale": "pl",
+  "sourceSha256": "6e37db302b3ecba21df361f93125914e8530d34c9bcc962ebc35ab3ab5070a58",
+  "entries": {
+    "1849827110444052": {
+      "title": "Poprawki Cobblestone po powrocie mapy",
+      "tags": ["Mapy"],
+      "points": [
+        "Cobblestone: zablokowano miejsce w wieży Princess, w które można było wyrzucić bombę poza zasięg graczy.",
+        "Cobblestone: poprawiono nieprawidłowe przestrzały, boosty, krawędzie, po których dało się chodzić, oraz szczeliny. Usprawniono też poruszanie się po mapie.",
+        "Cobblestone: w jednym z miejsc na B granaty nie przenikają już przez podłoże.",
+        "Animacje cichego przeładowania widoczne z perspektywy trzeciej osoby odtwarzają się teraz z właściwą prędkością."
+      ],
+      "matters": "Mapa Cobblestone dopiero wróciła do matchmakingu, więc przez pewien czas można spodziewać się kolejnych takich poprawek."
+    },
+    "1849827110426557": {
+      "title": "Zablokowany exploit z granatami na B na Inferno i kolejne poprawki Cobblestone",
+      "tags": ["Mapy", "Granaty"],
+      "points": [
+        "Inferno: zablokowano miejsce pozwalające wykorzystać błąd przy rzucaniu granatów i mołotowów z Church do Dark na bombsite B.",
+        "Cobblestone: poprawiono krawędzie na Long A, po których dało się chodzić, pusty skybox i blokowanie dźwięku w okolicy mid/A. Dodano też kolizję granatów przy zderzaku vana.",
+        "Dodano nową animację powolnego, cichego przeładowania AWP.",
+        "Gracze w Szwajcarii otwierają teraz pojemniki przez skaner rentgenowski w ekwipunku."
+      ],
+      "matters": "Jeśli korzystasz z rzutu z Church do Dark na B na Inferno, sprawdź go ponownie w treningu, zanim użyjesz go w meczu."
+    },
+    "1849827110421976": {
+      "title": "Centrum Majora w Singapurze i powrót Cobblestone do matchmakingu",
+      "tags": ["Major", "Mapy"],
+      "points": [
+        "Uruchomiono centrum PGL Singapore 2026 Major: przedmioty turniejowe, Pick’Em oraz przepustkę widza z monetą do ulepszania i tabelą wyników.",
+        "Cobblestone dodano do trybów Casual, Competitive, Wingman, Retakes i Deathmatch. Boulder, Fachwerk oraz Shelter usunięto z oficjalnego matchmakingu.",
+        "Dodano osiem nowych zestawów muzycznych Monstercat.",
+        "Poprawiono opuszczanie głowy przy skrajnych kątach celowania, obniżoną pozycję celowania po stronie T oraz zestawy do rozbrajania w Retakes. Boty T atakują teraz CT rozbrajających bombę."
+      ]
+    },
+    "1849192144180746": {
+      "title": "Poprawki animacji i stabilności",
+      "tags": ["Wydajność"],
+      "points": [
+        "Ograniczono nagłe przeskoki animacji przy zmianie broni i przeładowywaniu pod skrajnymi kątami.",
+        "Poprawiono wyznaczanie tras botów w Retakes i zawieszanie renderowania w DirectX 11.",
+        "Usprawniono wykrywanie procesorów z AVX i AVX-512 oraz wprowadzono poprawki stabilności i wydajności."
+      ]
+    },
+    "1848557880481353": {
+      "title": "Szybsze Retakes i sztuczki oswojonej kury",
+      "tags": ["Rozgrywka", "Warsztat"],
+      "points": [
+        "Retakes: rozbrajanie kończy się od razu, jeśli wystarcza czasu i nie pozostały granaty, które mogłyby je przerwać. Skrócono czas zamrożenia i przerwę przed kolejną rundą.",
+        "Oznacz swoją kurę pingiem w czasie zamrożenia, a wykona sztuczkę. Jej imię jest ukrywane, gdy wyłączony jest niestandardowy tekst przedmiotów.",
+        "Narzędzia skryptowe dla twórców map w Warsztacie przebudowano wokół nowego eksportu Entities, dodając punkty obsługi sterowania botami."
+      ]
+    },
+    "1847920302232686": {
+      "title": "Ciche przeładowanie: przytrzymanie lub przełączanie",
+      "tags": ["Rozgrywka"],
+      "points": [
+        "Nowe ustawienie pozwala wybrać ciche przeładowanie przez przytrzymanie albo przełączenie. W trybie przełączania po rozpoczęciu można puścić klawisz; ponowne naciśnięcie przywraca szybkie przeładowanie.",
+        "Przy wybranym cichym przeładowaniu nie słychać już początkowego dźwięku głośnego przeładowania.",
+        "Poprawiono czarne wyświetlanie cieczy na kartach AMD i część błędów przewijania dem."
+      ],
+      "matters": "Jeśli przytrzymywanie klawisza przeładowania przeszkadza ci w clutchu, wybierz tryb przełączania."
+    },
+    "1847286114034398": {
+      "title": "Duża aktualizacja skryptów map dla twórców z Warsztatu",
+      "tags": ["Warsztat"],
+      "points": [
+        "Nowe narzędzia skryptowe dla map niestandardowych: wstępne ładowanie zasobów, zdarzenia zakładników, odczyt i zmiana zmiennych konsoli oraz reguły rozgrzewki, wyniku drużyny i kończenia rundy.",
+        "Elementy radaru mogą pojawiać się teraz w każdym trybie gry, nie tylko w Rush.",
+        "Ostrzeżenia skryptów są dokładniejsze i zawierają stos wywołań."
+      ]
+    },
+    "1846651706675829": {
+      "title": "Wygodniejsze oglądanie dem",
+      "tags": ["Dema"],
+      "points": [
+        "Pobieranie dem i powtórek pokazuje teraz pasek postępu.",
+        "Kamerą można sterować przez kliknięcie i przeciągnięcie. Kamera swobodna i podążająca działają także po wstrzymaniu dema.",
+        "Usprawniono przewijanie dem.",
+        "Animacje przeładowania AUG pasują teraz do skróconego czasu przeładowania. Doprecyzowano też listę dozwolonych komend radiowych."
+      ],
+      "matters": "Analiza własnych dem jest wygodniejsza: zatrzymaj odtwarzanie i przesuń kamerę, aby sprawdzić pozycje graczy."
+    },
+    "1846018067931597": {
+      "title": "AUG przeładowuje się o pół sekundy szybciej",
+      "tags": ["Rozgrywka"],
+      "points": [
+        "Skrócono czas przeładowania AUG o pół sekundy.",
+        "Upuszczone zestawy do rozbrajania mają teraz ikonę pingu.",
+        "Poprawiono dźwięk Desert Eagle podczas cichego przeładowania i brzęczące dźwięki otoczenia w demach."
+      ],
+      "matters": "Krótsze przeładowanie daje AUG niewielką przewagę w długich starciach po stronie CT."
+    },
+    "1845383656394875": {
+      "title": "Zarządzanie mapami z Warsztatu w menu gry",
+      "tags": ["Pozostałe"],
+      "points": [
+        "W menu gry pojawiły się przyciski do zarządzania pobranymi mapami z Warsztatu.",
+        "Teksty na stronach albumu ze zwierzakami są teraz dostępne w różnych językach.",
+        "Wprowadzono zmianę pamięci podręcznej shaderów w rendererze Vulkan."
+      ]
+    },
+    "1845383656387875": {
+      "title": "Poprawka celownika granatów i oświetlenia Warehouse",
+      "tags": ["Celownik"],
+      "points": [
+        "Celownik granatów jest teraz poprawnie wyświetlany przy grubości 3 pikseli.",
+        "Agenci mają założone wybrane rękawice w fotobudce i menu zakupów.",
+        "Poprawiono oświetlenie na Warehouse. Mapy z Warsztatu obsługują nowe ustawienia celownika."
+      ]
+    },
+    "1845383656379136": {
+      "title": "Celownik granatów w czasie zamrożenia ułatwia insta-smoke’i",
+      "tags": ["Celownik", "Granaty"],
+      "points": [
+        "Przytrzymaj dowolny przycisk rzutu granatem w czasie zamrożenia, aby wyświetlić celownik granatów — przydatny przy ustawianiu natychmiastowych smoke’ów.",
+        "Nowe opcje celownika: kolor obrysu, styl Static Quadrant i ujemne odstępy w klasycznym stylu dynamicznym.",
+        "Zmieniono format kodu udostępniania celownika; zawiera teraz także ustawienia kropki lunety.",
+        "Poprawiono wyświetlanie niedokładności broni i rozrzutu."
+      ],
+      "matters": "Łatwiej ustawić insta-smoke przed rozpoczęciem rundy: przytrzymaj przycisk rzutu i wyceluj za pomocą celownika granatów."
+    },
+    "1844751498232642": {
+      "title": "Poprawki map trybu Rush",
+      "tags": ["Rush"],
+      "points": [
+        "Usunięto drobne szczeliny w kilku pomieszczeniach trybu Rush.",
+        "Zmieniono kolizje w pomieszczeniach Castle po stronie T i CT."
+      ]
+    },
+    "1844751498226015": {
+      "title": "Poprawki Rush i opcja wyłączania tagów klanowych na serwerach",
+      "tags": ["Rush", "Rozgrywka"],
+      "points": [
+        "Kolejne poprawki szczelin i kolizji w Rush.",
+        "Dźwięki głośnego przeładowania nie są już odtwarzane przy próbie cichego przeładowania.",
+        "Serwery społeczności mogą wyłączyć tagi klanowe za pomocą nowego ustawienia."
+      ]
+    },
+    "1844751498222773": {
+      "title": "Usunięte sztuczki przyspieszające ciche przeładowanie",
+      "tags": ["Rozgrywka", "Rush"],
+      "points": [
+        "Usunięto sposób na nieco szybsze ciche przeładowanie przez krótkie naciśnięcie klawisza przed jego przytrzymaniem.",
+        "Ciche przeładowanie nie pozwala już strzelać szybciej ze strzelb.",
+        "Rush pokazuje zasady na ekranie ładowania. Zmieniono też warunki wyrzucania graczy za obrażenia zadawane drużynie."
+      ]
+    },
+    "1844751498219795": {
+      "title": "Zmiany czasu w Rush i celowniki ustawiane w pikselach",
+      "tags": ["Rush", "Celownik"],
+      "points": [
+        "Rush: odliczanie po eliminacji w końcowych pomieszczeniach i na Convoy wydłużono z 7 do 14 sekund. Nie rozpoczyna się ono, jeśli cała drużyna zostanie wyeliminowana wskutek samobójstw, zabójstw drużynowych lub rozłączeń. Skrócono rozgrzewkę, czas zamrożenia i przerwy taktyczne.",
+        "Grubość, długość i odstęp celownika ustawia się teraz w pikselach; wartości automatycznie skalują się z rozdzielczością.",
+        "Dodano opcję połowicznego obrysu i statyczny kwadratowy styl. Style dynamiczne obliczają rozrzut na podstawie bazowych 64 pikseli.",
+        "Tagi klanowe są widoczne w historii zabójstw."
+      ],
+      "matters": "Wartości celownika oznaczają teraz piksele. Sprawdź celownik po zmianie rozdzielczości lub wczytaniu starej konfiguracji."
+    },
+    "1844751498216924": {
+      "title": "Nowy wybór map w Premier, tryb Rush, ciche przeładowanie i celowniki",
+      "tags": ["Premier", "Rozgrywka", "Celownik", "Mapy", "Granaty"],
+      "points": [
+        "Zmieniono wybór mapy w Premier: drużyna 1 wybiera jedną mapę, drużyna 2 dwie, a drużyna 1 jeszcze jedną. Gra losuje jedną z tych czterech map.",
+        "Nowy tryb 3 na 3 — Rush: przebijaj się przez losowe areny do zamku przeciwnika i utrzymaj wieżę, aby wygrać rundę.",
+        "Przytrzymaj przeładowanie, aby przeładować broń wolniej, ale bezgłośnie. Wyjście z przybliżenia snajperki jest ciche, a ślady trafień pocisków wyraźniejsze.",
+        "Komenda ammo_grenade_limit_total ogranicza teraz również liczbę granatów, które można kupić w rundzie.",
+        "Celowniki nie zależą już od rozdzielczości, mają osobną zakładkę Crosshair/Scopes, a domyślnym stylem jest Dynamic Quad.",
+        "Poprawiono mapy Ancient (kolizje granatów w Jaguar), Cache, Mirage i Train. Dodano tagi klanowe grup Steam oraz naklejki na C4."
+      ],
+      "matters": "W Premier częściej zagrasz na mapach wybranych przez twoją drużynę, więc dobra znajomość kilku map jest jeszcze cenniejsza."
+    },
+    "1843481262690556": {
+      "title": "Poprawki Cache i ukryty czat w demach",
+      "tags": ["Mapy", "Dema"],
+      "points": [
+        "Cache: usunięto szczeliny i nieprawidłowy przestrzał na B, dodano brakujący spawn CT w trybie Competitive oraz więcej spawnów T.",
+        "Czat w demach jest ponownie szyfrowany: czat drużynowy jest niedostępny, a ogólny widać wyłącznie w przeglądarce dem w grze.",
+        "Przebudowano skryptowe narzędzia własnej kamery i HUD-u dla twórców map."
+      ]
+    },
+    "1841579228676851": {
+      "title": "Własny HUD i sterowanie kamerą na mapach z Warsztatu",
+      "tags": ["Warsztat"],
+      "points": [
+        "Mapy ze skryptami mogą wyświetlać własny interfejs dzięki nowemu obiektowi HUD z obsługą stylów CSS.",
+        "Nowy obiekt kamery gracza pozwala sterować jego widokiem bez zmiany pozycji.",
+        "Dodano zdarzenia skryptowe związane z podkładaniem i rozbrajaniem bomby oraz dokładniejsze rejestrowanie błędów."
+      ]
+    },
+    "1841579228663932": {
+      "title": "Aktualizacje map społeczności i poprawka prędkości przy ścianach",
+      "tags": ["Mapy", "Rozgrywka"],
+      "points": [
+        "Boulder i Poseidon zaktualizowano do najnowszych wersji z Warsztatu.",
+        "Usunięto przypadek, w którym gracze poruszali się zbyt szybko podczas biegu w ścianę."
+      ]
+    },
+    "1840944183775194": {
+      "title": "Aktualizacje Fachwerk i Shelter",
+      "tags": ["Mapy"],
+      "points": [
+        "Fachwerk i Shelter zaktualizowano do najnowszych wersji z Warsztatu."
+      ]
+    },
+    "1839676055895877": {
+      "title": "Granaty nie przenikają już przez ściany i poprawki Cache",
+      "tags": ["Granaty", "Mapy"],
+      "points": [
+        "Usunięto przypadek pozwalający przerzucać granaty przez geometrię mapy.",
+        "Cache: poprawiono szczeliny, kolizje i migające elementy oraz zablokowano boost w Outside A.",
+        "Dodano nowe zdarzenia granatów i bomby w skryptach map."
+      ],
+      "matters": "Jeśli rzut działał tylko dzięki przenikaniu przez ścianę, nie będzie już skuteczny. Sprawdź ponownie nietypowe rzuty."
+    },
+    "1839676055881227": {
+      "title": "Naklejki Majora w Kolonii i poprawka VACnet",
+      "tags": ["Major", "Mapy"],
+      "points": [
+        "Rozpoczęto sprzedaż naklejek Cologne 2026 Ranked Series. Połowa przychodów z tantiem trafia do graczy, drużyn i organizatora. Sklep Cologne pozostaje otwarty do 29 września.",
+        "Usunięto błąd pozwalający części graczy omijać VACnet.",
+        "Boulder, Fachwerk i Shelter zaktualizowano do najnowszych wersji z Warsztatu."
+      ]
+    },
+    "1838407329267700": {
+      "title": "Wybuch C4 wpływa teraz na dym i ogień",
+      "tags": ["Rozgrywka", "Granaty"],
+      "points": [
+        "Wybuch C4 oddziałuje teraz na chmury dymu oraz ogień z mołotowów i granatów zapalających.",
+        "Podgląd obrażeń od bomby pojawia się, gdy bombę zaczyna być słychać.",
+        "Fachwerk, Boulder i Debris zaktualizowano do najnowszych wersji z Warsztatu."
+      ],
+      "matters": "Dym lub ogień tuż obok bomby zostanie rozproszony przez wybuch. Uwzględnij to, planując ostatnie sekundy odbijania bombsite’u."
+    },
+    "1838407329252903": {
+      "title": "Aktualizacje map społeczności",
+      "tags": ["Mapy"],
+      "points": [
+        "Fachwerk, Boulder, Shelter i El Dorado zaktualizowano do najnowszych wersji z Warsztatu.",
+        "Wprowadzono poprawki stabilności i bezpieczeństwa."
+      ]
+    },
+    "1836506165584645": {
+      "title": "Dalsze poprawki nowych obrażeń od C4",
+      "tags": ["Rozgrywka"],
+      "points": [
+        "Nowy wybuch C4 nie zadaje już co najmniej jednego punktu obrażeń na całej mapie.",
+        "Poprawiono błędne obrażenia od C4 przy granicach obszarów mapy.",
+        "Wybuch mocniej odrzuca upuszczoną broń."
+      ]
+    },
+    "1836506165581827": {
+      "title": "Piąty sezon Premier: Cache zamiast Overpass i nowe obrażenia od C4",
+      "tags": ["Premier", "Mapy", "Rozgrywka"],
+      "points": [
+        "Rozpoczął się piąty sezon Premier. Cache dołącza do puli Active Duty, a Overpass ją opuszcza.",
+        "Przebudowano obrażenia od wybuchu C4 na wszystkich oficjalnych mapach z rozbrajaniem bomby. Wartości są wcześniej obliczane i zapisane w mapie, a fala uderzeniowa rozchodzi się od środka, zamiast trafiać wszędzie jednocześnie.",
+        "Mapy społeczności: usunięto Warden, Stronghold, Alpine i Sanctum. Boulder, Fachwerk oraz Shelter dodano do Competitive, Casual i Deathmatch, a Debris i El Dorado do Wingman.",
+        "Dodano nowe kolekcje broni i naklejek, zaktualizowano silnik Source 2 oraz poprawiono kolizje na Cache, Dust II i Inferno."
+      ],
+      "matters": "Cache wraca do gry turniejowej — warto poznać standardowe smoke’i na tej mapie. Pozycja w chwili wybuchu bomby ma teraz większe znaczenie."
+    },
+    "1836506165564135": {
+      "title": "Naklejki mistrzów Majora w Kolonii",
+      "tags": ["Major"],
+      "points": [
+        "W sklepie Majora są już naklejki z autografami zwycięzców Cologne 2026 — drużyny Falcons.",
+        "Dodano pamiątkowe zawieszki z najlepszymi akcjami: po 10 akcji z każdego etapu Majora."
+      ]
+    },
+    "1835236783558731": {
+      "title": "Historia cen w sklepie Majora i wybór wielu przedmiotów w schowku",
+      "tags": ["Major", "Pozostałe"],
+      "points": [
+        "Sklep Majora Cologne 2026 pokazuje najniższą i najwyższą cenę naklejek z ostatnich 7 dni.",
+        "W schowkach można zaznaczać kilka przedmiotów jednocześnie.",
+        "Komunikaty o pełnym ekwipunku są czytelniejsze."
+      ]
+    },
+    "1833968530889736": {
+      "title": "Ustawienie błysku dla widzów i poprawka boostów na Ancient",
+      "tags": ["Mapy", "Pozostałe"],
+      "points": [
+        "Nowe ustawienie reguluje intensywność efektu granatu błyskowego dla widzów zdalnych. Efekt jest teraz wyświetlany pod HUD-em.",
+        "Ancient: zmieniono kolizje, aby usunąć część boostów.",
+        "Zaktualizowano Sanctum i dodano zapisywanie naklejek w zakładkach sklepu Cologne."
+      ]
+    },
+    "1833334318570409": {
+      "title": "Centrum Majora w Kolonii i pamiątki w kontraktach wymiany",
+      "tags": ["Major", "Pozostałe"],
+      "points": [
+        "Uruchomiono centrum IEM Cologne 2026 Major z Pick’Em i monetą przepustki widza.",
+        "Przedmiotów pamiątkowych można teraz używać w kontrakcie wymiany. Tracą one cechy pamiątkowe, a wynikiem jest zwykły przedmiot.",
+        "Widzowie oglądający z perspektywy gracza widzą mocniejszy efekt błysku. Dogrywka jest poprawnie pokazywana na osi czasu tabeli wyników."
+      ]
+    },
+    "1833334318567523": {
+      "title": "Poprawki kolizji i odgłosów kroków na Cache",
+      "tags": ["Mapy", "Granaty"],
+      "points": [
+        "Cache: zmieniono kolizje graczy i granatów oraz materiały powierzchni, aby kroki brzmiały prawidłowo.",
+        "Cache i Ancient: usunięto szczeliny zgłoszone przez graczy."
+      ],
+      "matters": "Kolizje granatów na Cache uległy zmianie. Sprawdź ponownie rzuty poznane przed 20 maja."
+    },
+    "1832700592799760": {
+      "title": "Bardziej powtarzalne rzuty z wyskoku",
+      "tags": ["Granaty", "Rozgrywka", "Mapy"],
+      "points": [
+        "Rzuty granatów z wyskoku są bardziej powtarzalne, a kamera podglądu takich rzutów — dokładniejsza.",
+        "Nowe ustawienie nakłada niedokładność strzelania znaną z drabiny na graczy stojących na stosie co najmniej dwóch innych graczy.",
+        "Cache: osłony okien pokazują trafienia. Zmieniono kolizje graczy i granatów wokół okien oraz szybu wentylacyjnego.",
+        "Poprawiono tryb obserwatora i dodano funkcje skryptowe związane z pieniędzmi i graczami dla twórców map."
+      ],
+      "matters": "Dobra wiadomość dla rzucających granaty: rzuty z wyskoku częściej lądują w tym samym miejscu, a kamera dokładniej pokazuje punkt lądowania."
+    },
+    "1832700592790456": {
+      "title": "Okna na Cache blokują pociski i poprawka anulowania rzutu granatem",
+      "tags": ["Mapy", "Granaty"],
+      "points": [
+        "Cache: do części okien dodano kraty blokujące pociski. Poprawiono otwory, typy powierzchni oraz kolizje graczy i granatów.",
+        "Nie można już anulować rozpoczętego rzutu granatem pod koniec animacji wyciągania zawleczki.",
+        "Dodano nowy wariant hymnu MVP do zestawów muzycznych NIGHTMODE II."
+      ]
+    },
+    "1832065502813482": {
+      "title": "Dopracowane Cache i zestawy muzyczne NIGHTMODE II",
+      "tags": ["Mapy", "Granaty", "Pozostałe"],
+      "points": [
+        "Cache: usunięto dziury, uproszczono kolizje granatów w kilku obszarach oraz poprawiono dźwięki i typy powierzchni.",
+        "W sklepie są dostępne zestawy muzyczne NIGHTMODE II.",
+        "Pole widzenia modelu broni jest poprawnie widoczne dla innych graczy. Wygładzono przejścia przy lądowaniu i zmiany efektów obrazu.",
+        "Poradniki mapy Ancient w nocnej wersji ponownie się wczytują. Zmieniono punktację broni i limity PD w Deathmatch."
+      ],
+      "matters": "Uproszczone kolizje granatów na Cache mogą zmienić odbicie granatu dymnego. Sprawdź swoje rzuty po tej aktualizacji."
+    },
+    "1831432155569878": {
+      "title": "Poprawki kolizji i miejsc na bombę na Cache oraz limit odrzutu po trafieniu",
+      "tags": ["Mapy", "Rozgrywka"],
+      "points": [
+        "Cache: poprawiono kolizje i geometrię na całej mapie. Upuszczona bomba nie może już wpadać w część niedostępnych miejsc.",
+        "Odrzut celownika po otrzymaniu obrażeń ograniczono do 90 stopni.",
+        "Usunięto nagłe przeskoki dłoni podczas counter-strafe’u z granatem w ręce.",
+        "Naprawiono awarię przy kompilacji shaderów na części starszych kart graficznych."
+      ]
+    },
+    "1831432155566354": {
+      "title": "Przebudowane miejsca na Cache i zablokowana szczelina przy Xbox",
+      "tags": ["Mapy", "Granaty"],
+      "points": [
+        "Cache: zwiększono promień wybuchu bomby, przebudowano e-box na A, obniżono ramę Checkers przy B Main i usunięto klimatyzator nad Sandbags. Poprawiono przestrzały na A Main oraz kolizje granatów i graczy na całej mapie.",
+        "Dust II: nie można już patrzeć przez narożnik Mid Box (Xbox).",
+        "Oświetlenie dymu jest bardziej spójne. Wprowadzono też poprawkę mogącą rozwiązać całkowite zanikanie dźwięku."
+      ],
+      "matters": "Kolizje granatów zmieniły się na całym Cache dzień po dodaniu mapy. Rzuty opracowane przed 29 kwietnia wymagają ponownego sprawdzenia."
+    },
+    "1831432155563523": {
+      "title": "Cache trafia do matchmakingu, a skok przy Xbox wraca",
+      "tags": ["Mapy"],
+      "points": [
+        "Cache dodano do trybów Competitive, Casual, Deathmatch i Retakes.",
+        "Dust II: ponownie otwarto Mid Box (Xbox), przywracając ukryte miejsce do skoku — tym razem celowo, jak podaje Valve.",
+        "Office: plandeka na skrzyniach przy spawnie CT ma teraz kolizję. Zaktualizowano Stronghold i Poseidon.",
+        "Noże Talon i Karambit są prawidłowo trzymane podczas rozbrajania."
+      ]
+    },
+    "1830797770237569": {
+      "title": "Poprawki animacji i poradniki map dostosowane do wygładzania podłoża",
+      "tags": ["Animacje", "Granaty"],
+      "points": [
+        "Liczne poprawki animacji: Dual Berettas, ustawienie stóp, drobne kroki, nagłe przeskoki nóg i podkładanie bomby widoczne z trzeciej osoby.",
+        "Oficjalne poradniki map dostosowano do nowego wygładzania powierzchni.",
+        "Tłumik jest poprawnie widoczny na upuszczonej broni. Naprawiono awarię przy uruchamianiu z niedomyślnym urządzeniem audio."
+      ],
+      "matters": "Poradniki map zaktualizowano pod nowe wygładzanie podłoża. Korzystaj z aktualnych wersji, zamiast ze zrzutów ekranu sprzed kwietnia."
+    },
+    "1830797770231786": {
+      "title": "Wygładzanie wąskich krawędzi i limit ofert wymiany",
+      "tags": ["Rozgrywka", "Pozostałe"],
+      "points": [
+        "Zmieniono wygładzanie podłoża w miejscach, gdzie można stać na bardzo wąskich krawędziach.",
+        "Oferty wymiany z przedmiotami CS2 mogą zawierać najwyżej 1000 przedmiotów."
+      ]
+    },
+    "1830797770229332": {
+      "title": "Praca kamery przy odrzucie znów bliższa CS:GO",
+      "tags": ["Rozgrywka"],
+      "points": [
+        "Ruch kamery przy odrzucie bardziej przypomina CS:GO, ale pociski nadal zachowują się jak w CS2.",
+        "Po trafieniu odczuwasz pełne szarpnięcie kamery niezależnie od pingu. Wpływ na tor pocisków nadal jest stosowany natychmiast na serwerze.",
+        "Poprawiono natychmiastowe przejścia do kucania w powietrzu."
+      ]
+    },
+    "1830163047267453": {
+      "title": "Przywrócona przerwa między strzałami w serii",
+      "tags": ["Rozgrywka"],
+      "points": [
+        "Usunięto błąd znoszący opóźnienie między pociskami przy strzelaniu seriami."
+      ]
+    },
+    "1830163047267301": {
+      "title": "Nowy system animacji dostępny dla wszystkich",
+      "tags": ["Animacje", "Rozgrywka"],
+      "points": [
+        "Wszystkie zmiany z bety Animgraph 2 trafiły do głównej wersji gry.",
+        "Usunięto sposób na ciche wchodzenie po drabinie z prędkością biegu.",
+        "Zmieniono wygładzanie przejść między pochyłym a płaskim podłożem. Granaty zachowują właściwy rozmiar po upuszczeniu i ponownym podniesieniu.",
+        "Naprawiono awarię przy zmianie z CT na T w przerwie meczu."
+      ],
+      "matters": "Animgraph 2 zmienia wysokość gracza na pochyłościach (zobacz wpis z 1 kwietnia). Rzuty z rampy mogą teraz lądować inaczej."
+    },
+    "1830163047261361": {
+      "title": "Beta Animgraph 2: poprawki rzutu HE i podkładania bomby",
+      "tags": ["Beta", "Animacje"],
+      "points": [
+        "Tylko wersja beta: poprawiono animację rzutu granatem HE, ustawienie stóp w bezruchu i obracanie podczas podkładania bomby.",
+        "Poprawiono szybką zmianę broni przy przytrzymywaniu oglądania przedmiotu oraz opuszczanie głowy podczas counter-strafe’u."
+      ]
+    },
+    "1830163047252212": {
+      "title": "Beta Animgraph 2: poprawki pozycji postaci i zmiany broni",
+      "tags": ["Beta", "Animacje"],
+      "points": [
+        "Tylko wersja beta: poprawiono nieprawidłowe pozycje przy cofaniu się w narożniki, szarpanie celowania widoczne z trzeciej osoby i przeskoki po zmianie broni po rzucie granatem.",
+        "Usunięto sposób na szybsze niż dotychczas schodzenie po drabinie."
+      ]
+    },
+    "1829528821308514": {
+      "title": "Beta Animgraph 2: mniejsze zużycie łącza",
+      "tags": ["Beta", "Wydajność"],
+      "points": [
+        "Tylko wersja beta: zmniejszono wykorzystanie przepustowości sieci."
+      ]
+    },
+    "1828894815556043": {
+      "title": "Beta Animgraph 2: nowe animacje i stała wysokość na pochyłościach",
+      "tags": ["Beta", "Animacje", "Granaty"],
+      "points": [
+        "W wersji beta pojawia się nowy system Animgraph 2: wszystkie animacje trzecioosobowe opracowano od nowa, zmniejszając obciążenie procesora i sieci.",
+        "Wysokość gracza na rampie jest teraz taka sama niezależnie od kierunku wejścia. Valve ostrzega, że może to zmieniać rzuty granatów z pochyłości.",
+        "Dzięki sprawdzaniu widoczności na GPU gracze nie są już wyświetlani przez cienkie ściany, gdy żadna część ciała nie jest widoczna.",
+        "Zmieniono miks dźwięku, aby łatwiej usłyszeć lądowanie po skoku podczas walki. Dodano nowy dźwięk wyciągania C4."
+      ],
+      "matters": "Jeśli rzut zaczyna się na rampie lub pochyłości, sprawdź go ponownie — od kwietnia wysokość oczu w tym miejscu mogła się zmienić."
+    },
+    "1827626365751572": {
+      "title": "Przeładowanie wyrzuca pozostałą amunicję, a poradniki map trafiają do Competitive",
+      "tags": ["Rozgrywka", "Granaty"],
+      "points": [
+        "Przeładowanie broni magazynkowej wyrzuca teraz naboje pozostałe w magazynku i pobiera pełny magazynek z zapasu. Zapas jest wyświetlany jako magazynki, naboje do strzelby lub pojedyncze naboje.",
+        "Dostosowano liczbę zapasowych magazynków dla poszczególnych broni. Poziom napełnienia magazynka jest widoczny pod licznikiem amunicji.",
+        "Poradniki map są dozwolone w Competitive i Retakes w ograniczonej formie: przez pierwsze 5 rund każdej połowy i do 30 punktów. Dodano proste poradniki startowe dla wszystkich map Active Duty.",
+        "Możesz dołączyć do znajomych grających na mapie treningowej lub z Warsztatu przez listę znajomych, jeśli ich grupa jest otwarta."
+      ],
+      "matters": "Nie przeładowuj odruchowo — zbyt wczesne przeładowanie kosztuje teraz naboje. Możesz też zabrać niewielki zestaw rzutów do Competitive dzięki poradnikom map."
+    },
+    "1826992588602521": {
+      "title": "Skaner rentgenowski w Niemczech i Holandii",
+      "tags": ["Pozostałe"],
+      "points": [
+        "W Niemczech i Holandii pojemniki można otwierać wyłącznie przez skaner rentgenowski w ekwipunku. Towarzyszy mu darmowy P250 | X-Ray bez możliwości wymiany.",
+        "Pojemniki niewymagające klucza, takie jak pakiety pamiątek, otwiera się bez zmian."
+      ]
+    },
+    "1826992588591189": {
+      "title": "Kolekcja Dead Hand",
+      "tags": ["Pozostałe", "Mapy"],
+      "points": [
+        "Kolekcja Dead Hand obejmuje 17 wykończeń broni stworzonych przez społeczność i 22 nowe rękawice jako rzadkie przedmioty specjalne. Można je uzyskać przez Dead Hand Terminal z cotygodniowych dropów.",
+        "Dust II: usunięto drobną szczelinę w drzwiach Outside Long. Zaktualizowano Alpine."
+      ]
+    }
+  }
+}

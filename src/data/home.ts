@@ -1,3 +1,6 @@
+import type { Locale } from '../i18n/routes';
+import { getInterfaceCopy } from '../i18n/interface';
+
 export const features = [
   {
     image: '/assets/img/feature-nades.webp',
@@ -95,3 +98,15 @@ export const playerGroups = [
     },
   ],
 ] as const;
+
+/** Identity, artwork and counts remain shared; only authored presentation varies. */
+export function getFeatures(locale: Locale = 'en') {
+  const copy = getInterfaceCopy(locale).featureCopy;
+  if (
+    copy.length !== features.length ||
+    copy.some((item) => !item.title.trim() || !item.text.trim())
+  ) {
+    throw new Error(`${locale}: incomplete homepage feature translations`);
+  }
+  return features.map((feature, index) => ({ ...feature, ...copy[index]! }));
+}

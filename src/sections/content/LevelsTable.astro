@@ -1,14 +1,19 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { messages } from '../../i18n/messages';
 import { LEVELS, formatNumber } from '../../lib/elo';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = messages(locale);
+const number = (value: number) => formatNumber(value, locale);
 ---
 
 <table class="cmd-table">
   <thead>
     <tr>
-      <th scope="col">Level</th>
+      <th scope="col">{copy.level}</th>
       <th scope="col">Elo</th>
-      <th scope="col">Elo in the level</th>
-      <th scope="col">Net wins to pass it at 25 Elo</th>
+      <th scope="col">{copy.levelElo}</th>
+      <th scope="col">{copy.winsToPass}</th>
     </tr>
   </thead>
   <tbody>
@@ -17,13 +22,15 @@ import { LEVELS, formatNumber } from '../../lib/elo';
       const span = next ? next - minimum : null;
       return (
         <tr>
-          <td>Level {level}</td>
+          <td>
+            {copy.level} {level}
+          </td>
           <td>
             {next
-              ? `${formatNumber(minimum)}–${formatNumber(next - 1)}`
-              : `${formatNumber(minimum)}+`}
+              ? `${number(minimum)}–${number(next - 1)}`
+              : `${number(minimum)}+`}
           </td>
-          <td>{span ? formatNumber(span) : 'no limit'}</td>
+          <td>{span ? number(span) : copy.noLimit}</td>
           <td>{span ? Math.ceil(span / 25) : '—'}</td>
         </tr>
       );

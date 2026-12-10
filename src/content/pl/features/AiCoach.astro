@@ -1,0 +1,68 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+import { localizedPath } from '../../../i18n/routes';
+const pl = (path: string) => localizedPath(path, 'pl');
+---
+
+<ContentSection>
+  <SectionHeading title="Zapytaj o dowolny aspekt CS2" left />
+  <TileGrid
+    items={[
+      {
+        title: '„Utknąłem na poziomie 4–6 FACEIT. Jak dojść do poziomu 10?”',
+        text: 'Otrzymaj plan pracy nad swoimi słabszymi stronami zamiast ogólnych porad.',
+      },
+      {
+        title: '„Jak analizować dema tak jak zawodowy gracz?”',
+        text: 'Dowiedz się, na co patrzeć we własnych demach i co warto zmienić.',
+      },
+      {
+        title: '„Co robię źle? Jak znaleźć swoje błędy?”',
+        text: 'Opisz rundę i uzyskaj rzeczową analizę swoich decyzji.',
+      },
+      {
+        title:
+          '„Jak zmniejszyć opóźnienie sterowania i poprawić płynność strzelania?”',
+        text: 'Poznaj ustawienia, konfiguracje i nawyki, które pomagają wygodniej celować.',
+      },
+    ]}
+    columns={2}
+    numbered={false}
+  />
+</ContentSection>
+<ContentSection>
+  <div class="prose">
+    <h2>W czym pomaga trener AI</h2>
+    <ul>
+      <li>
+        <strong>Taktyki i ustawienia.</strong> Wyjaśnia, dlaczego dane zagranie
+        działa i kiedy warto je zastosować.
+      </li>
+      <li>
+        <strong>Decyzje.</strong> Rotować czy zostać? Zachować broń czy odbijać?
+        Wychylić się czy zaczekać? Omów konkretną sytuację.
+      </li>
+      <li>
+        <strong>Twój styl gry.</strong> Podaj swoją rolę i poziom, a trener
+        dopasuje porady do Ciebie.
+      </li>
+      <li>
+        <strong>Rozwój.</strong> Zamień cel „osiągnąć poziom 10 FACEIT” w
+        konkretne elementy do przećwiczenia.
+      </li>
+    </ul>
+    <p>
+      Poziom 10 FACEIT zaczyna się od 2001 Elo. W aplikacji trener AI uzupełnia{' '}
+      <a href={pl('/lineups/')}>rzuty granatów</a>,{' '}
+      <a href={pl('/tactics/')}>taktyki</a> i{' '}
+      <a href={pl('/setups/')}>ustawienia</a>, więc od porady możesz od razu
+      przejść do ćwiczeń.
+    </p>
+    <p class="note">
+      Trener AI udziela porad, a nie gwarancji. Ważne ustawienia i rzuty sprawdź
+      najpierw na serwerze treningowym, zanim wykorzystasz je w meczu.
+    </p>
+  </div>
+</ContentSection>

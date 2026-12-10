@@ -1,3 +1,5 @@
+import type { Locale } from '../../i18n/routes';
+import { polishGrenades, throwTechnique, lineupTag } from '../../i18n/content';
 import { assertCount, assertRecord, assertText } from './validation';
 
 export const GRENADE_ORDER = ['smoke', 'flash', 'molotov', 'he'] as const;
@@ -114,6 +116,7 @@ export interface LineupCard {
 export function groupLineupCards(
   rows: readonly Lineup[],
   cdn: string,
+  locale: Locale = 'en',
 ): LineupCard[] {
   const groups = new Map<string, Lineup[]>();
   for (const row of rows) {
@@ -132,35 +135,55 @@ export function groupLineupCards(
           ];
     return {
       title:
-        first.from !== first.to
-          ? `${first.to} ${word} from ${first.from}`
-          : `${first.to} ${word}`,
-      typeLabel: grenadeLabels[first.type][0],
+        locale === 'pl'
+          ? `${first.to} — ${first.type === 'molotov' && first.side === 'CT' ? 'granat zapalający' : polishGrenades[first.type][0].toLocaleLowerCase('pl-PL')}${first.from !== first.to ? ` z pozycji ${first.from}` : ''}`
+          : first.from !== first.to
+            ? `${first.to} ${word} from ${first.from}`
+            : `${first.to} ${word}`,
+      typeLabel:
+        locale === 'pl' && first.type === 'molotov' && first.side === 'CT'
+          ? 'Granat zapalający'
+          : (locale === 'pl' ? polishGrenades : grenadeLabels)[first.type][0],
       tags: Array.from(
-        new Set(group.flatMap((row) => (row.tag ? [row.tag] : []))),
+        new Set(
+          group.flatMap((row) => (row.tag ? [lineupTag(row.tag, locale)] : [])),
+        ),
       ).sort(),
       throws: group.map((row, index) => ({
         label:
-          group.length === 1 ? 'Watch the throw' : `Watch throw ${index + 1}`,
-        technique: row.throw,
+          locale === 'pl'
+            ? group.length === 1
+              ? 'Obejrzyj rzut'
+              : `Obejrzyj rzut ${index + 1}`
+            : group.length === 1
+              ? 'Watch the throw'
+              : `Watch throw ${index + 1}`,
+        technique: throwTechnique(row.throw, locale),
         url: `${cdn}${encodeURIComponent(row.video)}`,
       })),
     };
   });
 }
 
-export function mapGroups(map: LineupMap) {
+export function mapGroups(map: LineupMap, locale: Locale = 'en') {
   return (['T', 'CT'] as const)
     .map((side) => {
       const rows = map.lineups.filter((row) => row.side === side);
       return {
         side,
         count: rows.length,
-        sideName: side === 'T' ? 'Terrorist' : 'Counter-Terrorist',
+        sideName:
+          locale === 'pl'
+            ? side === 'T'
+              ? 'terrorystów'
+              : 'antyterrorystów'
+            : side === 'T'
+              ? 'Terrorist'
+              : 'Counter-Terrorist',
         groups: GRENADE_ORDER.map((type) => ({
           type,
           anchor: `${side.toLowerCase()}-${type}`,
-          plural: grenadeLabels[type][1],
+          plural: (locale === 'pl' ? polishGrenades : grenadeLabels)[type][1],
           rows: rows.filter((row) => row.type === type),
         })).filter((group) => group.rows.length),
       };

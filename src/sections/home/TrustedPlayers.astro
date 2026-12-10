@@ -1,6 +1,10 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
 import PlayerChip from '../../components/content/PlayerChip.astro';
 import { playerGroups } from '../../data/home';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 ---
 
 <section
@@ -26,16 +30,17 @@ import { playerGroups } from '../../data/home';
     aria-hidden="true"
     loading="lazy"
   />
-  <h2 class="section-title trusted__title" id="trusted-title">
-    Trusted by pro FACEIT players who have{' '}
-    <span class="accent">4000+&nbsp;ELO</span>
-  </h2>
-  <div class="marquee" aria-label="Players using RushB">
+  <h2
+    class="section-title trusted__title"
+    id="trusted-title"
+    set:html={copy.trustedTitle}
+  />
+  <div class="marquee" aria-label={copy.players}>
     <div
       class="marquee__row"
       tabindex="0"
       role="group"
-      aria-label="FACEIT players, first group"
+      aria-label={copy.playersFirst}
     >
       <ul class="marquee__track">
         {playerGroups[0].map((player) => (
@@ -47,7 +52,7 @@ import { playerGroups } from '../../data/home';
       class="marquee__row marquee__row--reverse"
       tabindex="0"
       role="group"
-      aria-label="FACEIT players, second group"
+      aria-label={copy.playersSecond}
     >
       <ul class="marquee__track">
         {playerGroups[1].map((player) => (

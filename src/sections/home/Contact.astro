@@ -1,5 +1,10 @@
 ---
+import DecorationWord from '../../components/scenes/DecorationWord.astro';
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
 import ContactForm from '../../components/forms/ContactForm.astro';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 ---
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -21,27 +26,16 @@ import ContactForm from '../../components/forms/ContactForm.astro';
     aria-hidden="true"
     loading="lazy"
   />
-  <img
-    class="bg-word bg-word--contact"
-    src="/assets/img/word-contact.webp"
-    alt=""
-    width="895"
-    height="179"
-    aria-hidden="true"
-    loading="lazy"
-  />
+  <DecorationWord word="contact" />
   <div class="dots dots--contact" aria-hidden="true"></div>
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title" id="contact-title">
-        Let’s <span class="accent">collaborate</span>
-        <br /> or get in touch
-      </h2>
-      <p class="section-lead">
-        Want to become a partner, collaborate, promote RushB, or if you have any
-        questions, suggestions - fill out the form below with a detailed
-        description.
-      </p>
+      <h2
+        class="section-title"
+        id="contact-title"
+        set:html={copy.contactTitle}
+      />
+      <p class="section-lead">{copy.contactLead}</p>
     </div>
 
     <div class="form-wrap">

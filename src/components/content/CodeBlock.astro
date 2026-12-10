@@ -1,4 +1,7 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { messages } from '../../i18n/messages';
+const copy = messages(localeFromPath(Astro.url.pathname));
 interface Props {
   text: string;
 }
@@ -7,7 +10,7 @@ const { text } = Astro.props;
 
 <div class="code-block">
   <button class="code-block__copy" type="button" hidden>
-    Copy
+    {copy.copy}
   </button>
   <pre tabindex="0"><code>{text}</code></pre>
   <span class="sr-only" role="status" data-copy-status></span>

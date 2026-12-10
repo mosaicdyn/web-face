@@ -1,22 +1,26 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
 import { site } from '../../data/site';
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 const stores = [
   {
     key: 'ios',
     href: site.storeUrls.ios,
     icon: 'icon-apple.svg',
-    small: 'Download on the',
+    small: copy.appleSmall,
     label: 'App Store',
   },
   {
     key: 'android',
     href: site.storeUrls.android,
     icon: 'icon-google-play.svg',
-    small: 'Get it on',
+    small: copy.androidSmall,
     label: 'Google Play',
   },
 ];

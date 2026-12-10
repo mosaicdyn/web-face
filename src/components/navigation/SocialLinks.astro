@@ -1,19 +1,23 @@
 ---
+import { localeFromPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
 import { socialLinks } from '../../data/site';
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 ---
 
-<nav class:list={['social', className]} aria-label="RushB on social media">
+<nav class:list={['social', className]} aria-label={copy.social}>
   {socialLinks.map((social) => (
     <a
       class="social__link"
       href={social.url}
       target="_blank"
       rel="noopener"
-      aria-label={`RushB on ${social.name}`}
+      aria-label={`${copy.socialOn} ${social.name}`}
     >
       <svg viewBox="0 0 36 36" aria-hidden="true" set:html={social.svg} />
     </a>

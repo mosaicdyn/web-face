@@ -1,68 +1,98 @@
 ---
 import { mainNavigation } from '../../data/navigation';
+import { englishPath, localeFromPath, localizedPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
+import LanguageSwitch from './LanguageSwitch.astro';
 interface Props {
+  /** Kept for existing layout callers; selection is based on stable route identity. */
   active?: string;
   compact?: boolean;
 }
-const { active = '', compact = false } = Astro.props;
+const { compact = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
+const currentPath = englishPath(Astro.url.pathname);
+const isActive = (href: string) => {
+  if (href === '/#contact') return currentPath === '/contact-us.html';
+  return href === '/'
+    ? currentPath === '/'
+    : currentPath === href ||
+        (href === '/lineups/' && currentPath.startsWith('/lineups/'));
+};
 ---
 
 <header class="site-header" id="top">
-  <a class="site-header__logo" href="/" aria-label="RushB home">
+  <a
+    class="site-header__logo"
+    href={localizedPath('/', locale)}
+    aria-label={copy.homeLabel}
+  >
     <img src="/assets/img/logo.webp" alt="RushB" width="139" height="60" />
   </a>
   {!compact && (
-    <>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        {mainNavigation.map(({ label, href }) => (
-          <a
-            class:list={['site-nav__link', { 'is-active': label === active }]}
-            href={href}
-            aria-current={label === active ? 'page' : undefined}
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
-      <a class="btn btn--soft site-header__cta" href="/download/">
-        Download App
-      </a>
-      <details class="menu-fallback">
-        <summary
-          class="menu-fallback__toggle"
-          role="button"
-          aria-label="Main menu"
-          aria-controls="site-nav-fallback"
+    <nav class="site-nav" id="site-nav" aria-label={copy.mainNavigation}>
+      {mainNavigation.map(({ label, href }) => (
+        <a
+          class:list={['site-nav__link', { 'is-active': isActive(href) }]}
+          href={localizedPath(href, locale)}
+          aria-current={isActive(href) ? 'page' : undefined}
         >
-          <span></span>
-          <span></span>
-        </summary>
-        <nav
-          class="menu-fallback__nav"
-          id="site-nav-fallback"
-          aria-label="Main"
-        >
-          {mainNavigation.map(({ label, href }) => (
-            <a
-              class="site-nav__link"
-              href={href}
-              aria-current={label === active ? 'page' : undefined}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      </details>
-      <button
-        class="burger"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="site-nav"
-      >
-        <span></span>
-        <span></span>
-      </button>
-    </>
+          {copy.navigation[label]}
+        </a>
+      ))}
+    </nav>
   )}
+  <div class="site-header__actions">
+    <LanguageSwitch />
+    {!compact && (
+      <a
+        class="btn btn--soft site-header__cta"
+        href={localizedPath('/download/', locale)}
+      >
+        {copy.download}
+      </a>
+    )}
+    {!compact && (
+      <>
+        <details class="menu-fallback">
+          <summary
+            class="menu-fallback__toggle"
+            role="button"
+            aria-label={copy.menu}
+            aria-controls="site-nav-fallback"
+          >
+            <span></span>
+            <span></span>
+          </summary>
+          <nav
+            class="menu-fallback__nav"
+            id="site-nav-fallback"
+            aria-label={copy.mainNavigation}
+          >
+            {mainNavigation.map(({ label, href }) => (
+              <a
+                class="site-nav__link"
+                href={localizedPath(href, locale)}
+                aria-current={isActive(href) ? 'page' : undefined}
+              >
+                {copy.navigation[label]}
+              </a>
+            ))}
+          </nav>
+        </details>
+        <button
+          class="burger"
+          type="button"
+          aria-label={copy.menuOpen}
+          data-label-open={copy.menuOpen}
+          data-label-close={copy.menuClose}
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </>
+    )}
+  </div>
 </header>

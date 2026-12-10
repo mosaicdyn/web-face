@@ -1,21 +1,33 @@
 ---
 import { footerNavigation } from '../../data/navigation';
 import FooterScene from '../scenes/FooterScene.astro';
+import { localeFromPath, localizedPath } from '../../i18n/routes';
+import { getInterfaceCopy } from '../../i18n/interface';
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getInterfaceCopy(locale);
 ---
 
 <footer class="site-footer">
   <FooterScene />
-  <nav class="footer-nav" aria-label="Site">
+  <nav class="footer-nav" aria-label={copy.siteNavigation}>
     {footerNavigation.map((item) => (
-      <a href={item.href}>{item.label}</a>
+      <a href={localizedPath(item.href, locale)}>
+        {copy.navigation[item.label]}
+      </a>
     ))}
   </nav>
   <div class="footer-bar">
-    <p>© 2026 Mosaic Dynamics LTD. All rights reserved.</p>
-    <nav class="footer-bar__links" aria-label="Legal">
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Use</a>
-      <a href="/contact-us.html">Contact</a>
+    <p>{copy.copyright}</p>
+    <nav class="footer-bar__links" aria-label={copy.legalNavigation}>
+      <a href="/privacy.html" hreflang="en">
+        {copy.privacy}
+      </a>
+      <a href="/terms.html" hreflang="en">
+        {copy.terms}
+      </a>
+      <a href={localizedPath('/contact-us.html', locale)}>
+        {copy.navigation.Contact}
+      </a>
     </nav>
   </div>
 </footer>

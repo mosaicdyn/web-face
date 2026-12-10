@@ -1,3 +1,5 @@
+import { parseLocale } from '../i18n/routes';
+import { messages } from '../i18n/messages';
 import {
   estimate,
   formatNumber,
@@ -10,6 +12,8 @@ const initialized = new WeakSet<HTMLFormElement>();
 const outputKeys = ['level', 'next', 'diff', 'netwins', 'matches'] as const;
 
 export function initCalculators(): void {
+  const locale = parseLocale(document.documentElement.lang);
+  const copy = messages(locale);
   document
     .querySelectorAll<HTMLFormElement>('[data-elo-calculator]')
     .forEach((form) => {
@@ -43,7 +47,7 @@ export function initCalculators(): void {
           input[key] =
             field.value.trim() === '' ? Number.NaN : Number(field.value);
         }
-        const errors = validateInput(input);
+        const errors = validateInput(input, locale);
         for (const key of Object.keys(input) as InputKey[]) {
           const field = form.elements.namedItem(key);
           if (
@@ -62,19 +66,16 @@ export function initCalculators(): void {
         }
         if (Object.keys(errors).length) {
           for (const key of outputKeys) output(key, '—');
-          output(
-            'note',
-            'Correct the highlighted inputs to calculate your estimate.',
-          );
+          output('note', copy.correct);
           if (errorSummary)
             errorSummary.textContent = Object.values(errors).join(' ');
           return;
         }
         if (errorSummary) errorSummary.textContent = '';
-        const result = estimate(input);
+        const result = estimate(input, locale);
         for (const key of outputKeys) {
           const value = result[key];
-          output(key, value === null ? '—' : formatNumber(value));
+          output(key, value === null ? '—' : formatNumber(value, locale));
         }
         output('note', result.note);
       };

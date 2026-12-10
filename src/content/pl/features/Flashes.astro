@@ -1,0 +1,63 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Dlaczego warto znać rzuty granatów błyskowych</h2>
+    <p>
+      Dobry flash potrafi wygrać pojedynek, zanim ten się zacznie. Od złego
+      rzutu odróżniają go moment wybuchu i położenie: powinien oślepić
+      przeciwnika, a nie Twoją drużynę.
+    </p>
+    <h2>Rodzaje flashów</h2>
+    <ul>
+      <li>
+        <strong>Pop flashe</strong> przerzuca się nad ścianą lub obok niej tak,
+        aby wybuchały w chwili pojawienia się na ekranie przeciwnika.
+      </li>
+      <li>
+        <strong>Flashe dla siebie</strong> pozwalają samodzielnie wychylić się
+        na pozycję bez oślepienia własnej postaci.
+      </li>
+      <li>
+        <strong>Flashe dla drużyny</strong> rzuca kolega dla gracza wchodzącego
+        na bombsite.
+      </li>
+      <li>
+        <strong>Flashe do odbicia</strong> oślepiają graczy broniących
+        podłożonej bomby, żeby CT mogli wyjść razem.
+      </li>
+    </ul>
+    <h2>Jak dobrze korzystać z flashów</h2>
+    <ol>
+      <li>
+        Zapowiedz rzut, żeby koledzy zdążyli się odwrócić lub wyjść w
+        odpowiednim momencie.
+      </li>
+      <li>Wychyl się tuż po wybuchu — oślepienie trwa tylko chwilę.</li>
+      <li>
+        Odbijaj granaty od ścian i sufitów, gdy przeciwnik widzi bezpośredni tor
+        lotu.
+      </li>
+      <li>
+        Przećwicz każdy rzut offline, a dopiero potem używaj go w meczach.
+      </li>
+    </ol>
+    <h2>Flashe w RushB</h2>
+    <p>
+      W RushB możesz filtrować flashe według mapy i strony. Każdy rzut ma
+      wskazaną pozycję, punkt celowania i sposób wykonania. W trybie{' '}
+      <strong>Single</strong>
+      poznasz pojedynczy rzut, a w <strong>Combo</strong> zobaczysz, które
+      flashe połączyć z granatami dymnymi podczas wejścia — dla duetu lub całej
+      drużyny.
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title="Pozostałe rodzaje granatów" left />
+  <GrenadeTypes exclude="flashes" />
+</ContentSection>

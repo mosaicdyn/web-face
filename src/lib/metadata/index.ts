@@ -1,3 +1,4 @@
+import { type Locale, localizedPath } from '../../i18n/routes';
 import { site } from '../../data/site';
 import type { ContentPage } from '../../data/pages';
 
@@ -13,15 +14,21 @@ export function serializeJsonLd(value: unknown): string {
     .replaceAll('&', '\\u0026');
 }
 
-export function pageSchema(page: ContentPage) {
-  const url = `${site.url}/${page.slug}`;
+export function pageSchema(page: ContentPage, locale: Locale = 'en') {
+  const home = `${site.url}${localizedPath('/', locale)}`;
+  const url = `${site.url}${localizedPath(`/${page.slug}`, locale)}`;
   const crumbs = [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: locale === 'pl' ? 'Strona główna' : 'Home',
+      item: home,
+    },
     ...(page.crumbs ?? []).map(([name, href], index) => ({
       '@type': 'ListItem',
       position: index + 2,
       name,
-      item: `${site.url}/${href.replace(/^\//, '')}`,
+      item: `${site.url}${localizedPath(`/${href.replace(/^\//, '')}`, locale)}`,
     })),
   ];
   crumbs.push({
@@ -36,8 +43,9 @@ export function pageSchema(page: ContentPage) {
       '@id': url,
       url,
       name: page.title,
+      ...(locale !== 'en' ? { inLanguage: locale } : {}),
       description: page.description,
-      isPartOf: { '@id': `${site.url}/#website` },
+      isPartOf: { '@id': `${home}#website` },
     },
     { '@type': 'BreadcrumbList', itemListElement: crumbs },
   ];

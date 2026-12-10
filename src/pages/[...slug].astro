@@ -1,13 +1,20 @@
 ---
-import { pages } from '../data/pages';
+import { localizedPages } from '../i18n/pages';
+import { locales, localizedPath } from '../i18n/routes';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import PageBody from '../sections/content/PageBody.astro';
 export function getStaticPaths() {
-  return pages.map((page) => ({
-    params: { slug: page.slug.replace(/\/$/, '') },
-    props: { page },
-  }));
+  return locales.flatMap((locale) =>
+    localizedPages(locale).map((page) => ({
+      params: {
+        slug: localizedPath(`/${page.slug}`, locale)
+          .slice(1)
+          .replace(/\/$/, ''),
+      },
+      props: { page },
+    })),
+  );
 }
 const { page } = Astro.props;
 const Layout = page.article ? ArticleLayout : MarketingLayout;

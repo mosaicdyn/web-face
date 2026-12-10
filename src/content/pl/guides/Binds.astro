@@ -1,0 +1,129 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import CodeBlock from '../../../components/content/CodeBlock.astro';
+import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
+import { localizedPath } from '../../../i18n/routes';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Czym jest bind</h2>
+    <p>
+      Bind przypisuje komendę do klawisza. Zamiast za każdym razem wpisywać ją w
+      konsoli, naciskasz jeden przycisk. Bindy służą między innymi do skakania
+      rolką myszy, komend treningowych, sterowania głosem i głośnością oraz
+      zakupów.
+    </p>
+    <h2>Jak otworzyć konsolę w CS2</h2>
+    <ol>
+      <li>
+        Przejdź do <strong>Ustawienia → Gra</strong> i włącz{' '}
+        <strong>konsolę deweloperską (~)</strong>.
+      </li>
+      <li>
+        Naciśnij <code>~</code> w grze, aby otworzyć konsolę.
+      </li>
+      <li>
+        Wpisz komendę i naciśnij Enter. Bind ma taką postać:{' '}
+        <code>bind "KEY" "command"</code>.
+      </li>
+    </ol>
+    <h2>Bindy, które nadal działają w 2026 roku</h2>
+    <p>
+      Na serwerach Valve bind jest dozwolony, gdy jeden klawisz wykonuje jedną
+      czynność. Popularnym przykładem jest skok przypisany do rolki myszy:
+    </p>
+    <CodeBlock text={'bind mwheelup +jump\nbind mwheeldown +jump'} />
+    <JumpThrowNote />
+    <h2>Bindy na granaty: osobny klawisz dla każdego rodzaju</h2>
+    <p>
+      Domyślnie klawisz <code>4</code> przełącza kolejne granaty. W trakcie
+      walki łatwo więc wyjąć flash zamiast dymu. Przypisz każdemu granatowi
+      własny klawisz. Jeden przycisk wybiera jeden granat, dlatego te bindy są
+      dozwolone wszędzie. Wklej poniższe linie do konsoli lub pliku autoexec:
+    </p>
+    <CodeBlock
+      text={'bind z "slot7"\nbind x "slot8"\nbind c "slot6"\nbind v "slot10"'}
+    />
+    <p>
+      Flash będzie pod <code>Z</code>, dym pod <code>X</code>, HE pod{' '}
+      <code>C</code>, a mołotow pod <code>V</code>. Możesz wybrać inne klawisze
+      — za wybór granatu odpowiadają te komendy:
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>Komenda</th>
+          <th>Wybierany granat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>slot6</code>
+          </td>
+          <td>Granat HE</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot7</code>
+          </td>
+          <td>Granat błyskowy</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot8</code>
+          </td>
+          <td>Granat dymny</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot9</code>
+          </td>
+          <td>Granat-wabik</td>
+        </tr>
+        <tr>
+          <td>
+            <code>slot10</code>
+          </td>
+          <td>Mołotow (T) lub granat zapalający (CT)</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Jak szybciej rzucać granaty</h2>
+    <ul>
+      <li>
+        <strong>Wybieraj granat jego klawiszem</strong>, zamiast przełączać je
+        za pomocą <code>4</code>.
+      </li>
+      <li>
+        <strong>Dobierz sposób rzutu już w drodze:</strong> lewy przycisk daje
+        daleki rzut, prawy — krótki, a oba przyciski — pośredni.
+      </li>
+      <li>
+        <strong>Rzut z wyskoku nie wymaga binda:</strong> podskocz i wypuść
+        granat w tym samym momencie.
+      </li>
+      <li>
+        <strong>Poznaj rzut przed rundą:</strong> to znalezienie pozycji i
+        punktu celowania zabiera czas, a nie samo wypuszczenie granatu.
+      </li>
+    </ul>
+    <h2>Komendy do ćwiczenia granatów</h2>
+    <p>
+      Nieograniczone granaty, kamera granatu, powtórzenie rzutu i usuwanie dymów
+      to funkcje własnego serwera. Wszystkie komendy, gotową konfigurację i
+      bindy treningowe zebraliśmy w poradniku{' '}
+      <a href={localizedPath('/guides/cs2-practice-commands/', 'pl')}>
+        jak ćwiczyć rzuty granatów w CS2
+      </a>
+      .
+    </p>
+    <h2>Bindy i komendy w RushB</h2>
+    <p>
+      W sekcji bindów aplikacji znajdziesz gotowe przypisania klawiszy oraz
+      kartę konsoli z komendami do skopiowania jednym dotknięciem. Nie musisz
+      szukać ich na forach i w starych poradnikach do CS:GO.
+    </p>
+  </div>
+</ContentSection>
