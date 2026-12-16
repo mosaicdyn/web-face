@@ -466,6 +466,31 @@ test('player rows pause for hover and keyboard focus and remain scrollable with 
   );
 });
 
+const iosDownload =
+  'https://apps.apple.com/app/apple-store/id6738445061?pt=127454210&ct=WebSite&mt=8';
+const androidDownload =
+  'https://play.google.com/store/apps/details?id=guide.pro.rush.b&referrer=utm_source%3Dtherushb.com%26utm_medium%3Dreferral%26utm_campaign%3DWebSite';
+
+test('all localized homepage download buttons use the website campaigns', async ({
+  page,
+}) => {
+  for (const path of ['/', '/pl/', '/uk/', '/pt-br/']) {
+    await page.goto(`${path}?utm_source=fixture`);
+    const groups = page.locator('.store-buttons');
+    await expect(groups.first()).toBeAttached();
+    for (const group of await groups.all()) {
+      await expect(group.locator('[data-store="ios"]')).toHaveAttribute(
+        'href',
+        iosDownload,
+      );
+      await expect(group.locator('[data-store="android"]')).toHaveAttribute(
+        'href',
+        androidDownload,
+      );
+    }
+  }
+});
+
 test('the download stay override and no-JavaScript landing retain both store choices', async ({
   browser,
   baseURL,
@@ -489,14 +514,11 @@ test('the download stay override and no-JavaScript landing retain both store cho
     await expect(page).toHaveURL(/\/download\/\?stay=1$/);
     await expect(page.getByRole('link', { name: /App Store/ })).toHaveAttribute(
       'href',
-      'https://apps.apple.com/app/id6738445061',
+      iosDownload,
     );
     await expect(
       page.getByRole('link', { name: /Google Play/ }),
-    ).toHaveAttribute(
-      'href',
-      'https://play.google.com/store/apps/details?id=guide.pro.rush.b',
-    );
+    ).toHaveAttribute('href', androidDownload);
   } finally {
     await context.close();
   }
@@ -520,20 +542,19 @@ test('mobile download navigation reaches only the expected intercepted store', a
       userAgent:
         'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1',
       touch: 1,
-      expected: 'https://apps.apple.com/app/id6738445061',
+      expected: iosDownload,
     },
     {
       userAgent:
         'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36',
       touch: 1,
-      expected:
-        'https://play.google.com/store/apps/details?id=guide.pro.rush.b',
+      expected: androidDownload,
     },
     {
       userAgent:
         'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15',
       touch: 5,
-      expected: 'https://apps.apple.com/app/id6738445061',
+      expected: iosDownload,
     },
   ]) {
     const context = await browser.newContext({

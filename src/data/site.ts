@@ -12,6 +12,14 @@ export const site = {
     'Our platform combines data, visuals, and experience from the competitive scene to help you truly understand CS2. Train smarter, master every map, and bring pro-level thinking into your daily matches.',
 } as const;
 
+// Keep the listing URLs in structured data independent of website campaigns.
+const playReferrer =
+  'utm_source=therushb.com&utm_medium=referral&utm_campaign=WebSite';
+export const downloadUrls = {
+  ios: 'https://apps.apple.com/app/apple-store/id6738445061?pt=127454210&ct=WebSite&mt=8',
+  android: `${site.storeUrls.android}&referrer=${encodeURIComponent(playReferrer)}`,
+} as const;
+
 export const socialLinks = [
   {
     name: 'TikTok',
