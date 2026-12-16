@@ -1,7 +1,7 @@
 ---
 import { localeFromPath } from '../../i18n/config';
 import { getInterfaceCopy } from '../../i18n/interface';
-import { site } from '../../data/site';
+import { downloadUrls } from '../../data/site';
 interface Props {
   class?: string;
 }
@@ -11,14 +11,14 @@ const copy = getInterfaceCopy(locale);
 const stores = [
   {
     key: 'ios',
-    href: site.storeUrls.ios,
+    href: downloadUrls.ios,
     icon: 'icon-apple.svg',
     small: copy.appleSmall,
     label: 'App Store',
   },
   {
     key: 'android',
-    href: site.storeUrls.android,
+    href: downloadUrls.android,
     icon: 'icon-google-play.svg',
     small: copy.androidSmall,
     label: 'Google Play',

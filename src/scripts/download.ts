@@ -1,4 +1,4 @@
-import { site } from '../data/site';
+import { downloadUrls } from '../data/site';
 
 export interface DownloadDevice {
   userAgent: string;
@@ -25,5 +25,5 @@ export function initDownloadRouting(): void {
     maxTouchPoints: navigator.maxTouchPoints,
     search: window.location.search,
   });
-  if (store) window.location.replace(site.storeUrls[store]);
+  if (store) window.location.replace(downloadUrls[store]);
 }
