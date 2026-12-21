@@ -7,3 +7,5 @@ It contains only the **free** lineups of the seven editorial map routes, with cl
 The original source is the app data table export, sheet **New Nades Schema**, version **1.0.44**: join `landing_start_association` with `nades`, `start_position` and `landing_position`, keeping `is_free` rows. Refresh from an explicitly authorized sanitized export; this repository does not query private app data or production APIs during build.
 
 The exported row order and duplicate rows are preserved intentionally for compatibility. `free` counts throws; presentation groups rows with the same start and landing spots within each side/type. `parseLineupSnapshot()` verifies counts, enums, the reviewed HTTPS CDN and safe MP4 filenames. Add a new map route deliberately in `MAP_ORDER` with content/route tests.
+
+Lineups stay free-only. Paid tactics follow a separate metadata-only contract described in `../tactics/README.md`.

@@ -23,7 +23,7 @@ for (const locale of ['uk', 'pt-BR'] as const) {
   const { prefix, name } = localeConfig[locale];
   const copy = messages(locale);
 
-  test(`${locale}: all 26 static pages have regional language, complete media and four reciprocal alternatives`, async ({
+  test(`${locale}: all 27 static pages have regional language, complete media and four reciprocal alternatives`, async ({
     page,
   }) => {
     const bare = await page.request.get(prefix, { maxRedirects: 0 });
@@ -32,7 +32,7 @@ for (const locale of ['uk', 'pt-BR'] as const) {
     const paths = publishedPaths.filter((path) =>
       path.startsWith(`${prefix}/`),
     );
-    expect(paths).toHaveLength(26);
+    expect(paths).toHaveLength(27);
     for (const path of paths) {
       const response = await page.goto(
         `${path}${path.endsWith('/download/') ? '?stay=1' : ''}`,
