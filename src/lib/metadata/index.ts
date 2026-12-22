@@ -62,7 +62,7 @@ export function pageSchema(page: ContentPage, locale: Locale = 'en') {
       headline: stripTags(page.h1),
       description: page.description,
       mainEntityOfPage: { '@id': url },
-      datePublished: page.updated,
+      datePublished: page.published ?? page.updated,
       dateModified: page.updated,
       author: organization,
       publisher: organization,

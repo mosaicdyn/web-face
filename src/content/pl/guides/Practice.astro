@@ -109,6 +109,41 @@ const commands = [
       <code>practice.cfg</code> w folderze <code>game/csgo/cfg</code> swojej
       instalacji CS2. Następnie wpisz w konsoli <code>exec practice</code>.
     </p>
+    <h2 id="grenade-camera">Komenda na kamerę granatu w CS2</h2>
+    <p>
+      Kamera granatu otwiera małe okno z miejscem upadku, gdy jeszcze celujesz,
+      więc możesz poprawić rzut, zanim wypuścisz granat. Włączysz ją w konsoli:
+    </p>
+    <CodeBlock text={'sv_cheats 1\nsv_grenade_trajectory_prac_pipreview 1'} />
+    <p>
+      Aby wyłączyć kamerę, wpisz drugą komendę z wartością <code>0</code>. Bez
+      konsoli ten sam przełącznik znajdziesz w{' '}
+      <strong>Graj → Trening → Kamera granatu</strong>.
+    </p>
+    <p>
+      <strong>Kamera się nie pojawia?</strong> Sprawdź, czy grasz na własnym
+      serwerze lub w meczu offline, czy <code>sv_cheats 1</code> jest włączone i
+      czy trzymasz w ręce granat, a nie broń.
+    </p>
+    <h2 id="rethrow">Komenda na powtarzanie ostatniego granatu</h2>
+    <p>
+      Ta komenda to <code>sv_rethrow_last_grenade</code>. Rzuć granat raz
+      ręcznie, a potem powtarzaj go klawiszem:
+    </p>
+    <CodeBlock text={'sv_cheats 1\nbind n "sv_rethrow_last_grenade"'} />
+    <p>
+      Każde naciśnięcie <code>N</code> rzuca ten sam granat z tego samego
+      miejsca, niezależnie od tego, gdzie teraz stoisz. Tak najszybciej
+      sprawdzisz flasha: rzuć go raz, stań tam, gdzie trzymałby kąt przeciwnik,
+      spójrz w tę samą stronę co on i naciśnij klawisz. Od razu widzisz, czy
+      oślepia.
+    </p>
+    <p>
+      <strong>Nic się nie dzieje?</strong> Gra nie ma czego powtórzyć, dopóki
+      nie rzucisz granatu ręcznie. Jeśli ręczny rzut masz już za sobą, sprawdź{' '}
+      <code>sv_cheats 1</code> i to, czy klawisz nie jest zajęty przez inny
+      bind.
+    </p>
     <h2>Komendy do ćwiczenia granatów</h2>
     <p>
       Wszystkie działają tylko na własnym serwerze lub w meczu offline. Nie
