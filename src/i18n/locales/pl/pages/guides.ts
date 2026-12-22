@@ -77,9 +77,9 @@ const copies: Record<string, PageCopy> = {
     ],
   },
   'guides/faceit-level-10/': {
-    title: 'Jak osiągnąć poziom 10 FACEIT w CS2 (2026) | RushB',
+    title: 'Poziom 10 FACEIT w CS2: ile Elo potrzeba, sezon 10 | RushB',
     description:
-      'Droga do poziomu 10 FACEIT w CS2: potrzebne Elo, liczba meczów przy Twoim odsetku zwycięstw, zmiany sezonu 10 i nawyki pomagające wygrywać rundy.',
+      'Poziom 10 FACEIT zaczyna się od 2001 Elo. Sprawdź, ile meczów potrzebujesz, jak działają mecze rozstawiające w sezonie 10 i co pomaga wygrywać rundy.',
     crumb: 'Poziom 10 FACEIT',
     crumbs: [['Poradniki', 'guides/']],
     h1: 'Jak osiągnąć <span class="accent">poziom 10 FACEIT</span>',
@@ -94,8 +94,8 @@ const copies: Record<string, PageCopy> = {
         '<p>Tak. Elo zależy od wyniku drużyny, więc gracz solo awansuje, wygrywając rundy dzięki informacjom i granatom, a nie tylko eliminacjom. Gra ze znajomym ułatwia stosowanie ustalonego ognia krzyżowego i wspólnych wejść.</p>',
       ],
       [
-        'Czy sezon 10 zresetuje mój poziom FACEIT?',
-        '<p>Nie całkowicie. Sezon 10 zaczyna się 9 grudnia 2026 roku i wprowadza częściowy reset: wyższe Elo jest korygowane mocniej, a punkt startowy ustala 10 meczów rozstawiających. Do ich ukończenia poziom pozostaje ukryty.</p>',
+        'Czy sezon 10 zresetował mój poziom FACEIT?',
+        '<p>Nie całkowicie. Sezon 10 wystartował 9 grudnia 2026 roku od częściowego resetu: wyższe Elo skorygowano mocniej, a punkt startowy ustala 10 meczów rozstawiających. Do ich ukończenia poziom pozostaje ukryty.</p>',
       ],
       [
         'Czy poziom 10 jest najwyższym poziomem FACEIT?',

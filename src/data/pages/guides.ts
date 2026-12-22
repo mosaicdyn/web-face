@@ -119,14 +119,15 @@ export const guidesPages = [
   {
     slug: 'guides/faceit-level-10/',
     nav: '',
-    title: 'How to Get FACEIT Level 10 in CS2 (2026) | RushB',
+    title: 'FACEIT Level 10 in CS2: Elo You Need & Season 10 | RushB',
     description:
-      'How to get FACEIT Level 10 in CS2: the Elo you need, how many matches it takes at your win rate, what Season 10 changes and habits that win more rounds.',
+      'FACEIT Level 10 starts at 2,001 Elo. See how many matches it takes at your win rate, how Season 10 placements work and which habits win more rounds.',
     crumb: 'FACEIT Level 10',
     crumbs: [['Guides', 'guides/']],
     h1: 'How to get <span class="accent">FACEIT Level 10</span>',
     lead: 'Level 10 starts at 2,001 Elo. Here is how far you are, how many matches it really takes, and the habits that raise the one number that moves Elo — your win rate.',
-    updated: '2026-11-26',
+    published: '2026-11-26',
+    updated: '2026-12-22',
     article: true,
     screens: [
       [
@@ -149,8 +150,8 @@ export const guidesPages = [
         '<p>Yes. Elo follows the team result, so a solo player climbs by winning more rounds with information and utility, not only by fragging. Queuing with a friend makes it easier to play set crossfires and executes.</p>',
       ],
       [
-        'Will Season 10 reset my FACEIT level?',
-        '<p>Not fully. Season 10 starts on December 9, 2026 with a soft reset: higher Elo moves more, and 10 placement matches decide your starting point. Your level is hidden until you finish them.</p>',
+        'Did FACEIT Season 10 reset my level?',
+        '<p>Not fully. Season 10 started on December 9, 2026 with a soft reset: higher Elo moved more, and 10 placement matches decide your starting point. Your level is hidden until you finish them.</p>',
       ],
       [
         'Is Level 10 the highest FACEIT rank?',
