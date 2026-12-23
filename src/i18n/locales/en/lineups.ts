@@ -1,4 +1,5 @@
 import type { LineupCopy } from '../../contracts';
+import { grenadeLabels } from '../../../lib/content/grenade-types';
 
 export const lineupCopy: LineupCopy = {
   sideNames: { T: 'Terrorist', CT: 'Counter-Terrorist' },
@@ -12,6 +13,16 @@ export const lineupCopy: LineupCopy = {
   sideLead: (count, _side, name) =>
     `${count} free ${name} lineups. Press Watch to see the full throw.`,
   groupTitle: (side, plural) => `${side} side ${plural}`,
+  typeMaps: {
+    titles: {
+      smoke: 'Smoke lineups by map',
+      flash: 'Flash lineups by map',
+      molotov: 'Molotov lineups by map',
+      he: 'HE grenade lineups by map',
+    },
+    lead: 'Free throws with video. Pick a map to see where to stand and where each nade lands.',
+    link: (map, type) => `${map} ${grenadeLabels[type][1]}`,
+  },
   moreTitle: (map, extra) => `${extra} more ${map} lineups in RushB`,
   moreLead: (map, total) =>
     `The app has ${total} ${map} lineups, plus combos — sets of nades for one play — and filters for one-ways, insta smokes and retakes.`,

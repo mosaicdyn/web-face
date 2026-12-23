@@ -167,6 +167,28 @@ export function mapGroups(map: LineupMap, locale: Locale = 'en') {
     .filter((group) => group.count);
 }
 
+/** Free throws of one grenade type per map; the anchor opens its first group on the map page. */
+export function typeMapLinks(
+  maps: LineupSnapshot['maps'],
+  type: GrenadeType,
+): { slug: string; label: string; count: number; anchor: string }[] {
+  return Object.entries(maps)
+    .flatMap(([slug, map]) => {
+      const groups = mapGroups(map)
+        .flatMap((side) => side.groups)
+        .filter((group) => group.type === type);
+      const first = groups[0];
+      if (!first) return [];
+      return {
+        slug,
+        label: map.label,
+        count: groups.reduce((sum, group) => sum + group.rows.length, 0),
+        anchor: first.anchor,
+      };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label, 'en'));
+}
+
 export function popularLandingSpots(map: LineupMap) {
   const counts = new Map<string, number>();
   for (const row of map.lineups)
