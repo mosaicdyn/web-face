@@ -4,6 +4,7 @@ import {
   routeRegistry,
   englishPath,
 } from '../src/i18n/routing.ts';
+import { editorialRoutes } from '../src/data/editorial-routes.ts';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { parse } from 'parse5';
@@ -45,6 +46,17 @@ const approvedQr = JSON.parse(
   await readFile(path.join(root, 'src/data/download-qr.json'), 'utf8'),
 );
 assert.equal(approvedQr.publicPath, '/assets/img/qr-download.svg');
+const editorial = new Set(editorialRoutes);
+const editorialSitemap = JSON.parse(
+  await readFile(path.join(root, 'src/data/sitemap.json'), 'utf8'),
+).filter((entry) => editorial.has(entry.path));
+assert.deepEqual(
+  editorialSitemap.map((entry) => entry.path).sort(),
+  [...editorial].sort(),
+  'Every editorial route needs exactly one dated sitemap entry',
+);
+for (const entry of editorialSitemap)
+  assert.ok(entry.lastmod, `Missing editorial date for ${entry.path}`);
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const stable = (value) =>
   Array.isArray(value)
@@ -281,8 +293,20 @@ for (const route of routeRegistry.filter(
       expectedAlternates,
       `Broken alternates ${targetPath}`,
     );
+    if (editorial.has(route.id)) {
+      assert.ok(page.meta.description, `Missing description ${targetPath}`);
+      assert.ok(page.title.length <= 65, `Title too long ${targetPath}`);
+      assert.ok(
+        page.meta.description.length <= 160,
+        `Description too long ${targetPath}`,
+      );
+    }
     if (locale === defaultLocale) continue;
-    const source = baseline.pages.find((page) => page.path === route.id);
+    // Editorial routes have no historical baseline; their English page is the source.
+    const source = baseline.pages.find((page) => page.path === route.id) ?? {
+      anchors: [],
+      title: pages.get(route.id).title,
+    };
     for (const id of source.anchors)
       assert.ok(page.ids.includes(id), `Missing #${id} at ${targetPath}`);
     assert.deepEqual(
@@ -351,7 +375,13 @@ const sitemapEntries = (source) =>
       lastmod: entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? null,
     }))
     .sort((a, b) => (a.loc ?? '').localeCompare(b.loc ?? '', 'en'));
-const expectedSitemap = sitemapEntries(originalSitemap)
+const expectedSitemap = [
+  ...sitemapEntries(originalSitemap),
+  ...editorialSitemap.map((entry) => ({
+    loc: `https://therushb.com${entry.path}`,
+    lastmod: entry.lastmod,
+  })),
+]
   .flatMap((entry) => {
     const route = routeRegistry.find(
       (route) => `https://therushb.com${route.id}` === entry.loc,

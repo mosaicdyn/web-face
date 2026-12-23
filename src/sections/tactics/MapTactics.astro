@@ -1,0 +1,83 @@
+---
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { tacticCopy } from '../../i18n/tactics';
+import { getTacticMap, tacticSummary } from '../../data/tactics';
+import { sortByRound } from '../../lib/content/tactics';
+import ContentSection from '../content/ContentSection.astro';
+import SectionHeading from '../content/SectionHeading.astro';
+import TileGrid from '../content/TileGrid.astro';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = tacticCopy(locale);
+const map = getTacticMap(slug);
+const sides = (['T', 'CT'] as const).map((side) => {
+  const rows = sortByRound(map.rows.filter((row) => row.side === side));
+  return {
+    side,
+    anchor: `${side.toLowerCase()}-tactics`,
+    rows,
+    tiles: rows.map((row) => ({
+      kicker: [
+        ...row.rounds.map((round) => copy.rounds[round]),
+        ...(row.faceit ? ['FACEIT'] : []),
+      ].join(' · '),
+      title: row.name,
+      text: tacticSummary(row, locale),
+    })),
+  };
+});
+---
+
+<ContentSection tight>
+  <div class="prose">
+    <p>{copy.intro(map.label, map.total, map.t, map.ct)}</p>
+  </div>
+  <nav class="lineup-nav" aria-label={copy.jump}>
+    {sides.map((side) => (
+      <a href={`#${side.anchor}`}>
+        {copy.sideLabel(side.side)} <span>{side.rows.length}</span>
+      </a>
+    ))}
+  </nav>
+</ContentSection>
+
+{sides.map((side) => (
+  <ContentSection tight>
+    <SectionHeading
+      id={side.anchor}
+      title={copy.sideTitle(map.label, side.side)}
+      lead={copy.sideLead(map.label, side.rows.length, side.side)}
+    />
+    <TileGrid items={side.tiles} columns={3} />
+  </ContentSection>
+))}
+
+<ContentSection tight>
+  <SectionHeading
+    title={copy.moreTitle(map.label)}
+    lead={copy.moreLead(map.label, map.total)}
+  />
+  <TileGrid
+    items={[
+      {
+        ...copy.lineups,
+        title: copy.lineups.title(map.label),
+        href: localizedPath(`/lineups/${slug}/`, locale),
+      },
+      {
+        ...copy.setups,
+        href: localizedPath('/setups/', locale),
+      },
+      {
+        ...copy.download,
+        text: copy.download.text(map.label),
+        href: localizedPath('/download/', locale),
+      },
+    ]}
+  />
+</ContentSection>
