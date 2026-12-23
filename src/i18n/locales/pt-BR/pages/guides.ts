@@ -76,9 +76,9 @@ const copies: Record<string, PageCopy> = {
     ],
   },
   'guides/faceit-level-10/': {
-    title: 'Como chegar ao nível 10 da FACEIT no CS2 (2026) | RushB',
+    title: 'Nível 10 da FACEIT no CS2: quanto Elo e temporada 10 | RushB',
     description:
-      'O caminho até o nível 10 da FACEIT no CS2: Elo necessário, partidas conforme sua taxa de vitória, mudanças da temporada 10 e hábitos para vencer mais rounds.',
+      'O nível 10 da FACEIT começa em 2001 Elo. Veja quantas partidas faltam com sua taxa de vitória e como funciona a colocação na temporada 10.',
     crumb: 'Nível 10 da FACEIT',
     crumbs: [['Guias', 'guides/']],
     h1: 'Como chegar ao <span class="accent">nível 10 da FACEIT</span>',
@@ -93,8 +93,8 @@ const copies: Record<string, PageCopy> = {
         '<p>Sim. O Elo acompanha o resultado da equipe, então você sobe ajudando a vencer rounds com informação e granadas, além das eliminações. Jogar com um amigo facilita os setups de fogo cruzado e as execuções.</p>',
       ],
       [
-        'A temporada 10 vai zerar meu nível na FACEIT?',
-        '<p>Não completamente. A temporada 10 começa em 9 de dezembro de 2026 com um reajuste parcial: o impacto é maior para quem tem Elo mais alto. Dez partidas de colocação definem seu ponto de partida, e seu nível fica oculto até você concluí-las.</p>',
+        'A temporada 10 zerou meu nível na FACEIT?',
+        '<p>Não completamente. A temporada 10 começou em 9 de dezembro de 2026 com um reset parcial: o impacto foi maior para quem tem Elo mais alto. Dez partidas de colocação definem seu ponto de partida, e seu nível fica oculto até você concluí-las.</p>',
       ],
       [
         'O nível 10 é a classificação mais alta da FACEIT?',
