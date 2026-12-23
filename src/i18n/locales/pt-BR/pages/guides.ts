@@ -41,9 +41,9 @@ const copies: Record<string, PageCopy> = {
     lead: 'Guias práticos da equipe RushB: como treinar granadas, quais comandos e binds usar e quais lineups aprender primeiro.',
   },
   'guides/cs2-practice-commands/': {
-    title: 'Como treinar granadas no CS2: comandos e configuração | RushB',
+    title: 'Comandos de treino do CS2: repetir granada e câmera | RushB',
     description:
-      'Treine granadas no CS2: modo de treino, configuração pronta, comandos para granadas infinitas, repetir lançamentos, remover smokes e binds úteis.',
+      'Comandos de CS2 para treinar granadas: repetir a última granada, ativar a câmera, ter granadas infinitas e remover smokes. Configuração pronta para copiar.',
     crumb: 'Treino de granadas',
     crumbs: [['Guias', 'guides/']],
     h1: 'Como <span class="accent">treinar granadas</span> no CS2',

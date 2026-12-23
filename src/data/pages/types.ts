@@ -32,6 +32,8 @@ export interface ContentPage {
   lead: string;
   stats?: [string, string][];
   screens?: [string, string][];
+  /** First publication date; set it when `updated` moves past the original date. */
+  published?: string;
   updated?: string;
   article?: boolean;
   faq?: [string, string][];

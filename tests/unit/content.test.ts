@@ -43,6 +43,13 @@ test('route and content contracts reject unsafe or incomplete data', () => {
     () => validatePages([{ ...pages[0]!, article: true, updated: undefined }]),
     /editorial date/,
   );
+  assert.throws(
+    () =>
+      validatePages([
+        { ...pages[0]!, published: '2026-12-22', updated: '2026-11-26' },
+      ]),
+    /published date/,
+  );
 });
 
 test('calendar dates reject rollovers instead of accepting Date.parse normalization', () => {

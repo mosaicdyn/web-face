@@ -40,6 +40,8 @@ Directory output preserves `/feature/index.html`. Seven historical contact/legal
 
 `dist` is the canonical deployable artifact. `stage-pages` mirrors only allowed generated files into the root for compatibility with the former static layout. Its manifest scopes stale-file removal. It performs no Git or remote actions. `check:pages` proves root/dist parity; source, dependencies and tests never enter `dist`.
 
+Reviewed changes to the title, description or date of a historical page are listed in `src/data/metadata-revisions.json`. The baseline fixture is not edited; validation applies the listed values and still requires every other historical page to match it exactly. Legal pages cannot be revised this way.
+
 GitHub Pages settings were verified read-only on 2026-11-29: legacy publishing from `main` at `/`, custom domain `therushb.com`, HTTPS enforced. The generated root snapshot preserves that delivery layout. A feature-branch push runs validation; merging its PR into `main` can publish the website. No hosting settings were changed. Rollback restores the previous generated artifact through a reviewed revert; there are no database/API migrations. Production HTTP headers and 404 behavior still require a post-release check.
 
 ## Verification boundary

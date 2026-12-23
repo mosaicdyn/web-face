@@ -20,6 +20,28 @@ const baseline = JSON.parse(
     'utf8',
   ),
 );
+// Reviewed title/description/date changes to historical pages. The fixture stays
+// the record of the original site; everything not listed here must still match it.
+const revisions = new Map(
+  JSON.parse(
+    await readFile(path.join(root, 'src/data/metadata-revisions.json'), 'utf8'),
+  ).map((revision) => [revision.path, revision]),
+);
+for (const revision of revisions.values()) {
+  const page = baseline.pages.find((page) => page.path === revision.path);
+  assert.ok(page, `Metadata revision for unknown route ${revision.path}`);
+  assert.notEqual(page.family, 'legal', 'Legal metadata cannot be revised');
+  assert.ok(revision.title.length <= 65, `Title too long ${revision.path}`);
+  assert.ok(
+    revision.description.length <= 160,
+    `Description too long ${revision.path}`,
+  );
+  page.title = page.metadata['og:title'] = revision.title;
+  page.metadata.description = page.metadata['og:description'] =
+    revision.description;
+  // The original hash covers the old title and date; checked field by field below.
+  page.jsonLdSha256 = [];
+}
 const approvedQr = JSON.parse(
   await readFile(path.join(root, 'src/data/download-qr.json'), 'utf8'),
 );
@@ -174,6 +196,16 @@ for (const expected of baseline.pages) {
       schemaHashes.includes(hash),
       `Structured-data drift ${expected.path}`,
     );
+  const revision = revisions.get(expected.path);
+  if (revision) {
+    const graph = page.schemas.flatMap((schema) => schema['@graph'] ?? []);
+    const node = (type) => graph.find((item) => item['@type'] === type);
+    assert.equal(node('WebPage')?.name, revision.title);
+    assert.equal(node('WebPage')?.description, revision.description);
+    assert.ok(node('BreadcrumbList'), `Missing breadcrumbs ${expected.path}`);
+    if (expected.family === 'article')
+      assert.equal(node('Article')?.dateModified, revision.lastmod);
+  }
   for (const form of expected.forms)
     assert.ok(
       page.forms.some(
@@ -356,7 +388,12 @@ const expectedSitemap = [
     );
     return locales.flatMap((locale) =>
       route?.paths[locale]
-        ? [{ ...entry, loc: `https://therushb.com${route.paths[locale]}` }]
+        ? [
+            {
+              loc: `https://therushb.com${route.paths[locale]}`,
+              lastmod: revisions.get(route.id)?.lastmod ?? entry.lastmod,
+            },
+          ]
         : [],
     );
   })

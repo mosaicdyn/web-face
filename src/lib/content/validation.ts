@@ -77,6 +77,11 @@ export function validatePages(input: readonly ContentPage[]) {
     if (page.article && !page.updated) {
       throw new Error(`${at}: article requires an explicit editorial date`);
     }
+    if (page.published) {
+      assertIsoDate(page.published, `${at}.published`);
+      if (!page.updated || page.published > page.updated)
+        throw new Error(`${at}: published date must not follow updated date`);
+    }
     for (const [index, image] of (page.screens ?? []).entries()) {
       if (!/^[a-z0-9-]+\.(?:webp|png|jpg)$/.test(image[0])) {
         throw new Error(`${at}.screens[${index}]: invalid image reference`);
