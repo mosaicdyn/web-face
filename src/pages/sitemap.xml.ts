@@ -4,10 +4,11 @@ import type { APIRoute } from 'astro';
 import entries from '../data/sitemap.json';
 import { site } from '../data/site';
 import { legacyRoutes } from '../data/compatibility';
+import { editorialRoutes } from '../data/editorial-routes';
 import { assertIsoDate } from '../lib/content/validation';
 
 export const GET: APIRoute = () => {
-  const routes = new Set<string>(legacyRoutes);
+  const routes = new Set<string>([...legacyRoutes, ...editorialRoutes]);
   const seen = new Set<string>();
   const urls = entries.map((entry) => {
     if (

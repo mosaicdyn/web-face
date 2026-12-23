@@ -1,4 +1,5 @@
 import type { GrenadeType, Side } from '../lib/content/grenade-types';
+import type { TacticRound } from '../lib/content/tactics';
 
 /** English defines structural keys; translated values remain ordinary strings. */
 export type InterfaceCopy =
@@ -45,6 +46,27 @@ export interface LineupCopy {
   download: {
     title: string;
     text(map: string, total: number): string;
+    more: string;
+  };
+}
+
+export interface TacticCopy {
+  rounds: Record<TacticRound, string>;
+  intro(map: string, total: number, t: number, ct: number): string;
+  jump: string;
+  sideLabel(side: Side): string;
+  sideTitle(map: string, side: Side): string;
+  sideLead(map: string, count: number, side: Side): string;
+  moreTitle(map: string): string;
+  moreLead(map: string, total: number): string;
+  lineups: { title(map: string): string; text: string; more: string };
+  setups: { title: string; text: string; more: string };
+  download: { title: string; text(map: string): string; more: string };
+  hubTitle: string;
+  hubLead: string;
+  hubCard: {
+    title(map: string): string;
+    text(total: number, t: number, ct: number): string;
     more: string;
   };
 }
