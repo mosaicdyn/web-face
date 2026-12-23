@@ -1,4 +1,5 @@
 import { legacyRoutes } from '../data/compatibility';
+import { editorialRoutes } from '../data/editorial-routes';
 import {
   type Locale,
   localeConfig,
@@ -16,21 +17,23 @@ const englishOnly = new Set([
   '/termsas.html',
   '/termsgp.html',
 ]);
-export const routeRegistry = legacyRoutes.map((id) => ({
-  id,
-  paths: Object.fromEntries(
-    locales.map((locale) => [
-      locale,
-      locale === defaultLocale
-        ? id
-        : englishOnly.has(id)
-          ? undefined
-          : id === '/contact-us.html'
-            ? `${localeConfig[locale].prefix}/contact/`
-            : `${localeConfig[locale].prefix}${id}`,
-    ]),
-  ) as Record<Locale, string | undefined>,
-}));
+export const routeRegistry = [...legacyRoutes, ...editorialRoutes].map(
+  (id) => ({
+    id,
+    paths: Object.fromEntries(
+      locales.map((locale) => [
+        locale,
+        locale === defaultLocale
+          ? id
+          : englishOnly.has(id)
+            ? undefined
+            : id === '/contact-us.html'
+              ? `${localeConfig[locale].prefix}/contact/`
+              : `${localeConfig[locale].prefix}${id}`,
+      ]),
+    ) as Record<Locale, string | undefined>,
+  }),
+);
 const byPath = new Map(
   routeRegistry.flatMap((route) =>
     Object.values(route.paths)

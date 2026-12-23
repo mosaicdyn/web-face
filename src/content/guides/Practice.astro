@@ -57,6 +57,40 @@ import JumpThrowNote from '../../sections/content/JumpThrowNote.astro';
       in the <code>game/csgo/cfg</code> folder of your CS2 install. Then type{' '}
       <code>exec practice</code> in the console.
     </p>
+    <h2 id="grenade-camera">Grenade camera command in CS2</h2>
+    <p>
+      The grenade camera opens a small window with the landing spot while you
+      are still aiming, so you can correct the throw before you release it. Turn
+      it on in the console:
+    </p>
+    <CodeBlock text={'sv_cheats 1\nsv_grenade_trajectory_prac_pipreview 1'} />
+    <p>
+      Set the second command to <code>0</code> to turn the camera off. If you
+      don’t want to use the console, the same switch is in{' '}
+      <strong>Play → Practice → Grenade Camera</strong>.
+    </p>
+    <p>
+      <strong>Camera not showing?</strong> Check that you are on your own server
+      or in an offline match, that <code>sv_cheats 1</code> is on, and that you
+      have a grenade in your hand, not a gun.
+    </p>
+    <h2 id="rethrow">How to rethrow the last grenade with one key</h2>
+    <p>
+      The command is <code>sv_rethrow_last_grenade</code>. Throw the grenade by
+      hand once, then repeat it with a key:
+    </p>
+    <CodeBlock text={'sv_cheats 1\nbind n "sv_rethrow_last_grenade"'} />
+    <p>
+      Each press of <code>N</code> sends the same grenade from the same spot, no
+      matter where you stand now. That is the quickest way to check a flash:
+      throw it once, walk to the angle an enemy would hold, look where they look
+      and press the key. You see for yourself whether it blinds.
+    </p>
+    <p>
+      <strong>Nothing happens?</strong> The game has nothing to repeat until you
+      throw a grenade by hand. If you already did, check{' '}
+      <code>sv_cheats 1</code> and that the key is not taken by another bind.
+    </p>
     <h2>Every nade practice command</h2>
     <p>
       All of these work only on your own server or in an offline match. They do

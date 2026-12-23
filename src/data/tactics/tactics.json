@@ -1,0 +1,179 @@
+{
+  "source": {
+    "table": "Tactics",
+    "version": "1.1.10",
+    "exported": "2026-12-18"
+  },
+  "maps": {
+    "mirage": [
+      {
+        "id": 2,
+        "side": "T",
+        "name": "A Split - Double Fake B",
+        "rounds": ["pistol", "force"],
+        "faceit": false
+      },
+      {
+        "id": 4,
+        "side": "T",
+        "name": "A Split - Mid to Con (G2)",
+        "rounds": ["pistol", "force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 6,
+        "side": "T",
+        "name": "Mid Runboost",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 11,
+        "side": "T",
+        "name": "A Split - Fast Mid (Spirit)",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 13,
+        "side": "T",
+        "name": "Loud B - Late A (EF)",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 198,
+        "side": "T",
+        "name": "Palace Drop",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 199,
+        "side": "T",
+        "name": "Fake Short to A",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 204,
+        "side": "T",
+        "name": "B Execute",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 205,
+        "side": "T",
+        "name": "Kyousuke to A",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 207,
+        "side": "T",
+        "name": "Split A",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 14,
+        "side": "CT",
+        "name": "A Stack - Cowboy",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 16,
+        "side": "CT",
+        "name": "B Stack (Atox)",
+        "rounds": ["pistol", "eco"],
+        "faceit": false
+      },
+      {
+        "id": 17,
+        "side": "CT",
+        "name": "Mid Combo (Falcons)",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 19,
+        "side": "CT",
+        "name": "MP9 Mid Combo (OG)",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 20,
+        "side": "CT",
+        "name": "Late Mid - Short Setup",
+        "rounds": ["eco", "force"],
+        "faceit": false
+      },
+      {
+        "id": 73,
+        "side": "CT",
+        "name": "Con Boost - 5A Stack",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 74,
+        "side": "CT",
+        "name": "Late Mid Combo",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 75,
+        "side": "CT",
+        "name": "Anti-Mid Combo",
+        "rounds": ["eco", "force"],
+        "faceit": false
+      },
+      {
+        "id": 195,
+        "side": "CT",
+        "name": "Mid Retake Short–Con (Sharks)",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 200,
+        "side": "CT",
+        "name": "Mid Swing (Connector)",
+        "rounds": ["eco"],
+        "faceit": true
+      },
+      {
+        "id": 201,
+        "side": "CT",
+        "name": "1B+1A+3Mid(Push)",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 202,
+        "side": "CT",
+        "name": "1Ticket+4B",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 203,
+        "side": "CT",
+        "name": "3B+1Mid+1Ticket",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 206,
+        "side": "CT",
+        "name": "Pit Take",
+        "rounds": ["eco", "force", "buy"],
+        "faceit": true
+      }
+    ]
+  }
+}

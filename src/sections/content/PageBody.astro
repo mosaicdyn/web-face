@@ -3,6 +3,7 @@ import { localeFromPath } from '../../i18n/config';
 import type { ContentPage } from '../../data/pages';
 import { getContentBody } from '../../content/registry';
 import MapLineups from '../lineups/MapLineups.astro';
+import MapTactics from '../tactics/MapTactics.astro';
 interface Props {
   page: ContentPage;
 }
@@ -12,6 +13,8 @@ const Body = getContentBody(page.bodyKey, localeFromPath(Astro.url.pathname));
 
 {page.bodyKey === 'map' ? (
   <MapLineups slug={page.slug.split('/')[1]!} />
+) : page.bodyKey === 'map-tactics' ? (
+  <MapTactics slug={page.slug.split('/')[1]!} />
 ) : (
   Body && <Body />
 )}

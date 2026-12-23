@@ -42,9 +42,9 @@ const copies: Record<string, PageCopy> = {
     lead: 'Praktyczne materiały zespołu RushB: jak ćwiczyć granaty, z jakich komend i bindów korzystać oraz których rzutów nauczyć się najpierw.',
   },
   'guides/cs2-practice-commands/': {
-    title: 'Jak ćwiczyć granaty w CS2: komendy i konfiguracja | RushB',
+    title: 'Komendy treningowe CS2: kamera i powtarzanie granatu | RushB',
     description:
-      'Trening granatów w CS2: tryb treningowy, gotowa konfiguracja, komendy na nieograniczone granaty, powtarzanie rzutów i usuwanie dymów oraz przydatne bindy.',
+      'Komendy treningowe CS2: włącz kamerę granatu, powtórz ostatni rzut, ustaw nieograniczone granaty i usuń dymy. Gotowa konfiguracja do skopiowania i bindy.',
     crumb: 'Trening granatów',
     crumbs: [['Poradniki', 'guides/']],
     h1: 'Jak <span class="accent">ćwiczyć granaty</span> w CS2',

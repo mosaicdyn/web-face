@@ -3,11 +3,14 @@ interface Props {
   title: string;
   lead?: string;
   left?: boolean;
+  id?: string;
 }
-const { title, lead, left = true } = Astro.props;
+const { title, lead, left = true, id } = Astro.props;
 ---
 
 <div class:list={['section-head', { 'section-head--left': left }]}>
-  <h2 class="section-title">{title}</h2>
+  <h2 class="section-title" id={id}>
+    {title}
+  </h2>
   {lead && <p class="section-lead">{lead}</p>}
 </div>

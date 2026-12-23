@@ -32,8 +32,12 @@ test('locale routing preserves exact historical URLs and explicit counterparts',
   assert.equal(localeFromPath('/player/'), 'en');
   assert.equal(parseLocale('pl-PL'), 'pl');
   assert.equal(parseLocale('unknown'), 'en');
-  assert.equal(new Set(publishedPaths).size, 111);
-  assert.equal(publishedPaths.length, 111);
+  assert.equal(new Set(publishedPaths).size, 115);
+  assert.equal(publishedPaths.length, 115);
+  assert.equal(
+    localizedPath('/tactics/mirage/', 'pt-BR'),
+    '/pt-br/tactics/mirage/',
+  );
 });
 
 test('regional language resolution keeps Brazilian Portuguese distinct and maps equivalent paths', () => {

@@ -1,6 +1,7 @@
 import { featuresPages } from './features';
 import { guidesPages } from './guides';
 import { mapsPages } from './maps';
+import { tacticMapPages } from './tactic-maps';
 import { toolsPages } from './tools';
 import { updatesPages } from './updates';
 import { validatePages } from '../../lib/content/validation';
@@ -11,6 +12,7 @@ export type { BodyKey, ContentPage } from './types';
 export const pages: ContentPage[] = [
   ...featuresPages,
   ...mapsPages,
+  ...tacticMapPages,
   ...guidesPages,
   ...toolsPages,
   ...updatesPages,

@@ -8,5 +8,7 @@ import { bodies as ptBR } from './pt-BR';
 
 const catalogs: Record<Locale, BodyCatalog> = { en, pl, uk, 'pt-BR': ptBR };
 export function getContentBody(key: BodyKey, locale: Locale) {
-  return key === 'map' || key === 'faq' ? null : catalogs[locale][key];
+  return key === 'map' || key === 'map-tactics' || key === 'faq'
+    ? null
+    : catalogs[locale][key];
 }

@@ -65,14 +65,15 @@ export const guidesPages = [
   {
     slug: 'guides/cs2-practice-commands/',
     nav: '',
-    title: 'How to Practice Nades in CS2: Commands & Config | RushB',
+    title: 'CS2 Practice Commands: Grenade Camera & Rethrow | RushB',
     description:
-      'How to practice nades in CS2: Practice mode, a copy-paste config, commands for infinite nades, rethrow and clearing smokes, and binds that save time.',
+      'CS2 practice commands for nades: turn on the grenade camera, rethrow your last grenade, get infinite nades, clear smokes. Copy-paste config and binds.',
     crumb: 'Practice nades',
     crumbs: [['Guides', 'guides/']],
     h1: 'How to <span class="accent">practice nades</span> in CS2',
     lead: 'Unlimited grenades, a camera that shows where each nade lands and a key that repeats your last throw — set up in two minutes, offline or with friends.',
-    updated: '2026-11-26',
+    published: '2026-11-26',
+    updated: '2026-12-22',
     article: true,
     screens: [
       [

@@ -58,6 +58,40 @@ import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
       <code>practice.cfg</code> na pasta <code>game/csgo/cfg</code> da
       instalação do CS2. Depois, digite <code>exec practice</code> no console.
     </p>
+    <h2 id="grenade-camera">Comando da câmera de granada no CS2</h2>
+    <p>
+      A câmera de granada abre uma pequena janela com o ponto de queda enquanto
+      você ainda está mirando. Assim dá para corrigir o lançamento antes de
+      soltar. Ative pelo console:
+    </p>
+    <CodeBlock text={'sv_cheats 1\nsv_grenade_trajectory_prac_pipreview 1'} />
+    <p>
+      Troque o valor do segundo comando para <code>0</code> para desligar a
+      câmera. Se preferir não usar o console, a mesma opção fica em{' '}
+      <strong>Jogar → Treino → Câmera de granada</strong>.
+    </p>
+    <p>
+      <strong>A câmera não aparece?</strong> Confira se você está no seu próprio
+      servidor ou em uma partida offline, se <code>sv_cheats 1</code> está ativo
+      e se você está com uma granada na mão, e não com uma arma.
+    </p>
+    <h2 id="rethrow">Comando para repetir a última granada no CS2</h2>
+    <p>
+      O comando é <code>sv_rethrow_last_grenade</code>. Lance a granada uma vez
+      manualmente e depois repita com uma tecla:
+    </p>
+    <CodeBlock text={'sv_cheats 1\nbind n "sv_rethrow_last_grenade"'} />
+    <p>
+      Cada toque em <code>N</code> lança a mesma granada do mesmo lugar, não
+      importa onde você esteja agora. É o jeito mais rápido de testar uma flash:
+      lance uma vez, vá até o ângulo que o adversário seguraria, olhe para onde
+      ele olharia e aperte a tecla. Você vê na hora se ela cega ou não.
+    </p>
+    <p>
+      <strong>Não acontece nada?</strong> O jogo só tem o que repetir depois que
+      você lança uma granada manualmente. Se já lançou, confira{' '}
+      <code>sv_cheats 1</code> e veja se a tecla não está em uso por outro bind.
+    </p>
     <h2>Comandos para treinar granadas</h2>
     <p>
       Todos estes comandos funcionam apenas no seu próprio servidor ou em uma
