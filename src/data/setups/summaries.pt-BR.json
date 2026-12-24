@@ -1,0 +1,29 @@
+{
+  "solo": {
+    "1": "Atrase uma entrada rápida no A pelo pit, ajude o jogador da window com uma flash e procure a primeira kill pelas stairs.",
+    "2": "Duelo no palace sem granadas para rounds eco e forçados, melhor com o spawn mais próximo do A.",
+    "3": "Com um bom spawn para a window, dispute o mid desde os primeiros segundos em vez de entregá-lo de graça aos TRs.",
+    "4": "Surpreenda pelo underpass quem espera o seu avanço e recue para o connector com informação fresca do mid.",
+    "5": "Briga pelo mid com bastante granada: você apoia o jogador da window e dá controle cedo ao time.",
+    "6": "Primeiro pegue informação do pit, depois abra agressivo no connector com uma flash.",
+    "7": "Uma smoke rápida cobre a abertura surpresa pelo connector, com caminho seguro para recuar depois da kill.",
+    "8": "Para quando o spawn é ruim e a window já está com smoke: abra uma brecha nela e acerte o tiro de AWP.",
+    "9": "Abertura rápida pelo short com a sua própria flash, em cima do TR que segura o mid atrás das boxes.",
+    "10": "Segure um avanço cedo pelo apps no B e puna quem fica esperando atrás do fogo.",
+    "11": "Atraia os TRs para perto do apps com um molotov que parece errado e confira se eles vêm mesmo para o B.",
+    "12": "Faça os CTs esperarem um round lento, esconda seus passos e abra do palace para buscar a entry.",
+    "13": "Lurk em direção ao A atrás de uma smoke one-way que ocupa os defensores enquanto o time joga em outro lugar.",
+    "14": "Um jeito de tomar o mid sozinho em quase todo round: window com smoke e connector cego antes de você limpar.",
+    "15": "Feche o mid com smokes, tome o short e abra caminho para um split no B com os colegas no apps.",
+    "16": "Atravesse o mid atrás das suas granadas e busque a entry no connector, ou vire para o short.",
+    "17": "Para uma execução no A em que vocês já têm vantagem: isole o connector e tome as stairs antes do retake.",
+    "18": "Saia do underpass e pule na window com a sua própria flash, depois siga para o A ou o B.",
+    "19": "O mesmo pulo na window para rounds em que ela já está coberta por uma smoke.",
+    "20": "Jogue por último e apoie a execução no B pelo apps, para o time entrar e plantar com tranquilidade.",
+    "21": "Um pulo rápido para fora do apps com flash para buscar a primeira kill no B."
+  },
+  "duo": {
+    "1": "O jogador do top mid cega com uma flash quem segura o ângulo no connector, e o jogador do underpass pega o duelo.",
+    "16": "Dois jogadores, uma flash e um run boost no pit: abram ao mesmo tempo para vencer o primeiro duelo no A."
+  }
+}

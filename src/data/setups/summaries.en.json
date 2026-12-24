@@ -1,0 +1,29 @@
+{
+  "solo": {
+    "1": "Slow down a fast A push at pit, help your window player with a flash and look for the first kill from stairs.",
+    "2": "A no-utility duel in palace for eco and force rounds, best played from the closest spawn to A.",
+    "3": "Contest mid from the first seconds with a good window spawn instead of giving it to the Ts for free.",
+    "4": "Surprise the player watching for your push from underpass, then fall back to connector with fresh info on mid.",
+    "5": "A utility-heavy fight for mid that supports your window player and gives your team early control.",
+    "6": "Check pit for info first, then take an aggressive connector peek behind a flash.",
+    "7": "Use a quick smoke as cover for a surprise peek from connector, with a safe way back after the kill.",
+    "8": "For a late spawn, when window is already smoked: open a gap in the smoke and take the AWP shot.",
+    "9": "A fast peek from short behind your own flash, aimed at a T holding mid from behind the boxes.",
+    "10": "Stop an early apps push on B and punish the players who wait behind the fire.",
+    "11": "Bait the Ts closer to apps with a molotov that looks like a miss, then check if they are really coming B.",
+    "12": "Make the CTs expect a slow round, hide your steps and swing out of palace for the entry.",
+    "13": "A lurk towards A behind a one-way smoke that keeps the defenders busy while your team plays elsewhere.",
+    "14": "A solo way to take mid in almost any round, with window smoked and connector blinded before you clear it.",
+    "15": "Smoke off mid, take short and open the way for a B split with teammates in apps.",
+    "16": "Cross mid behind your utility and look for the entry in connector, or turn to short instead.",
+    "17": "For an A execute that already has the advantage: cut off connector and take stairs before the retake.",
+    "18": "Come out of underpass and jump into window behind your own flash, then continue to A or B.",
+    "19": "The same jump into window for rounds when a smoke is already blocking it.",
+    "20": "Play last and support the B execute from apps, so your team can enter and plant in comfort.",
+    "21": "A quick jump out of apps behind a flash to find the opening kill on B."
+  },
+  "duo": {
+    "1": "The top mid player flashes connector to blind anyone holding the angle, and the underpass player takes the duel.",
+    "16": "Two players, one flash and a run boost at pit: peek at the same moment to win the opening duel on A."
+  }
+}

@@ -32,8 +32,8 @@ test('locale routing preserves exact historical URLs and explicit counterparts',
   assert.equal(localeFromPath('/player/'), 'en');
   assert.equal(parseLocale('pl-PL'), 'pl');
   assert.equal(parseLocale('unknown'), 'en');
-  assert.equal(new Set(publishedPaths).size, 115);
-  assert.equal(publishedPaths.length, 115);
+  assert.equal(new Set(publishedPaths).size, 119);
+  assert.equal(publishedPaths.length, 119);
   assert.equal(
     localizedPath('/tactics/mirage/', 'pt-BR'),
     '/pt-br/tactics/mirage/',

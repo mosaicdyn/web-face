@@ -7,6 +7,7 @@ export const BODY_KEYS = [
   'molotovs',
   'map',
   'map-tactics',
+  'map-setups',
   'tactics',
   'setups',
   'ai-coach',
