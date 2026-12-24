@@ -145,6 +145,16 @@ test('lineup cards group equivalent throws without dropping rows', () => {
   assert.equal(popularLandingSpots(lineups.maps.mirage!).length, 3);
 });
 
+test('the grenade spots table has landing spots for both sides of every map', () => {
+  for (const [slug, map] of Object.entries(lineups.maps))
+    for (const side of ['T', 'CT'] as const) {
+      const rows = map.lineups.filter((row) => row.side === side);
+      const spots = popularLandingSpots({ ...map, lineups: rows });
+      assert.ok(spots.length > 0, `${slug} ${side}`);
+      for (const spot of spots) assert.ok(rows.some((row) => row.to === spot));
+    }
+});
+
 test('the updates snapshot preserves all 50 posts and unique stable anchors', () => {
   assert.equal(updates.length, 50);
   const entries = groupUpdates(updates).flatMap((month) => month.entries);

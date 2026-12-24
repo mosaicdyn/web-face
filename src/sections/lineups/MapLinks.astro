@@ -2,6 +2,7 @@
 import { localeFromPath } from '../../i18n/config';
 import { localizedPath } from '../../i18n/routing';
 import { MAP_ORDER, getMap } from '../../data/lineups';
+import LandingSpots from './LandingSpots.astro';
 const locale = localeFromPath(Astro.url.pathname);
 const maps = [...MAP_ORDER].sort((a, b) =>
   getMap(a).label.localeCompare(getMap(b).label, 'en'),
@@ -17,3 +18,4 @@ const maps = [...MAP_ORDER].sort((a, b) =>
     </li>
   ))}
 </ul>
+<LandingSpots maps={maps} />

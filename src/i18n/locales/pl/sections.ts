@@ -28,6 +28,13 @@ export const sectionCopy: SectionsCopy = {
       text: 'Wypieraj przeciwników z zakamarków, zatrzymuj ataki i opóźniaj rozbrajanie za pomocą mołotowów i granatów zapalających z bezpiecznych pozycji.',
     },
   ],
+  landingSpots: {
+    title: 'Gdzie rzucać granaty na każdej mapie',
+    lead: 'Miejsca, na które w naszych darmowych rzutach leci najwięcej granatów, od najczęstszego. Otwórz mapę, by sprawdzić, gdzie stanąć do każdego rzutu.',
+    map: 'Mapa',
+    sides: { T: 'Strona T', CT: 'Strona CT' },
+    link: (map) => `Rzuty na ${map}`,
+  },
   updates: {
     intro:
       'Valve publikuje aktualizację Counter-Strike 2 co tydzień lub dwa. Poniżej znajdziesz 50 ostatnich, od najnowszej: prostym językiem opisujemy zmiany, a przy poprawkach map, granatów i rozgrywki wyjaśniamy, co oznaczają dla twojej gry. Każdy wpis prowadzi do oficjalnej listy zmian Valve na Steam.',

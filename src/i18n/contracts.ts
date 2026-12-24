@@ -75,6 +75,13 @@ type TileCopy = { title: string; text: string; more: string; kicker?: string };
 export interface SectionsCopy {
   grenades: { slug: string; kicker: string; title: string; text: string }[];
   open: string;
+  landingSpots: {
+    title: string;
+    lead: string;
+    map: string;
+    sides: Record<Side, string>;
+    link(map: string): string;
+  };
   updates: {
     intro: string;
     jump: string;
