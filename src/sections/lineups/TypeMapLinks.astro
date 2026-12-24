@@ -1,0 +1,32 @@
+---
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { lineupCopy } from '../../i18n/lineups';
+import { lineups } from '../../data/lineups';
+import { typeMapLinks, type GrenadeType } from '../../lib/content/lineups';
+import ContentSection from '../content/ContentSection.astro';
+import SectionHeading from '../content/SectionHeading.astro';
+
+interface Props {
+  type: GrenadeType;
+}
+const { type } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = lineupCopy(locale).typeMaps;
+const links = typeMapLinks(lineups.maps, type);
+---
+
+<ContentSection tight>
+  <SectionHeading title={copy.titles[type]} lead={copy.lead} />
+  <ul class="chips chips--links">
+    {links.map((map) => (
+      <li>
+        <a
+          href={`${localizedPath(`/lineups/${map.slug}/`, locale)}#${map.anchor}`}
+        >
+          {copy.link(map.label, type)} <span>{map.count}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</ContentSection>
