@@ -174,6 +174,220 @@
         "rounds": ["eco", "force", "buy"],
         "faceit": true
       }
+    ],
+    "inferno": [
+      {
+        "id": 22,
+        "side": "T",
+        "name": "A Split - Apps Pop (Team Liquid)",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 26,
+        "side": "T",
+        "name": "A Short Pop (The Mongolz)",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 32,
+        "side": "T",
+        "name": "B Execute - Map Control (G2)",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 225,
+        "side": "T",
+        "name": "A pop",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 226,
+        "side": "T",
+        "name": "Mid to B",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 34,
+        "side": "CT",
+        "name": "Cowboy Apps Combo (Navi)",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 35,
+        "side": "CT",
+        "name": "Triple B Combo",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 36,
+        "side": "CT",
+        "name": "Mid A Combo (Vitality)",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 39,
+        "side": "CT",
+        "name": "Apps Setup (Navi)",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 72,
+        "side": "CT",
+        "name": "4A Mid Setup (Mouz)",
+        "rounds": ["eco", "force"],
+        "faceit": false
+      },
+      {
+        "id": 228,
+        "side": "CT",
+        "name": "4Mid+1B",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 229,
+        "side": "CT",
+        "name": "Mid push",
+        "rounds": ["eco", "force"],
+        "faceit": true
+      }
+    ],
+    "dust2": [
+      {
+        "id": 50,
+        "side": "T",
+        "name": "A Short Push - Fake Mid 9 (Liquid)",
+        "rounds": ["pistol", "force"],
+        "faceit": false
+      },
+      {
+        "id": 52,
+        "side": "T",
+        "name": "B Explosion - Mid to B",
+        "rounds": ["force"],
+        "faceit": false
+      },
+      {
+        "id": 69,
+        "side": "T",
+        "name": "A Push - Short Pop & CT Drop",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 70,
+        "side": "T",
+        "name": "A Push Short - Fake Long",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 208,
+        "side": "T",
+        "name": "Fast Long to A",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 209,
+        "side": "T",
+        "name": "Mid to B",
+        "rounds": ["eco", "force"],
+        "faceit": true
+      },
+      {
+        "id": 210,
+        "side": "T",
+        "name": "B exec",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 211,
+        "side": "T",
+        "name": "Long Late",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 212,
+        "side": "T",
+        "name": "Fast Short",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 213,
+        "side": "T",
+        "name": "Mid Swing",
+        "rounds": ["eco"],
+        "faceit": true
+      },
+      {
+        "id": 59,
+        "side": "CT",
+        "name": "4A Long Setup",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 62,
+        "side": "CT",
+        "name": "Mid push (Faze)",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 64,
+        "side": "CT",
+        "name": "5 Long Setup",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 214,
+        "side": "CT",
+        "name": "Eco Contact Short",
+        "rounds": ["eco"],
+        "faceit": true
+      },
+      {
+        "id": 215,
+        "side": "CT",
+        "name": "4Mid Push+1B",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 216,
+        "side": "CT",
+        "name": "3Short+Setup 2B",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 217,
+        "side": "CT",
+        "name": "Lower Joker",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 218,
+        "side": "CT",
+        "name": "4 Push Long + 1B Joker",
+        "rounds": ["eco"],
+        "faceit": true
+      }
     ]
   }
 }

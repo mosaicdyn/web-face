@@ -68,24 +68,36 @@ test('summaries cover exactly the listed tactics as short plain text', () => {
   );
 });
 
-test('published Mirage tactics have counts, order and a summary in every language', () => {
-  assert.deepEqual(TACTIC_MAPS, ['mirage']);
-  const mirage = getTacticMap('mirage');
-  assert.deepEqual([mirage.total, mirage.t, mirage.ct], [24, 10, 14]);
-  assert.ok(!mirage.rows.some((tactic) => tactic.id === 197));
-  assert.ok(
-    mirage.rows.every((tactic) => !/[\u0400-\u04ff]/.test(tactic.name)),
-  );
-  const order = sortByRound(mirage.rows).map((tactic) => tactic.rounds[0]);
-  assert.deepEqual(
-    order,
-    [...order].sort(
-      (a, b) =>
-        ['pistol', 'eco', 'force', 'buy'].indexOf(a!) -
-        ['pistol', 'eco', 'force', 'buy'].indexOf(b!),
-    ),
-  );
-  for (const locale of locales)
-    for (const tactic of mirage.rows)
-      assert.ok(tacticSummary(tactic, locale).trim(), `${locale} ${tactic.id}`);
+test('published tactics have counts, order and a summary in every language', () => {
+  const counts = {
+    mirage: [24, 10, 14],
+    inferno: [12, 5, 7],
+    dust2: [18, 10, 8],
+  };
+  assert.deepEqual(TACTIC_MAPS, Object.keys(counts));
+  for (const [slug, expected] of Object.entries(counts)) {
+    const map = getTacticMap(slug);
+    assert.deepEqual([map.total, map.t, map.ct], expected, slug);
+    // Rows the export files under the wrong map or position (see the data README).
+    assert.ok(!map.rows.some((tactic) => [197, 227, 230].includes(tactic.id)));
+    assert.ok(
+      map.rows.every((tactic) => !/[\u0400-\u04ff]/.test(tactic.name)),
+      slug,
+    );
+    const order = sortByRound(map.rows).map((tactic) => tactic.rounds[0]);
+    assert.deepEqual(
+      order,
+      [...order].sort(
+        (a, b) =>
+          ['pistol', 'eco', 'force', 'buy'].indexOf(a!) -
+          ['pistol', 'eco', 'force', 'buy'].indexOf(b!),
+      ),
+    );
+    for (const locale of locales)
+      for (const tactic of map.rows)
+        assert.ok(
+          tacticSummary(tactic, locale).trim(),
+          `${locale} ${tactic.id}`,
+        );
+  }
 });
