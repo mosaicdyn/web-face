@@ -28,6 +28,13 @@ export const sectionCopy: SectionsCopy = {
       text: 'Limpe cantos próximos, segure avanços e atrase o desarme com molotovs e incendiárias lançadas de posições seguras.',
     },
   ],
+  landingSpots: {
+    title: 'Onde jogar granadas em cada mapa',
+    lead: 'Os pontos que mais recebem granadas nos nossos lineups gratuitos, começando pelo mais comum. Abra um mapa para ver onde se posicionar em cada lançamento.',
+    map: 'Mapa',
+    sides: { T: 'Lado TR', CT: 'Lado CT' },
+    link: (map) => `Lineups de ${map}`,
+  },
   updates: {
     intro:
       'A Valve lança atualizações de Counter-Strike 2 a cada uma ou duas semanas. Aqui estão as 50 últimas, da mais recente à mais antiga, explicadas de forma simples: o que mudou e, nas alterações de mapas, granadas ou mecânicas, como isso afeta sua partida. Cada entrada inclui o link para as notas oficiais da Valve no Steam.',
