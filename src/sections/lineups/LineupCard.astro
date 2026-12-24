@@ -2,8 +2,9 @@
 import type { LineupCard } from '../../lib/content/lineups';
 interface Props {
   card: LineupCard;
+  heading?: 'h3' | 'h4';
 }
-const { card } = Astro.props;
+const { card, heading: Heading = 'h4' } = Astro.props;
 ---
 
 <article class="lineup">
@@ -13,7 +14,7 @@ const { card } = Astro.props;
       <span class="lineup__tag">{tag}</span>
     ))}
   </div>
-  <h4 class="lineup__title">{card.title}</h4>
+  <Heading class="lineup__title">{card.title}</Heading>
   <ul class="lineup__throws">
     {card.throws.map((item) => (
       <li>

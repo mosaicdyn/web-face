@@ -1,0 +1,176 @@
+{
+  "source": {
+    "table": "Setups (solo and duo)",
+    "exported": "2026-12-18"
+  },
+  "cdn": "https://cdn.cssensei.com/",
+  "maps": {
+    "mirage": {
+      "solo": [
+        {
+          "id": 1,
+          "side": "CT",
+          "position": "A",
+          "name": "Pit Aggression",
+          "player": "Connector"
+        },
+        {
+          "id": 2,
+          "side": "CT",
+          "position": "A",
+          "name": "Palace Push",
+          "player": null
+        },
+        {
+          "id": 3,
+          "side": "CT",
+          "position": "Mid",
+          "name": "Mid Push",
+          "player": "Window"
+        },
+        {
+          "id": 4,
+          "side": "CT",
+          "position": "Mid",
+          "name": "Under Push",
+          "player": "Window"
+        },
+        {
+          "id": 5,
+          "side": "CT",
+          "position": "Mid",
+          "name": "Aggressive from Con",
+          "player": "Connector"
+        },
+        {
+          "id": 6,
+          "side": "CT",
+          "position": "Mid",
+          "name": "Con Aggression with Flash",
+          "player": "Connector"
+        },
+        {
+          "id": 7,
+          "side": "CT",
+          "position": "Mid",
+          "name": "Con Aggression with Smoke",
+          "player": "Connector"
+        },
+        {
+          "id": 8,
+          "side": "CT",
+          "position": "Mid",
+          "name": "AWP & Late Nade",
+          "player": "Window"
+        },
+        {
+          "id": 9,
+          "side": "CT",
+          "position": "Mid",
+          "name": "Short Aggression with Flash",
+          "player": "Short"
+        },
+        {
+          "id": 10,
+          "side": "CT",
+          "position": "B",
+          "name": "B Early Setup 1",
+          "player": null
+        },
+        {
+          "id": 11,
+          "side": "CT",
+          "position": "B",
+          "name": "B Early Setup 2",
+          "player": null
+        },
+        {
+          "id": 12,
+          "side": "T",
+          "position": "A",
+          "name": "Palace Push with Moly",
+          "player": null
+        },
+        {
+          "id": 13,
+          "side": "T",
+          "position": "A",
+          "name": "Lurk with Oneway Smoke",
+          "player": null
+        },
+        {
+          "id": 17,
+          "side": "T",
+          "position": "A",
+          "name": "Stairs Setup",
+          "player": null
+        },
+        {
+          "id": 14,
+          "side": "T",
+          "position": "Mid",
+          "name": "Fast Mid with Smoke & Flash",
+          "player": null
+        },
+        {
+          "id": 15,
+          "side": "T",
+          "position": "Mid",
+          "name": "Entry Short from Mid",
+          "player": null
+        },
+        {
+          "id": 16,
+          "side": "T",
+          "position": "Mid",
+          "name": "Push into Con",
+          "player": null
+        },
+        {
+          "id": 18,
+          "side": "T",
+          "position": "Mid",
+          "name": "Window Flash Setup",
+          "player": null
+        },
+        {
+          "id": 19,
+          "side": "T",
+          "position": "Mid",
+          "name": "Window Flash + HE Setup",
+          "player": null
+        },
+        {
+          "id": 20,
+          "side": "T",
+          "position": "B",
+          "name": "B Apps Setup",
+          "player": null
+        },
+        {
+          "id": 21,
+          "side": "T",
+          "position": "B",
+          "name": "RushB Apps",
+          "player": null
+        }
+      ],
+      "freeDuo": [
+        {
+          "id": 1,
+          "side": "T",
+          "position": "Mid",
+          "name": "Entry Con - Under + Flash Top Mid",
+          "video": "Retakes/mirage_t_flash_con_duo.mp4"
+        },
+        {
+          "id": 16,
+          "side": "T",
+          "position": "A",
+          "name": "Pit Run Boost",
+          "video": "Duo/mirage_a_t_gen_pit_run_boost.mp4"
+        }
+      ]
+    }
+  }
+}
