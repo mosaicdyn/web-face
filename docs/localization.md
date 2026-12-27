@@ -1,6 +1,6 @@
 # Website localization
 
-The website builds 111 static HTML pages: the 33 established English paths and 26 nonlegal counterparts in each additional language. Locale URLs determine language; there is no runtime translation API, device/IP redirect, stored preference requirement or English-body fallback beneath another language’s canonical URL.
+The website builds 111 historical pages from 33 English paths and 26 nonlegal counterparts in each additional language. Each editorial route adds four more pages. Locale URLs determine language; there is no runtime translation API, device/IP redirect, stored preference requirement or English-body fallback beneath another language’s canonical URL.
 
 | Locale / document language | Native name        | URL prefix | Formatting / Open Graph tag |
 | -------------------------- | ------------------ | ---------- | --------------------------- |
@@ -54,7 +54,7 @@ Each topic accessor owns a `Record<Locale, TopicContract>`; components and brows
 
 ## Routing and interaction
 
-`routing.ts` maps stable page identities to actual available URLs. Ordinary slugs stay unchanged; contact maps `/contact-us.html` to `<prefix>/contact/`, and download to `<prefix>/download/`. The same locale configuration supplies SSG parameters, selector destinations, canonical/alternate metadata and sitemap availability. Every complete language set has self-canonicals, reciprocal alternates and English x-default. Sitemap dates remain editorial; the current artifact has 120 entries (108 historical plus four languages for each of the three `/tactics/<map>/` pages in `src/data/editorial-routes.ts`).
+`routing.ts` maps stable page identities to actual available URLs. Ordinary slugs stay unchanged; contact maps `/contact-us.html` to `<prefix>/contact/`, and download to `<prefix>/download/`. The same locale configuration supplies SSG parameters, selector destinations, canonical/alternate metadata and sitemap availability. Every complete language set has self-canonicals, reciprocal alternates and English x-default. The sitemap uses editorial dates and includes 108 historical entries plus four languages per page in `src/data/editorial-routes.ts`.
 
 The compact native `details`/`summary` dropdown uses native full-language links, current-state indication and a globe/code/chevron trigger. It works without JavaScript. The DOM adapter separately owns idempotent link initialization and disclosure keyboard/focus/outside behavior; Escape restores trigger focus. `url-context.ts` recomposes links from their immutable native href, forwarding only current valid fragments, five allowlisted UTM fields and `stay=1`. Oversized/control-containing values and malformed fragments are discarded. Native download links already include `stay=1`; static links cannot forward arbitrary runtime URL context without scripts.
 

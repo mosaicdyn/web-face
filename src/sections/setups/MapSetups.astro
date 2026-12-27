@@ -1,0 +1,132 @@
+---
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { setupCopy } from '../../i18n/setups';
+import { getSetupMap, setups, setupSummary } from '../../data/setups';
+import { tactics } from '../../data/tactics';
+import { groupByPosition } from '../../lib/content/setups';
+import VideoDialog from '../../components/media/VideoDialog.astro';
+import ContentSection from '../content/ContentSection.astro';
+import SectionHeading from '../content/SectionHeading.astro';
+import TileGrid from '../content/TileGrid.astro';
+import LineupCard from '../lineups/LineupCard.astro';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = setupCopy(locale);
+const map = getSetupMap(slug);
+const sides = (['CT', 'T'] as const).map((side) => ({
+  side,
+  count: side === 'CT' ? map.ct : map.t,
+  groups: groupByPosition(map.solo, side).map((group) => ({
+    ...group,
+    title: copy.groupTitle(side, copy.positions[group.position]),
+    tiles: group.rows.map((row) => ({
+      kicker: [
+        copy.solo,
+        ...(row.player ? [copy.player(row.player)] : []),
+      ].join(' · '),
+      title: row.name,
+      text: setupSummary('solo', row.id, locale),
+    })),
+  })),
+}));
+const duoCards = map.freeDuo.map((row) => ({
+  title: row.name,
+  typeLabel: copy.sideLabel(row.side),
+  tags: [copy.positions[row.position]],
+  throws: [
+    {
+      label: copy.watch,
+      technique: setupSummary('duo', row.id, locale),
+      url: `${setups.cdn}${row.video}`,
+    },
+  ],
+}));
+---
+
+<ContentSection tight>
+  <div class="prose">
+    <p>{copy.intro(map.label, map.total, map.ct, map.t, map.freeDuo.length)}</p>
+  </div>
+  <nav class="lineup-nav" aria-label={copy.jump}>
+    {sides.flatMap((side) =>
+      side.groups.map((group) => (
+        <a href={`#${group.anchor}`}>
+          {group.title} <span>{group.rows.length}</span>
+        </a>
+      )),
+    )}
+    {duoCards.length > 0 && (
+      <a href="#duo">
+        {copy.duoJump} <span>{duoCards.length}</span>
+      </a>
+    )}
+  </nav>
+</ContentSection>
+
+{sides.map((side) => (
+  <ContentSection tight>
+    <SectionHeading
+      title={copy.sideTitle(map.label, side.side)}
+      lead={copy.sideLead(side.count, side.side)}
+    />
+    {side.groups.map((group) => (
+      <>
+        <h3 class="lineup-group__title" id={group.anchor}>
+          {group.title} <span>{group.rows.length}</span>
+        </h3>
+        <TileGrid items={group.tiles} columns={3} heading="h4" />
+      </>
+    ))}
+  </ContentSection>
+))}
+
+{duoCards.length > 0 && (
+  <ContentSection tight>
+    <SectionHeading
+      id="duo"
+      title={copy.duoTitle(map.label)}
+      lead={copy.duoLead}
+    />
+    <div class="lineup-grid">
+      {duoCards.map((card) => (
+        <LineupCard card={card} heading="h3" />
+      ))}
+    </div>
+  </ContentSection>
+)}
+
+<ContentSection tight>
+  <SectionHeading
+    title={copy.moreTitle(map.label)}
+    lead={copy.moreLead(map.label, map.total)}
+  />
+  <TileGrid
+    items={[
+      {
+        ...copy.lineups,
+        title: copy.lineups.title(map.label),
+        href: localizedPath(`/lineups/${slug}/`, locale),
+      },
+      ...(tactics.maps[slug]
+        ? [
+            {
+              ...copy.tactics,
+              title: copy.tactics.title(map.label),
+              href: localizedPath(`/tactics/${slug}/`, locale),
+            },
+          ]
+        : []),
+      {
+        ...copy.download,
+        text: copy.download.text(map.label),
+        href: localizedPath('/download/', locale),
+      },
+    ]}
+  />
+</ContentSection>
+{duoCards.length > 0 && <VideoDialog />}

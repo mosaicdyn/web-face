@@ -8,4 +8,4 @@ The original source is the app data table export, sheet **New Nades Schema**, ve
 
 The exported row order and duplicate rows are preserved intentionally for compatibility. `free` counts throws; presentation groups rows with the same start and landing spots within each side/type. `parseLineupSnapshot()` verifies counts, enums, the reviewed HTTPS CDN and safe MP4 filenames. Add a new map route deliberately in `MAP_ORDER` with content/route tests.
 
-Lineups stay free-only. Paid tactics follow a separate metadata-only contract described in `../tactics/README.md`.
+Lineups stay free-only. Paid tactics follow a separate metadata-only contract described in `../tactics/README.md`, and setups the one in `../setups/README.md`.

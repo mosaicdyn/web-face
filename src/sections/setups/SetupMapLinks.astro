@@ -1,0 +1,26 @@
+---
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { setupCopy } from '../../i18n/setups';
+import { SETUP_MAPS, getSetupMap } from '../../data/setups';
+import ContentSection from '../content/ContentSection.astro';
+import SectionHeading from '../content/SectionHeading.astro';
+import TileGrid from '../content/TileGrid.astro';
+
+const locale = localeFromPath(Astro.url.pathname);
+const copy = setupCopy(locale);
+const items = SETUP_MAPS.map((slug) => {
+  const map = getSetupMap(slug);
+  return {
+    title: copy.hubCard.title(map.label),
+    text: copy.hubCard.text(map.total, map.ct, map.t, map.freeDuo.length),
+    more: copy.hubCard.more,
+    href: localizedPath(`/setups/${slug}/`, locale),
+  };
+});
+---
+
+<ContentSection>
+  <SectionHeading title={copy.hubTitle} lead={copy.hubLead} />
+  <TileGrid items={items} columns={3} />
+</ContentSection>

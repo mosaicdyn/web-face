@@ -1,3 +1,4 @@
+import { editorialRoutes } from '../../src/data/editorial-routes';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { localeConfig } from '../../src/i18n/config';
@@ -23,7 +24,7 @@ for (const locale of ['uk', 'pt-BR'] as const) {
   const { prefix, name } = localeConfig[locale];
   const copy = messages(locale);
 
-  test(`${locale}: all 29 static pages have regional language, complete media and four reciprocal alternatives`, async ({
+  test(`${locale}: all static pages have regional language, complete media and four reciprocal alternatives`, async ({
     page,
   }) => {
     const bare = await page.request.get(prefix, { maxRedirects: 0 });
@@ -32,7 +33,7 @@ for (const locale of ['uk', 'pt-BR'] as const) {
     const paths = publishedPaths.filter((path) =>
       path.startsWith(`${prefix}/`),
     );
-    expect(paths).toHaveLength(29);
+    expect(paths).toHaveLength(26 + editorialRoutes.length);
     for (const path of paths) {
       const response = await page.goto(
         `${path}${path.endsWith('/download/') ? '?stay=1' : ''}`,

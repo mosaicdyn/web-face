@@ -2,6 +2,7 @@
 import { localeFromPath } from '../../i18n/config';
 import { localizedPath } from '../../i18n/routing';
 import { tacticCopy } from '../../i18n/tactics';
+import { setups } from '../../data/setups';
 import { getTacticMap, tacticSummary } from '../../data/tactics';
 import { sortByRound } from '../../lib/content/tactics';
 import ContentSection from '../content/ContentSection.astro';
@@ -71,7 +72,10 @@ const sides = (['T', 'CT'] as const).map((side) => {
       },
       {
         ...copy.setups,
-        href: localizedPath('/setups/', locale),
+        href: localizedPath(
+          setups.maps[slug] ? `/setups/${slug}/` : '/setups/',
+          locale,
+        ),
       },
       {
         ...copy.download,

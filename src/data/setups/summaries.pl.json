@@ -1,0 +1,29 @@
+{
+  "solo": {
+    "1": "Spowolnij szybkie wejście na A przez pit, pomóż flashem graczowi w window i szukaj pierwszego fraga ze stairs.",
+    "2": "Pojedynek w palace bez granatów na eco i force, najlepiej z najbliższego spawnu do A.",
+    "3": "Z dobrym spawnem do window walcz o mida od pierwszych sekund, zamiast oddawać go T za darmo.",
+    "4": "Zaskocz z underpassu gracza, który czeka na twój push, a potem wróć do connectora ze świeżym info o midzie.",
+    "5": "Walka o mida z dużą ilością granatów: wspierasz gracza w window i dajesz drużynie wczesną kontrolę.",
+    "6": "Najpierw sprawdź pit, a potem wychyl się agresywnie z connectora za flashem.",
+    "7": "Szybki smoke osłania niespodziewane wychylenie z connectora, a po fragu masz bezpieczną drogę powrotu.",
+    "8": "Na późny spawn, gdy w window jest już smoke: zrób w nim lukę i oddaj strzał z AWP.",
+    "9": "Szybkie wychylenie z shorta za własnym flashem na T, który trzyma mida zza boxów.",
+    "10": "Zatrzymaj wczesny push przez apps na B i ukarz graczy, którzy czekają za ogniem.",
+    "11": "Zwab T bliżej apps mołotowem, który wygląda na nieudany, i sprawdź, czy naprawdę idą na B.",
+    "12": "Niech CT myślą, że runda będzie wolna: ukryj kroki i wyskocz z palace po entry.",
+    "13": "Lurk w stronę A za one-way smokiem, który zajmuje obrońców, gdy drużyna gra gdzie indziej.",
+    "14": "Solowe przejęcie mida prawie w każdej rundzie: smoke na window i oślepiony connector, zanim go wyczyścisz.",
+    "15": "Odetnij mida smokami, zajmij shorta i otwórz drogę do splitu na B z kolegami w apps.",
+    "16": "Przejdź mida za swoimi granatami i szukaj entry w connectorze albo skręć na shorta.",
+    "17": "Do wejścia na A, w którym macie już przewagę: odetnij connector i zajmij stairs przed odbiciem.",
+    "18": "Wyjdź z underpassu i wskocz do window za własnym flashem, a potem graj dalej na A albo B.",
+    "19": "Ten sam skok do window na rundy, w których zasłania je już smoke.",
+    "20": "Grasz jako ostatni i wspierasz wejście na B z apps, żeby drużyna spokojnie weszła i podłożyła bombę.",
+    "21": "Szybki wyskok z apps za flashem po pierwszego fraga na B."
+  },
+  "duo": {
+    "1": "Gracz z top mida rzuca flasha w connector i oślepia tego, kto trzyma kąt, a gracz z underpassu bierze pojedynek.",
+    "16": "Dwóch graczy, jeden flash i runboost na picie: wychylcie się w tym samym momencie i wygrajcie pierwszy pojedynek na A."
+  }
+}
