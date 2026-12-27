@@ -12,7 +12,7 @@ const ways = (count: number) =>
 export const setupCopy: SetupCopy = {
   positions: { A: 'bombsite A', Mid: 'mid', B: 'bombsite B' },
   intro: (map, total, ct, t, duo) =>
-    `O RushB tem ${soloSetups(total)} de ${map}: ${ct} para o CT e ${t} para o lado TR. Cada cartão mostra para que serve o setup e, no CT, de qual posição ele é jogado. Mais abaixo há ${freeDuo(duo)} com vídeo. As granadas, a forma de lançar e o vídeo de cada setup solo estão no aplicativo.`,
+    `O RushB tem ${soloSetups(total)} de ${map}: ${ct} para o CT e ${t} para o lado TR. Cada cartão mostra para que serve o setup e, no CT, de qual posição ele é jogado.${duo > 0 ? ` Mais abaixo há ${freeDuo(duo)} com vídeo.` : ''} As granadas, a forma de lançar e o vídeo de cada setup solo estão no aplicativo.`,
   jump: 'Ir para uma posição',
   groupTitle: (side, position) => `Setups ${sideName(side)}: ${position}`,
   sideTitle: (map, side) => `${map} — setups de ${sideName(side)}`,
@@ -51,7 +51,7 @@ export const setupCopy: SetupCopy = {
   hubCard: {
     title: (map) => `Setups de ${map}`,
     text: (total, ct, t, duo) =>
-      `${soloSetups(total)}: ${ct} para CT e ${t} para TR. E mais ${freeDuo(duo)} com vídeo.`,
+      `${soloSetups(total)}: ${ct} para CT e ${t} para TR.${duo > 0 ? ` E mais ${freeDuo(duo)} com vídeo.` : ''}`,
     more: 'Abrir',
   },
 };

@@ -3,7 +3,7 @@ import type { SetupCopy } from '../../contracts';
 export const setupCopy: SetupCopy = {
   positions: { A: 'A site', Mid: 'Mid', B: 'B site' },
   intro: (map, total, ct, t, duo) =>
-    `RushB has ${total} solo ${map} setups: ${ct} for CT and ${t} for the T side. Each card tells you what the setup is for and, on CT, which position it is played from. Below them are ${duo} free duo setups with video. Grenades, throw details and video for every solo setup are in the app.`,
+    `RushB has ${total} solo ${map} setups: ${ct} for CT and ${t} for the T side. Each card tells you what the setup is for and, on CT, which position it is played from.${duo > 0 ? ` Below them are ${duo} free duo setups with video.` : ''} Grenades, throw details and video for every solo setup are in the app.`,
   jump: 'Jump to a position',
   groupTitle: (side, position) => `${side} setups: ${position}`,
   sideTitle: (map, side) => `${map} ${side} setups`,
@@ -43,7 +43,7 @@ export const setupCopy: SetupCopy = {
   hubCard: {
     title: (map) => `${map} setups`,
     text: (total, ct, t, duo) =>
-      `${total} solo setups: ${ct} for CT and ${t} for T. Plus ${duo} free duo setups with video.`,
+      `${total} solo setups: ${ct} for CT and ${t} for T.${duo > 0 ? ` Plus ${duo} free duo setups with video.` : ''}`,
     more: 'Open',
   },
 };

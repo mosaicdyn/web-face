@@ -19,7 +19,7 @@
     "src/data/pages/features.ts": "dc1d37714596165a9e3b92d9b652fbb4c7496eb63910a73685169cf3322aca0e",
     "src/data/pages/guides.ts": "ec99f7cbbe4736cb677e0f1c8aa04600cdc44b4ad9605c64d609cba5d766d18f",
     "src/data/pages/maps.ts": "535a2de21b47c22635c8b63f7c4bd34f3f10c70cee3326ed14833b16ee520ea4",
-    "src/data/pages/setup-maps.ts": "658050e9b1995389cc47cc1286db46df2df2e98df9615b0297e9e90a01c7779c",
+    "src/data/pages/setup-maps.ts": "00d1eb0d9971369c225c3be7a0290c16220054283d674a13991bc33665a2c055",
     "src/data/pages/tactic-maps.ts": "e3ba207a8fdf627b76195ae5622f30928d0490db9ed35d7156f204e774e5dfc4",
     "src/data/pages/tools.ts": "659e0e037cab3d30a77ed8e07f5e2c23a834a1308e29a0a8d00a6cfe6d47587b",
     "src/data/pages/updates.ts": "b9b6585b72596c5d3ffe318ec5cb938cf7ef2325cc2a5833e348dc118b4e0ab8",
@@ -29,7 +29,7 @@
     "src/i18n/locales/en/media.ts": "074a07169ce1ee685b6ee0a5aedf3458ce589305649941d4fc81506615c14295",
     "src/i18n/locales/en/messages.ts": "e95418aebd890580625d64c6814de85498ef3b9e6557129dd211023afe945c71",
     "src/i18n/locales/en/sections.ts": "989e710d666e7aef8672c44624cf2c7997fd71aaed7616d84ab0699e4d341991",
-    "src/i18n/locales/en/setups.ts": "45c696c5e1091dd3dc20a4a9d35ab68d3b2213573309eb519b3fe038691593fc",
+    "src/i18n/locales/en/setups.ts": "5f5a059cee54c9bd972896ca148d70d6ea34cfeb203e770bd12e2738c4b41c54",
     "src/i18n/locales/en/tactics.ts": "aaef01cc57f9a5140168010dbaf1613830f7f0259cc21c896e3c28fdf3b129a5",
     "src/i18n/locales/en/views.ts": "dbff93b7b0405308a0a16d8f02ba3ccd3ab5d811c8fd099b88008606f221d166",
     "src/i18n/locales/en/vocabulary.ts": "a0b7dbe903b070c744e6ba4bd56200e0925ef19fea98dd92f07d0218c5c4b46c"

@@ -4,7 +4,7 @@ import { assertCount, assertRecord, assertText } from './validation';
 export const POSITION_ORDER = ['A', 'Mid', 'B'] as const;
 export type SetupPosition = (typeof POSITION_ORDER)[number];
 
-/** Public facts of a paid solo setup. App text, utility, video and file names never enter the website. */
+/** Public facts for any solo setup. App text, utility, video and file names stay in the app. */
 export interface SoloSetup {
   id: number;
   side: Side;

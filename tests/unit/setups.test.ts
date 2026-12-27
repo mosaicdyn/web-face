@@ -6,7 +6,12 @@ import {
   parseSetupSummaries,
 } from '../../src/lib/content/setups';
 import { SETUP_MAPS, getSetupMap, setupSummary } from '../../src/data/setups';
+import { setupMapPage } from '../../src/data/pages/setup-maps';
 import { locales } from '../../src/i18n/config';
+import { setupCopy } from '../../src/i18n/setups';
+import { translateSetupMap as pl } from '../../src/i18n/locales/pl/pages/setup-maps';
+import { translateSetupMap as uk } from '../../src/i18n/locales/uk/pages/setup-maps';
+import { translateSetupMap as ptBR } from '../../src/i18n/locales/pt-BR/pages/setup-maps';
 
 const solo = {
   id: 1,
@@ -66,11 +71,48 @@ test('setup summaries cover exactly the listed setups as short plain text', () =
   );
 });
 
-test('published setups have counts, positions and a summary in every language', () => {
-  assert.deepEqual(SETUP_MAPS, ['mirage']);
+test('only reviewed free duo videos are published across all maps', () => {
+  const published = SETUP_MAPS.flatMap((map) =>
+    getSetupMap(map).freeDuo.map(({ id, video }) => ({ map, id, video })),
+  ).sort((a, b) => a.id - b.id);
+  assert.deepEqual(published, [
+    { map: 'mirage', id: 1, video: 'Retakes/mirage_t_flash_con_duo.mp4' },
+    { map: 'mirage', id: 16, video: 'Duo/mirage_a_t_gen_pit_run_boost.mp4' },
+  ]);
+});
+
+test('only maps with videos advertise duo setups in every locale', () => {
+  const translate = { pl, uk, 'pt-BR': ptBR };
+  const mirage = getSetupMap('mirage');
+  for (const freeDuo of [[], mirage.freeDuo]) {
+    const map = { ...mirage, freeDuo };
+    const source = setupMapPage(map);
+    const { label, total, ct, t } = map;
+    for (const locale of locales) {
+      const page = locale === 'en' ? source : translate[locale](source, map);
+      const copy = setupCopy(locale);
+      const fields = {
+        description: page.description,
+        lead: page.lead,
+        access: page.faq![2]![1],
+        intro: copy.intro(label, total, ct, t, freeDuo.length),
+        hub: copy.hubCard.text(total, ct, t, freeDuo.length),
+      };
+      for (const [field, text] of Object.entries(fields)) {
+        assert.equal(
+          /duo|dupla|парн/iu.test(text),
+          freeDuo.length > 0,
+          `${locale} ${field}`,
+        );
+        assert.doesNotMatch(text, /\b0\b/);
+      }
+    }
+  }
+});
+
+test('Mirage retains its solo setup counts and positions', () => {
   const mirage = getSetupMap('mirage');
   assert.deepEqual([mirage.total, mirage.ct, mirage.t], [21, 11, 10]);
-  assert.equal(mirage.freeDuo.length, 2);
   const sizes = (side: 'T' | 'CT') =>
     groupByPosition(mirage.solo, side).map((group) => [
       group.anchor,
@@ -86,10 +128,16 @@ test('published setups have counts, positions and a summary in every language', 
     ['t-mid', 5],
     ['t-b', 2],
   ]);
-  for (const locale of locales) {
-    for (const row of mirage.solo)
-      assert.ok(setupSummary('solo', row.id, locale).trim());
-    for (const row of mirage.freeDuo)
-      assert.ok(setupSummary('duo', row.id, locale).trim());
+});
+
+test('all published setups have a summary in every language', () => {
+  for (const slug of SETUP_MAPS) {
+    const map = getSetupMap(slug);
+    for (const locale of locales) {
+      for (const row of map.solo)
+        assert.ok(setupSummary('solo', row.id, locale).trim());
+      for (const row of map.freeDuo)
+        assert.ok(setupSummary('duo', row.id, locale).trim());
+    }
   }
 });

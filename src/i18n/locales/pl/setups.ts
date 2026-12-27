@@ -11,7 +11,7 @@ const ways = (count: number) =>
 export const setupCopy: SetupCopy = {
   positions: { A: 'bombsite A', Mid: 'mid', B: 'bombsite B' },
   intro: (map, total, ct, t, duo) =>
-    `RushB ma ${setups(total, 'solo')} na ${map}: ${ct} dla CT i ${t} dla strony T. Na każdej karcie zobaczysz, po co jest dane ustawienie, a po stronie CT także z której pozycji się je gra. Niżej znajdziesz ${freeDuo(duo)} z filmem. Granaty, sposób rzutu i film do każdego ustawienia solo są w aplikacji.`,
+    `RushB ma ${setups(total, 'solo')} na ${map}: ${ct} dla CT i ${t} dla strony T. Na każdej karcie zobaczysz, po co jest dane ustawienie, a po stronie CT także z której pozycji się je gra.${duo > 0 ? ` Niżej znajdziesz ${freeDuo(duo)} z filmem.` : ''} Granaty, sposób rzutu i film do każdego ustawienia solo są w aplikacji.`,
   jump: 'Przejdź do pozycji',
   groupTitle: (side, position) => `Ustawienia ${side}: ${position}`,
   sideTitle: (map, side) => `${map}: ustawienia ${side}`,
@@ -51,7 +51,7 @@ export const setupCopy: SetupCopy = {
   hubCard: {
     title: (map) => `Ustawienia na ${map}`,
     text: (total, ct, t, duo) =>
-      `${setups(total, 'solo')}: ${ct} dla CT i ${t} dla T. Do tego ${freeDuo(duo)} z filmem.`,
+      `${setups(total, 'solo')}: ${ct} dla CT i ${t} dla T.${duo > 0 ? ` Do tego ${freeDuo(duo)} z filmem.` : ''}`,
     more: 'Otwórz',
   },
 };

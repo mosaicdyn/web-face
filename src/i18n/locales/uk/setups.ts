@@ -11,7 +11,7 @@ const ways = (count: number) =>
 export const setupCopy: SetupCopy = {
   positions: { A: 'точка A', Mid: 'мід', B: 'точка B' },
   intro: (map, total, ct, t, duo) =>
-    `У RushB ${soloSetups(total)} на ${map}: ${ct} для CT і ${t} для сторони T. На кожній картці — навіщо цей сетап, а для CT ще й з якої позиції його грати. Нижче — ${freeDuo(duo)} з відео. Гранати, техніка кидка й відео до кожного одиночного сетапу — у застосунку.`,
+    `У RushB ${soloSetups(total)} на ${map}: ${ct} для CT і ${t} для сторони T. На кожній картці — навіщо цей сетап, а для CT ще й з якої позиції його грати.${duo > 0 ? ` Нижче — ${freeDuo(duo)} з відео.` : ''} Гранати, техніка кидка й відео до кожного одиночного сетапу — у застосунку.`,
   jump: 'Перейти до позиції',
   groupTitle: (side, position) => `Сетапи ${side}: ${position}`,
   sideTitle: (map, side) => `${map}: сетапи за ${side}`,
@@ -51,7 +51,7 @@ export const setupCopy: SetupCopy = {
   hubCard: {
     title: (map) => `Сетапи на ${map}`,
     text: (total, ct, t, duo) =>
-      `${soloSetups(total)}: ${ct} для CT і ${t} для T. І ще ${freeDuo(duo)} з відео.`,
+      `${soloSetups(total)}: ${ct} для CT і ${t} для T.${duo > 0 ? ` І ще ${freeDuo(duo)} з відео.` : ''}`,
     more: 'Відкрити',
   },
 };
