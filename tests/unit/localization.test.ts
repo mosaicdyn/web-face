@@ -1,3 +1,4 @@
+import { editorialRoutes } from '../../src/data/editorial-routes';
 import { assertSourceDigest } from '../../src/i18n/build/source-review';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,8 +33,9 @@ test('locale routing preserves exact historical URLs and explicit counterparts',
   assert.equal(localeFromPath('/player/'), 'en');
   assert.equal(parseLocale('pl-PL'), 'pl');
   assert.equal(parseLocale('unknown'), 'en');
-  assert.equal(new Set(publishedPaths).size, 119);
-  assert.equal(publishedPaths.length, 119);
+  const expected = 111 + 4 * editorialRoutes.length;
+  assert.equal(new Set(publishedPaths).size, expected);
+  assert.equal(publishedPaths.length, expected);
   assert.equal(
     localizedPath('/tactics/mirage/', 'pt-BR'),
     '/pt-br/tactics/mirage/',

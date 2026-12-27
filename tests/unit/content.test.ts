@@ -1,3 +1,4 @@
+import { editorialRoutes } from '../../src/data/editorial-routes';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import lineupSource from '../../src/data/lineups/lineups-free.json';
@@ -19,7 +20,7 @@ import {
 import { assertIsoDate, validatePages } from '../../src/lib/content/validation';
 
 test('the migrated registry contains every generated route once', () => {
-  assert.equal(pages.length, 25);
+  assert.equal(pages.length, 23 + editorialRoutes.length);
   assert.equal(new Set(pages.map((page) => page.slug)).size, pages.length);
   assert.doesNotThrow(() => validatePages(pages));
   assert.throws(() => validatePages([pages[0]!, pages[0]!]), /duplicate route/);
