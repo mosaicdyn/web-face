@@ -6,10 +6,12 @@ import { pages } from '../../src/data/pages';
 import { MAP_ORDER, lineups } from '../../src/data/lineups';
 import { updates } from '../../src/data/updates';
 import {
+  GRENADE_ORDER,
   groupLineupCards,
   mapGroups,
   parseLineupSnapshot,
   popularLandingSpots,
+  typeMapLinks,
 } from '../../src/lib/content/lineups';
 import {
   groupUpdates,
@@ -72,6 +74,32 @@ test('all free lineup rows are preserved while paid totals remain counts', () =>
       map.free,
     );
   }
+});
+
+test('grenade type pages link every map that has the type, with its full free count', () => {
+  const byType = GRENADE_ORDER.map((type) => ({
+    type,
+    links: typeMapLinks(lineups.maps, type),
+  }));
+  const total = (links: { count: number }[]) =>
+    links.reduce((sum, link) => sum + link.count, 0);
+  assert.equal(
+    byType.reduce((sum, { links }) => sum + total(links), 0),
+    401,
+  );
+  assert.equal(total(byType.find(({ type }) => type === 'smoke')!.links), 137);
+  for (const { type, links } of byType)
+    for (const [slug, map] of Object.entries(lineups.maps)) {
+      const count = map.lineups.filter((row) => row.type === type).length;
+      const link = links.find((item) => item.slug === slug);
+      assert.equal(link?.count ?? 0, count, `${slug} ${type}`);
+      if (!link) continue;
+      const anchors = mapGroups(map)
+        .flatMap((side) => side.groups)
+        .map((group) => group.anchor);
+      assert.ok(anchors.includes(link.anchor), `${slug} ${link.anchor}`);
+      assert.ok(link.anchor.endsWith(`-${type}`));
+    }
 });
 
 test('lineup snapshot rejects mismatched counts, unknown enums and unreviewed maps', () => {
