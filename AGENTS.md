@@ -9,3 +9,7 @@ Astro SSG + TypeScript for the public domain, contact details and store/legal pa
 - Keep browser modules independent and progressive: content and navigation remain usable without JavaScript, animations honor reduced motion. Reuse components/tokens and keep pure domain logic out of DOM code.
 - Check unknown hosting assumptions before treating them as facts. Validation CI does not deploy; verify the remote publishing source before release.
 - Publishing, domain/DNS, external service changes, commits and pushes require explicit authorization.
+
+## Scheduled SEO publishing
+
+The owner authorizes the scheduled Claude SEO worker to commit and push its dated SEO topic branch and open a PR under [SEO publication](docs/seo-publication.md). Read that procedure before starting. Only the trusted GitHub workflow may automatically merge and publish eligible PRs. Keep routine work silent in Telegram. Request a decision only for material risks or persistent release blockers. Never bypass a hold, a failed check or the normal review process for other changes.

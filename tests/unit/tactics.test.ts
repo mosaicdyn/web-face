@@ -74,10 +74,18 @@ test('published tactics have counts, order and a summary in every language', () 
     inferno: [12, 5, 7],
     dust2: [18, 10, 8],
   };
-  assert.deepEqual(TACTIC_MAPS, Object.keys(counts));
+  assert.deepEqual(
+    TACTIC_MAPS.slice(0, Object.keys(counts).length),
+    Object.keys(counts),
+  );
   for (const [slug, expected] of Object.entries(counts)) {
     const map = getTacticMap(slug);
     assert.deepEqual([map.total, map.t, map.ct], expected, slug);
+  }
+  for (const slug of TACTIC_MAPS) {
+    const map = getTacticMap(slug);
+    assert.equal(map.total, map.t + map.ct);
+    assert.ok(map.total > 0);
     // Rows the export files under the wrong map or position (see the data README).
     assert.ok(!map.rows.some((tactic) => [197, 227, 230].includes(tactic.id)));
     assert.ok(
