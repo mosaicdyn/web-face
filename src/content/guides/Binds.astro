@@ -107,6 +107,20 @@ import JumpThrowNote from '../../sections/content/JumpThrowNote.astro';
         point are what take time, not the throw itself.
       </li>
     </ul>
+    <h2>Rethrow bind: repeat your last grenade</h2>
+    <p>
+      Throw a grenade once, then press one key to send the same throw again:
+    </p>
+    <CodeBlock text={'sv_cheats 1\nbind n "sv_rethrow_last_grenade"'} />
+    <p>
+      Here the key is <code>N</code>; pick any free one. The bind needs{' '}
+      <code>sv_cheats 1</code>, so it works only on your own server or in an
+      offline match. More on it:{' '}
+      <a href="/guides/cs2-practice-commands/#rethrow">
+        how to rethrow the last grenade
+      </a>
+      .
+    </p>
     <h2>Practice commands for nades</h2>
     <p>
       Infinite grenades, the grenade camera, rethrow and clearing smokes are

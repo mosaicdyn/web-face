@@ -3,12 +3,54 @@
     "path": "/guides/cs2-practice-commands/",
     "title": "CS2 Practice Commands: Grenade Camera & Rethrow | RushB",
     "description": "CS2 practice commands for nades: turn on the grenade camera, rethrow your last grenade, get infinite nades, clear smokes. Copy-paste config and binds.",
-    "lastmod": "2026-12-22"
+    "lastmod": "2026-12-27"
   },
   {
     "path": "/guides/faceit-level-10/",
     "title": "FACEIT Level 10 in CS2: Elo You Need & Season 10 | RushB",
     "description": "FACEIT Level 10 starts at 2,001 Elo. See how many matches it takes at your win rate, how Season 10 placements work and which habits win more rounds.",
     "lastmod": "2026-12-22"
+  },
+  {
+    "path": "/lineups/",
+    "title": "CS2 Nades: Smoke, Flash, HE & Molotov Lineups | RushB",
+    "description": "2000+ CS2 nades in one app: smoke, flash, HE and molotov lineups for every competitive map, with position, aim point, throw type and video.",
+    "lastmod": "2026-12-24"
+  },
+  {
+    "path": "/lineups/smokes/",
+    "title": "CS2 Smoke Lineups for Every Map | RushB",
+    "description": "Learn CS2 smoke lineups: execute smokes, one-ways, instant and retake smokes for every competitive map, with position, aim point and video guide.",
+    "lastmod": "2026-12-27"
+  },
+  {
+    "path": "/lineups/flashes/",
+    "title": "CS2 Flash Lineups & Pop Flashes | RushB",
+    "description": "CS2 flash lineups for every competitive map: pop flashes, self flashes, team flashes and retake flashes, with position, aim point and video guide.",
+    "lastmod": "2026-12-27"
+  },
+  {
+    "path": "/lineups/he-grenades/",
+    "title": "CS2 HE Grenade Lineups | RushB",
+    "description": "CS2 HE grenade lineups: stack damage on defender positions, finish low players and stop rushes. Position, aim point and video for every throw.",
+    "lastmod": "2026-12-27"
+  },
+  {
+    "path": "/lineups/molotovs/",
+    "title": "CS2 Molotov & Incendiary Lineups | RushB",
+    "description": "CS2 molotov and incendiary lineups: clear corners, stop pushes and deny the defuse with post-plant molotovs. Position, aim point and video for each throw.",
+    "lastmod": "2026-12-27"
+  },
+  {
+    "path": "/tactics/",
+    "title": "CS2 Tactics & Executes for Every Map | RushB",
+    "description": "100+ CS2 tactics in one app: site takes, fakes, executes and retakes for buy, pistol, eco and force rounds, with roles and video breakdowns for each map.",
+    "lastmod": "2026-12-27"
+  },
+  {
+    "path": "/setups/",
+    "title": "CS2 Solo & Duo Setups: Anchors and Crossfires | RushB",
+    "description": "200+ CS2 setups for solo players, duos and trios: anchor positions, crossfires and coordinated utility for FACEIT and Premier on every competitive map.",
+    "lastmod": "2026-12-27"
   }
 ]
