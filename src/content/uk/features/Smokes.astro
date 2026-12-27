@@ -2,6 +2,7 @@
 import ContentSection from '../../../sections/content/ContentSection.astro';
 import SectionHeading from '../../../sections/content/SectionHeading.astro';
 import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import TypeMapLinks from '../../../sections/lineups/TypeMapLinks.astro';
 import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
 ---
 
@@ -62,6 +63,7 @@ import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
     </p>
   </div>
 </ContentSection>
+<TypeMapLinks type="smoke" />
 <ContentSection tight>
   <SectionHeading title={'Інші типи гранат'} left={true} />
   <GrenadeTypes exclude={'smokes'} />
