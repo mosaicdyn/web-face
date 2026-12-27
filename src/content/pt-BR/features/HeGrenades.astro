@@ -2,6 +2,7 @@
 import ContentSection from '../../../sections/content/ContentSection.astro';
 import SectionHeading from '../../../sections/content/SectionHeading.astro';
 import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
+import TypeMapLinks from '../../../sections/lineups/TypeMapLinks.astro';
 ---
 
 <ContentSection>
@@ -54,6 +55,7 @@ import GrenadeTypes from '../../../sections/lineups/GrenadeTypes.astro';
     </p>
   </div>
 </ContentSection>
+<TypeMapLinks type="he" />
 <ContentSection tight>
   <SectionHeading title={'Outros tipos de granada'} left={true} />
   <GrenadeTypes exclude={'he-grenades'} />

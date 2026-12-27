@@ -1,6 +1,13 @@
 import type { LineupCopy } from '../../contracts';
 import { throwsCount } from '../../vocabulary';
 
+const typeNames = {
+  smoke: 'smokes',
+  flash: 'flashes',
+  molotov: 'molotovs',
+  he: 'granadas HE',
+};
+
 export const lineupCopy: LineupCopy = {
   sideNames: { T: 'TR', CT: 'CT' },
   cardTitle: (to, from, grenade) =>
@@ -14,6 +21,16 @@ export const lineupCopy: LineupCopy = {
   sideLead: (count, side) =>
     `Lançamentos gratuitos do lado ${side === 'T' ? 'TR' : 'CT'}: ${count}. Selecione “Ver lançamento” para assistir à execução completa.`,
   groupTitle: (side, plural) => `${side === 'T' ? 'TR' : 'CT'} — ${plural}`,
+  typeMaps: {
+    titles: {
+      smoke: 'Smokes por mapa',
+      flash: 'Flashes por mapa',
+      molotov: 'Molotovs por mapa',
+      he: 'Granadas HE por mapa',
+    },
+    lead: 'Lançamentos gratuitos com vídeo. Escolha um mapa e veja onde se posicionar e onde a granada cai.',
+    link: (map, type) => `${map}: ${typeNames[type]}`,
+  },
   moreTitle: (map) => `Mais lineups de ${map} no RushB`,
   moreLead: (map, total, extra) =>
     `O aplicativo reúne a coleção completa de ${map} (${throwsCount(total, 'pt-BR')}), incluindo ${extra} que não estão nesta página. Você também encontra combos de granadas para uma jogada e filtros de one-ways, smokes instantâneas e retomadas.`,

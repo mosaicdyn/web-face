@@ -253,6 +253,7 @@ for (const locale of ['uk', 'pt-BR'] as const) {
       await page.setViewportSize(viewport);
       for (const slug of [
         'lineups/mirage/',
+        'lineups/he-grenades/',
         'tools/faceit-elo-calculator/',
         'contact/',
         'guides/cs2-practice-commands/',

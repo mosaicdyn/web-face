@@ -39,6 +39,11 @@ export interface LineupCopy {
   sideTitle(map: string, side: Side): string;
   sideLead(count: number, side: Side, name: string): string;
   groupTitle(side: Side, plural: string): string;
+  typeMaps: {
+    titles: Record<GrenadeType, string>;
+    lead: string;
+    link(map: string, type: GrenadeType): string;
+  };
   moreTitle(map: string, extra: number): string;
   moreLead(map: string, total: number, extra: number): string;
   practice: { title: string; text: string; more: string };
@@ -75,6 +80,13 @@ type TileCopy = { title: string; text: string; more: string; kicker?: string };
 export interface SectionsCopy {
   grenades: { slug: string; kicker: string; title: string; text: string }[];
   open: string;
+  landingSpots: {
+    title: string;
+    lead: string;
+    map: string;
+    sides: Record<Side, string>;
+    link(map: string): string;
+  };
   updates: {
     intro: string;
     jump: string;
