@@ -28,6 +28,13 @@ export const sectionCopy: SectionsCopy = {
       text: 'Clear close corners, stop pushes and delay a defuse with molotovs and incendiaries thrown from safe spots.',
     },
   ],
+  landingSpots: {
+    title: 'CS2 grenade spots by map',
+    lead: 'The callouts each side throws at most in our free lineups, starting with the most common. Open a map to see where to stand for each throw.',
+    map: 'Map',
+    sides: { T: 'T side', CT: 'CT side' },
+    link: (map) => `${map} lineups`,
+  },
   updates: {
     intro:
       'Valve ships a Counter-Strike 2 update every week or two. Below are the last 50, newest first, in plain words: what changed, and for the updates that touch maps, grenades or gameplay, what it means for your game. Each one links to Valve’s official notes on Steam.',

@@ -1,0 +1,48 @@
+---
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { sectionCopy } from '../../i18n/sections';
+import { getMap, type MapSlug } from '../../data/lineups';
+import { popularLandingSpots, type Side } from '../../lib/content/lineups';
+
+interface Props {
+  maps: readonly MapSlug[];
+}
+const { maps } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const copy = sectionCopy(locale).landingSpots;
+const spots = (slug: MapSlug, side: Side) => {
+  const map = getMap(slug);
+  return popularLandingSpots({
+    ...map,
+    lineups: map.lineups.filter((row) => row.side === side),
+  }).join(', ');
+};
+---
+
+<div class="prose prose-spaced">
+  <h3 id="grenade-spots">{copy.title}</h3>
+  <p>{copy.lead}</p>
+  <table class="cmd-table">
+    <thead>
+      <tr>
+        <th scope="col">{copy.map}</th>
+        <th scope="col">{copy.sides.T}</th>
+        <th scope="col">{copy.sides.CT}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {maps.map((slug) => (
+        <tr>
+          <td>
+            <a href={localizedPath(`/lineups/${slug}/`, locale)}>
+              {copy.link(getMap(slug).label)}
+            </a>
+          </td>
+          <td>{spots(slug, 'T')}</td>
+          <td>{spots(slug, 'CT')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
