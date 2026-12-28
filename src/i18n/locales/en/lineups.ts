@@ -8,6 +8,8 @@ export const lineupCopy: LineupCopy = {
   watch: (index) => (index ? `Watch throw ${index}` : 'Watch the throw'),
   intro: (map, free, t, ct, destinations) =>
     `These are the free ${map} lineups from RushB: ${free} throws with video — ${t} for the T side and ${ct} for CT. Most of them land on ${destinations}. Every card shows where to stand, where the nade lands and how to throw it.`,
+  smokeIntro: (map, total, t, ct, tSpots, ctSpots) =>
+    `${map} smoke lineups on this page: ${total}, with ${t} for the T side and ${ct} for CT. T side smokes cover spots such as ${tSpots}; CT smokes cover spots such as ${ctSpots}.`,
   jump: 'Jump to a group',
   sideTitle: (map, side) => `${map} ${side} side lineups`,
   sideLead: (count, _side, name) =>

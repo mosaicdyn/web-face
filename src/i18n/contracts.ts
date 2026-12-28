@@ -36,6 +36,14 @@ export interface LineupCopy {
     ct: number,
     destinations: string,
   ): string;
+  smokeIntro(
+    map: string,
+    total: number,
+    t: number,
+    ct: number,
+    tSpots: string,
+    ctSpots: string,
+  ): string;
   jump: string;
   sideTitle(map: string, side: Side): string;
   sideLead(count: number, side: Side, name: string): string;
