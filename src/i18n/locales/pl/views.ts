@@ -10,6 +10,9 @@ export const viewCopy: ViewCopy = {
       'Rzuty granatów, taktyki, ustawienia solo i w duecie, bindy oraz trener AI do CS2 — w jednej aplikacji.',
     appDescription:
       'Aplikacja do CS2: rzuty granatów, taktyki, ustawienia solo i w duecie, bindy, polecenia konsoli oraz trener AI.',
+    mapsTitle: 'Taktyki i ustawienia według map',
+    mapsLead:
+      'Wybierz mapę i zobacz taktyki według strony i rodzaju rundy albo ustawienia solo według pozycji.',
   },
   contact: {
     title: 'Kontakt',

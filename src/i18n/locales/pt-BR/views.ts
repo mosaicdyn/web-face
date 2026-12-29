@@ -10,6 +10,9 @@ export const viewCopy: ViewCopy = {
       'Lineups, táticas, setups solo e em dupla, binds e Coach IA de CS2 em um aplicativo.',
     appDescription:
       'Aplicativo de CS2 com lineups de granadas, táticas, setups solo e em dupla, binds, comandos de console e Coach IA.',
+    mapsTitle: 'Táticas e setups por mapa',
+    mapsLead:
+      'Escolha um mapa e veja as táticas por lado e tipo de round ou os setups solo por posição.',
   },
   contact: {
     title: 'Contato',
