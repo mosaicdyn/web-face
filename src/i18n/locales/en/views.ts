@@ -8,6 +8,9 @@ export const viewCopy = {
       'Grenade lineups, tactics, solo and duo setups, binds and an AI coach for CS2 — in one app.',
     appDescription:
       'CS2 companion app with grenade lineups, tactics, solo and duo setups, binds, console commands and an AI coach.',
+    mapsTitle: 'Tactics and setups by map',
+    mapsLead:
+      'Open a map to see its tactics by side and round type, or solo setups by position.',
   },
   contact: {
     title: 'Contact Us',
