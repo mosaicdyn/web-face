@@ -504,6 +504,29 @@ test('every localized homepage links to each tactics and setups map page', async
   }
 });
 
+test('map lineup pages link to the tactics and setups pages of the same map only', async ({
+  page,
+}) => {
+  const related =
+    'main a.tile[href*="/tactics/"], main a.tile[href*="/setups/"]';
+  for (const prefix of ['', '/pl', '/uk', '/pt-br'])
+    for (const slug of ['mirage', 'inferno', 'dust2', 'nuke']) {
+      await page.goto(`${prefix}/lineups/${slug}/`, {
+        waitUntil: 'domcontentloaded',
+      });
+      const expected = editorialRoutes
+        .filter((route) => route.endsWith(`/${slug}/`))
+        .map((route) => `${prefix}${route}`);
+      expect(
+        await page
+          .locator(related)
+          .evaluateAll((links) =>
+            links.map((link) => link.getAttribute('href')),
+          ),
+      ).toEqual(expected);
+    }
+});
+
 test('the download stay override and no-JavaScript landing retain both store choices', async ({
   browser,
   baseURL,
