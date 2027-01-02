@@ -5,6 +5,7 @@ import {
   type Page,
   type Route,
 } from '@playwright/test';
+import { editorialRoutes } from '../../src/data/editorial-routes';
 
 const FORM_ENDPOINT = 'https://formspree.io/f/mjkvkvlk';
 const defaultBaseURL = 'http://127.0.0.1:4322';
@@ -488,6 +489,18 @@ test('all localized homepage download buttons use the website campaigns', async 
         androidDownload,
       );
     }
+  }
+});
+
+test('every localized homepage links to each tactics and setups map page', async ({
+  page,
+}) => {
+  for (const prefix of ['', '/pl', '/uk', '/pt-br']) {
+    await page.goto(`${prefix}/`);
+    for (const route of editorialRoutes)
+      await expect(
+        page.locator(`main a.tile[href="${prefix}${route}"]`),
+      ).toHaveCount(1);
   }
 });
 
