@@ -103,6 +103,68 @@ const copies: Record<string, PageCopy> = {
       ],
     ],
   },
+  'guides/cs2-training-plan/': {
+    title: 'Plan treningowy CS2 na 7 dni: jak być lepszym | RushB',
+    description:
+      'Plan treningowy CS2 na tydzień, 30–40 minut dziennie: granaty, taktyki, aim i analiza dema. Jest wersja na 20 minut i rady na Twój słaby punkt.',
+    crumb: 'Plan treningowy',
+    crumbs: [['Poradniki', 'guides/']],
+    h1: '<span class="accent">Plan treningowy CS2</span> na tydzień',
+    lead: 'Jak być lepszym w CS2, nie klepiąc samego aima przez cały wieczór? Ten plan treningowy CS2 dzieli tydzień na granaty, taktyki, aim i Twoje własne błędy, a potem zmienia się razem z Twoim słabym punktem.',
+    faq: [
+      [
+        'Ile trenować CS2 dziennie?',
+        '<p>Proponujemy 30–40 minut przed meczami, sześć dni w tygodniu. Jeśli masz tylko 20, skorzystaj z krótszej wersji: mały, ale regularny trening da Ci więcej niż trzy godziny raz w tygodniu.</p>',
+      ],
+      [
+        'Co jest ważniejsze: aim czy granaty?',
+        '<p>Potrzebujesz obu, ale zacznij od tego, przez co tracisz więcej rund. Przegrywasz równe pojedynki? Dodaj aima. Giniesz z granatami w ręku albo wbiegasz na bombsite bez dymów? Dodaj <a href="/pl/lineups/">rzuty granatów</a>.</p>',
+      ],
+      [
+        'Od czego ma zacząć początkujący?',
+        '<p>Od jednej mapy. Naucz się na niej trzech granatów, rozgrzewaj się 10 minut przed grą, a taktyki zostaw na drugi tydzień. Kolejną mapę dołóż dopiero wtedy, gdy na pierwszej wiesz, dokąd iść.</p>',
+      ],
+      [
+        'Czy można trenować samemu?',
+        '<p>Tak. Do granatów, aima, ustawień solo i analizy dema nie potrzebujesz nikogo. Znajomy przyda się do ustawień w duecie i do sprawdzenia flasha z drugiej strony.</p>',
+      ],
+      [
+        'Skąd wiadomo, że plan działa?',
+        '<p>Błąd wybrany w niedzielę rzadziej pojawia się na kolejnym demie, a nowe granaty rzucasz bez zastanowienia. Odsetek zwycięstw zmienia się wolniej, więc porównuj go w skali kilku tygodni.</p>',
+      ],
+    ],
+  },
+  'guides/cs2-demo-review/': {
+    title: 'Analiza demo CS2: jak oglądać i znaleźć błędy | RushB',
+    description:
+      'Jak oglądać demo CS2 z meczów Valve i FACEIT, jakich komend użyć i jak w 20–30 minut przeanalizować porażkę, żeby znaleźć swoje błędy.',
+    crumb: 'Analiza dema',
+    crumbs: [['Poradniki', 'guides/']],
+    h1: '<span class="accent">Analiza demo CS2</span>: jak znaleźć swoje błędy',
+    lead: 'Jak oglądać demo CS2, żeby coś z tego mieć: otwórz plik, w 20–30 minut przejrzyj swoje śmierci i wybierz jedną rzecz do poprawy na ten tydzień.',
+    faq: [
+      [
+        'Jak pobrać demo z CS2?',
+        '<p>Mecze Valve: w menu głównym otwórz Watch → Your Matches, wybierz mecz i kliknij Download. FACEIT: wejdź do pokoju meczu, kliknij Watch Demo i rozpakuj plik do folderu <code>game/csgo</code>.</p>',
+      ],
+      [
+        'Dlaczego demo się nie otwiera albo jest niedostępne?',
+        '<p>Mecz Valve mógł już zniknąć z listy, bo jest na niej tylko kilka ostatnich. Demo z FACEIT jest dostępne przez 30 dni. Jeśli masz plik, sprawdź, czy jest rozpakowany, czy leży w folderze <code>csgo</code> i czy nazwa po <code>playdemo</code> dokładnie się zgadza.</p>',
+      ],
+      [
+        'Ile dem oglądać w tygodniu?',
+        '<p>Na początek wystarczy jedno, ale porządnie przeanalizowane. Masz więcej czasu? Dołóż drugi przegrany mecz, lecz pracuj dalej nad tym samym błędem.</p>',
+      ],
+      [
+        'Czy trener AI w RushB ogląda dema?',
+        '<p>Nie. Nie ogląda meczów ani nie czyta plików demo. Opisz rundę słowami: mapa, strona, wynik, zakup, pozycje swoich, co było Ci wiadomo i jaka była Twoja decyzja. Odpowiedź opiera się na tym opisie.</p>',
+      ],
+      [
+        'Lepiej analizować wygraną czy porażkę?',
+        '<p>Porażkę z wyrównanym wynikiem. W wygranym meczu łatwo przeoczyć błędy, bo runda i tak się udała. W wysokiej porażce jest ich naraz zbyt dużo.</p>',
+      ],
+    ],
+  },
 };
 
 export const translatedGuides = guidesPages.map((page) => {

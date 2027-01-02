@@ -128,7 +128,7 @@ export const guidesPages = [
     h1: 'How to get <span class="accent">FACEIT Level 10</span>',
     lead: 'Level 10 starts at 2,001 Elo. Here is how far you are, how many matches it really takes, and the habits that raise the one number that moves Elo — your win rate.',
     published: '2026-11-26',
-    updated: '2026-12-22',
+    updated: '2027-01-02',
     article: true,
     screens: [
       [
@@ -160,5 +160,104 @@ export const guidesPages = [
       ],
     ],
     bodyKey: 'level10',
+  },
+  {
+    slug: 'guides/cs2-training-plan/',
+    nav: '',
+    title: 'CS2 Training Plan: A 7-Day Practice Routine | RushB',
+    description:
+      'A 7-day CS2 training plan for 30–40 minutes a day: nades, tactics, aim and demo review, plus a 20-minute version and fixes for your weak spot.',
+    crumb: 'Training plan',
+    crumbs: [['Guides', 'guides/']],
+    h1: 'A <span class="accent">CS2 training plan</span> for one week',
+    lead: 'How to get better at CS2 without grinding aim all evening: a CS2 training routine that splits the week between nades, tactics, aim and your own mistakes, and changes with your weak spot.',
+    published: '2027-01-02',
+    updated: '2027-01-02',
+    article: true,
+    screens: [
+      [
+        'screen-nades-single.webp',
+        'RushB app: single grenade lineups on the Mirage radar',
+      ],
+      [
+        'screen-tactics-list.webp',
+        'RushB app: tactics for Mirage filtered by buy, pistol, eco and force rounds',
+      ],
+      ['screen-duo.webp', 'RushB app: duo setups for A site, mid and B site'],
+    ],
+    faq: [
+      [
+        'How long should I train CS2 each day?',
+        '<p>Our suggestion is 30–40 minutes before your matches, six days a week. If you only have 20, use the short version above: a small session you repeat is worth more than three hours once a week.</p>',
+      ],
+      [
+        'What matters more, aim or nades?',
+        '<p>You need both, but start with the one that loses you more rounds. If you lose even duels, add aim. If you die with nades unused or run onto a site with no smokes, add <a href="/lineups/">nades</a>.</p>',
+      ],
+      [
+        'Where should a beginner start?',
+        '<p>With one map. Learn three nades on it, warm up for 10 minutes before you play and leave tactics for the second week. Add a second map only when you know where to go on the first.</p>',
+      ],
+      [
+        'Can I train alone?',
+        '<p>Yes. Nades, aim, solo setups and demo review need nobody else. A friend helps with duo setups and with checking a flash from the other side.</p>',
+      ],
+      [
+        'How do I know the plan is working?',
+        '<p>The mistake you picked on Sunday shows up less often in the next demo, and you throw the new nades without stopping to think. Win rate follows more slowly, so compare it over several weeks.</p>',
+      ],
+    ],
+    bodyKey: 'training-plan',
+  },
+  {
+    slug: 'guides/cs2-demo-review/',
+    nav: '',
+    title: 'How to Review CS2 Demos: Watch and Find Mistakes | RushB',
+    description:
+      'How to watch CS2 demos from Valve and FACEIT matches, which commands to use and how to review a loss in 20–30 minutes and find what to fix.',
+    crumb: 'Demo review',
+    crumbs: [['Guides', 'guides/']],
+    h1: 'How to <span class="accent">review a CS2 demo</span>',
+    lead: 'How to watch CS2 demos and get something out of them: open the file, go through your deaths in 20–30 minutes and leave with one thing to fix this week.',
+    published: '2027-01-02',
+    updated: '2027-01-02',
+    article: true,
+    screens: [
+      [
+        'screen-ai-coach.webp',
+        'RushB app: AI coach chat with example questions',
+      ],
+      [
+        'screen-lineup-single.webp',
+        'RushB app: B site smoke lineup with throw type and screenshot breakdown',
+      ],
+      [
+        'screen-solo.webp',
+        'RushB app: solo play setups for A site, mid and B site',
+      ],
+    ],
+    faq: [
+      [
+        'How do I download a CS2 demo?',
+        '<p>For Valve matches, open Watch → Your Matches in the main menu, select the match and press Download. For FACEIT, open the match room and press Watch Demo, then unpack the file into the <code>game/csgo</code> folder.</p>',
+      ],
+      [
+        'Why won’t my demo open, or why is it unavailable?',
+        '<p>A Valve match may have dropped off the list, which holds only the last few. A FACEIT demo is available for 30 days. If you have the file, check that it is unpacked, that it is in the <code>csgo</code> folder and that the name after <code>playdemo</code> is exact.</p>',
+      ],
+      [
+        'How many demos should I watch a week?',
+        '<p>One reviewed properly is enough to start with. If you have more time, add a second lost match, but keep working on the same mistake.</p>',
+      ],
+      [
+        'Does the RushB AI coach watch demos?',
+        '<p>No. It doesn’t watch matches or read demo files. Describe the round in words: map, side, score, buy, teammates, what you knew and what you did. It answers based on that description.</p>',
+      ],
+      [
+        'Is it better to review a win or a loss?',
+        '<p>A loss with a close score. In a win, mistakes are easy to miss because the round still worked out. In a heavy defeat there is too much going on at once.</p>',
+      ],
+    ],
+    bodyKey: 'demo-review',
   },
 ] satisfies ContentPage[];

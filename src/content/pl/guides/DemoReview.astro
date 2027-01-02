@@ -1,0 +1,270 @@
+---
+import ContentSection from '../../../sections/content/ContentSection.astro';
+import SectionHeading from '../../../sections/content/SectionHeading.astro';
+import TileGrid from '../../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>Krótka odpowiedź</h2>
+    <p>
+      Do analizy dema CS2 weź przegrany mecz z wyrównanym wynikiem. Oglądaj
+      tylko swoje śmierci i pierwsze 30 sekund każdej rundy. Zapisz 2–3 błędy,
+      które się powtarzają, i w tym tygodniu popracuj nad jednym. Całego meczu
+      oglądać nie musisz.
+    </p>
+    <h2 id="valve">Jak oglądać demo CS2 z meczów Valve</h2>
+    <ol>
+      <li>
+        W menu głównym CS2 otwórz <strong>Watch</strong>, czyli ikonę
+        telewizora.
+      </li>
+      <li>
+        Przejdź do zakładki <strong>Your Matches</strong> i wybierz mecz.
+      </li>
+      <li>
+        Kliknij <strong>Download</strong>, a potem <strong>Watch</strong>.
+      </li>
+    </ol>
+    <p>
+      Na liście jest tylko kilka ostatnich meczów. Jeśli chcesz któryś
+      przeanalizować, pobierz go od razu.
+    </p>
+    <h2 id="faceit">Jak otworzyć demo z FACEIT</h2>
+    <ol>
+      <li>
+        Wejdź do pokoju meczu i kliknij <strong>Watch Demo</strong>. Demo jest
+        dostępne przez 30 dni po meczu.
+      </li>
+      <li>
+        Plik jest skompresowany, więc rozpakuj go do folderu gry:{' '}
+        <strong>Counter-Strike Global Offensive → game → csgo</strong>.
+      </li>
+      <li>
+        Uruchom CS2, otwórz konsolę i wpisz <code>playdemo nazwa_pliku</code>,
+        podając nazwę swojego pliku.
+      </li>
+    </ol>
+    <p>
+      Konsola się nie otwiera? Na stronie <a href="/pl/binds/">bindów CS2</a>{' '}
+      piszemy, jak ją włączyć.
+    </p>
+    <h2 id="controls">Sterowanie demem i komendy</h2>
+    <p>
+      Panel odtwarzania otwiera <strong>Shift+F2</strong>. Komendami zrobisz to
+      samo szybciej:
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th scope="col">Komenda</th>
+          <th scope="col">Co robi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>demoui</code>
+          </td>
+          <td>Otwiera panel odtwarzania, tak jak Shift+F2.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>demo_togglepause</code>
+          </td>
+          <td>Zatrzymuje demo (pauza).</td>
+        </tr>
+        <tr>
+          <td>
+            <code>demo_timescale 0.5</code>
+          </td>
+          <td>
+            Zwalnia odtwarzanie. <code>demo_timescale 1</code> przywraca
+            normalną prędkość.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>demo_gototick 12345</code>
+          </td>
+          <td>Przenosi do wybranego ticku. Wpisz własną liczbę.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>spec_show_xray 1</code>
+          </td>
+          <td>
+            Pokazuje graczy przez ściany. <code>spec_show_xray 0</code> to
+            wyłącza.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="steps">Analiza dema w 20–30 minut, krok po kroku</h2>
+    <ol>
+      <li>
+        <strong>Wybierz mecz.</strong> Najlepsza jest porażka po wyrównanej
+        grze: były szanse, więc kilka innych decyzji mogło coś zmienić.
+      </li>
+      <li>
+        <strong>Oglądaj ze swojej strony, bez X-ray.</strong> Zatrzymaj demo
+        kilka sekund przed śmiercią. Co było Ci wtedy wiadomo: kroki, info od
+        drużyny, radar, kto jeszcze żył?
+      </li>
+      <li>
+        <strong>Obejrzyj ten sam moment z X-ray.</strong> Teraz widać, co działo
+        się naprawdę: gdzie stał wróg i gdzie byli Twoi.
+      </li>
+      <li>
+        <strong>Zapisz przyczynę w kilku słowach.</strong> „Peek bez flasha”,
+        „nikogo obok”, „celownik w podłodze”. „Słaby aim” to za mało, bo nie
+        wiadomo, co z tym zrobić.
+      </li>
+      <li>
+        <strong>Wybierz jedną poprawkę na tydzień.</strong> Sprawdź, która
+        przyczyna wraca najczęściej, i dopisz ją do swojego{' '}
+        <a href="/pl/guides/cs2-training-plan/">planu treningowego CS2</a>.
+      </li>
+    </ol>
+    <p>
+      Nie łącz drugiego kroku z trzecim. Z X-ray od samego początku każda
+      decyzja wygląda głupio i przestajesz widzieć, skąd się wzięła.
+    </p>
+    <h2 id="questions">Pięć pytań do każdej śmierci</h2>
+    <ul>
+      <li>Czy była informacja o tym przeciwniku, czy to było zgadywanie?</li>
+      <li>Czy ktoś mógł mnie wymienić?</li>
+      <li>
+        Czy był granat, który by to rozwiązał, u mnie albo u kogoś z drużyny?
+      </li>
+      <li>Czy celownik był tam, gdzie pojawił się wróg?</li>
+      <li>Czy w ogóle trzeba było brać ten pojedynek?</li>
+    </ul>
+    <p>
+      W pierwszych 30 sekundach rundy patrz na coś innego: dokąd idziesz, jakie
+      granaty rzucasz i czy masz plan, czy po prostu biegniesz za resztą.
+    </p>
+    <h2 id="mistakes">Typowe błędy i co na nie ćwiczyć</h2>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th scope="col">Błąd</th>
+          <th scope="col">Jak to wygląda na demie</th>
+          <th scope="col">Co ćwiczyć</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Peek bez flasha</td>
+          <td>Wychodzisz na pilnowany kąt, a nikt nie rzucił flasha</td>
+          <td>
+            <a href="/pl/lineups/flashes/">Flashe</a> na dwa miejsca, w których
+            wychylasz się najczęściej
+          </td>
+        </tr>
+        <tr>
+          <td>Śmierć z granatami</td>
+          <td>
+            Runda po rundzie giniesz z niewykorzystanym dymem albo mołotowem
+          </td>
+          <td>
+            3–5 <a href="/pl/lineups/">rzutów</a> na jednej mapie
+          </td>
+        </tr>
+        <tr>
+          <td>Brak wymiany</td>
+          <td>
+            Z X-ray widać, że najbliższy kolega jest za daleko albo patrzy w
+            inną stronę
+          </td>
+          <td>
+            <a href="/pl/setups/">Ustawienie w duecie</a> z ogniem krzyżowym
+          </td>
+        </tr>
+        <tr>
+          <td>Ciągle to samo miejsce</td>
+          <td>Wróg wychodzi i od razu celuje tam, gdzie stoisz</td>
+          <td>
+            Druga pozycja z <a href="/pl/setups/">ustawień solo</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Brak planu na T</td>
+          <td>Minęło pół rundy, drużyna stoi, a potem wchodzi pojedynczo</td>
+          <td>
+            Jedna <a href="/pl/tactics/">taktyka</a> tygodniowo
+          </td>
+        </tr>
+        <tr>
+          <td>Celownik za nisko</td>
+          <td>
+            Widzisz wroga pierwszy, ale musisz jeszcze podciągnąć celownik
+          </td>
+          <td>
+            Część o aimie z{' '}
+            <a href="/pl/guides/cs2-training-plan/#aim">planu treningowego</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="help">Samodzielnie, z trenerem czy z AI</h2>
+    <p>
+      <strong>Samodzielnie.</strong> Nic nie kosztuje i uczy czytać grę.
+      Najtrudniejsza jest szczerość: łatwo zrzucić winę na kolegę i przewinąć
+      dalej.
+    </p>
+    <p>
+      <strong>Z żywym trenerem.</strong> Człowiek ogląda Twoje demo, zadaje
+      pytania i wyłapuje to, czego nie widzisz. To jednak kosztuje i trzeba się
+      umówić na termin.
+    </p>
+    <p>
+      <strong>Z trenerem AI w RushB.</strong> Nie ogląda meczów i nie czyta dem.
+      Opisujesz rundę słowami, a on wyjaśnia, co można było zrobić inaczej.
+      Najpierw więc znajdź rundę na demie, a potem zapytaj o nią{' '}
+      <a href="/pl/ai-coach/">trenera AI</a>. Część jego funkcji wymaga RushB
+      Pro.
+    </p>
+    <p>
+      Im dokładniejszy opis, tym bardziej przydatna odpowiedź. Podaj mapę,
+      stronę, wynik, zakup, pozycje swoich, co było Ci wiadomo i jaka była Twoja
+      decyzja. Na przykład:
+    </p>
+    <p class="note">
+      „Mirage, CT, przegrywamy 9:10, obie drużyny mają pełny zakup. Jestem sam
+      na B, dwóch naszych jest na midzie, dwóch na A. Słyszę kilka osób w
+      apartamentach. Mam dym i flasha, ale wychylam się bez rzucania i ginę
+      pierwszy. Jak to zagrać lepiej?”
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title="Co dalej po analizie" left />
+  <TileGrid
+    items={[
+      {
+        kicker: 'Plan',
+        title: 'Plan treningowy CS2 na tydzień',
+        text: 'Granaty, taktyki, aim i analiza z podziałem na dni. Jest też wersja na 20 minut.',
+        href: '/pl/guides/cs2-training-plan/',
+        more: 'Czytaj',
+      },
+      {
+        kicker: 'Granaty',
+        title: 'Bezpłatne rzuty na wybrane mapy',
+        text: 'Znajdź dym albo flasha, którego zabrakło w przegranej rundzie.',
+        href: '/pl/lineups/#maps',
+        more: 'Otwórz',
+      },
+      {
+        kicker: 'Trener AI',
+        title: 'Zapytaj o rundę',
+        text: 'Opisz sytuację słowami i omów swoją decyzję.',
+        href: '/pl/ai-coach/',
+        more: 'Otwórz',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>

@@ -1,0 +1,271 @@
+---
+import ContentSection from '../../sections/content/ContentSection.astro';
+import SectionHeading from '../../sections/content/SectionHeading.astro';
+import TileGrid from '../../sections/content/TileGrid.astro';
+---
+
+<ContentSection>
+  <div class="prose">
+    <h2>The short answer</h2>
+    <p>
+      To review a CS2 demo, take a lost match with a close score. Watch only
+      your own deaths and the first 30 seconds of each round. Write down the 2–3
+      mistakes that repeat and work on one of them this week. You don’t need to
+      watch the whole match.
+    </p>
+    <h2 id="valve">How to watch CS2 demos from Valve matches</h2>
+    <ol>
+      <li>
+        In the CS2 main menu, open <strong>Watch</strong>, the TV icon.
+      </li>
+      <li>
+        Go to the <strong>Your Matches</strong> tab and select the match.
+      </li>
+      <li>
+        Press <strong>Download</strong>, then <strong>Watch</strong>.
+      </li>
+    </ol>
+    <p>
+      The list holds only your last few matches. If you want to review one,
+      download it right away.
+    </p>
+    <h2 id="faceit">How to open a FACEIT demo</h2>
+    <ol>
+      <li>
+        Open the match room and press <strong>Watch Demo</strong>. The demo is
+        available for 30 days after the match.
+      </li>
+      <li>
+        The file is compressed, so unpack it into the game folder:{' '}
+        <strong>Counter-Strike Global Offensive → game → csgo</strong>.
+      </li>
+      <li>
+        Start CS2, open the console and type <code>playdemo file_name</code>{' '}
+        with the name of your file.
+      </li>
+    </ol>
+    <p>
+      Console doesn’t open? The <a href="/binds/">CS2 binds</a> page shows how
+      to turn it on.
+    </p>
+    <h2 id="controls">Demo controls and commands</h2>
+    <p>
+      <strong>Shift+F2</strong> opens the playback panel. These commands do the
+      same job faster:
+    </p>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th scope="col">Command</th>
+          <th scope="col">What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>demoui</code>
+          </td>
+          <td>Opens the playback panel, same as Shift+F2.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>demo_togglepause</code>
+          </td>
+          <td>Pauses the demo.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>demo_timescale 0.5</code>
+          </td>
+          <td>
+            Slows playback down. <code>demo_timescale 1</code> brings back
+            normal speed.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>demo_gototick 12345</code>
+          </td>
+          <td>Jumps to a tick. Put in your own number.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>spec_show_xray 1</code>
+          </td>
+          <td>
+            Shows players through walls. <code>spec_show_xray 0</code> turns it
+            off.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="steps">A 20–30 minute demo review, step by step</h2>
+    <ol>
+      <li>
+        <strong>Choose the match.</strong> A close loss is best: you had chances
+        in it, so a couple of different decisions could have mattered.
+      </li>
+      <li>
+        <strong>Watch your side with X-ray off.</strong> Stop a few seconds
+        before your death. What did you know at that moment: sounds, calls, the
+        radar, who was alive?
+      </li>
+      <li>
+        <strong>Watch the same moment with X-ray on.</strong> Now you see what
+        was really going on: where the enemy was, and where your teammates were.
+      </li>
+      <li>
+        <strong>Write down the reason in a few words.</strong> “Peeked without a
+        flash”, “nobody near me”, “crosshair on the floor”. “Bad aim” is too
+        vague to fix.
+      </li>
+      <li>
+        <strong>Pick one fix for the week.</strong> Count which reason came up
+        most often and add it to your{' '}
+        <a href="/guides/cs2-training-plan/">CS2 training plan</a>.
+      </li>
+    </ol>
+    <p>
+      Keep steps two and three apart. With X-ray on from the start, every
+      decision looks stupid, and you stop seeing why you made it.
+    </p>
+    <h2 id="questions">Five questions for every death</h2>
+    <ul>
+      <li>Did I have information about this enemy, or was I guessing?</li>
+      <li>Could a teammate have traded me?</li>
+      <li>
+        Was there a nade that would have solved this, mine or a teammate’s?
+      </li>
+      <li>Was my crosshair where the enemy appeared?</li>
+      <li>Did I need to take this duel at all?</li>
+    </ul>
+    <p>
+      In the first 30 seconds of a round, look at something else: where you were
+      going, which nades you threw and whether you had a plan or just followed
+      the others.
+    </p>
+    <h2 id="mistakes">Common mistakes and what to train</h2>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th scope="col">Mistake</th>
+          <th scope="col">How it looks in the demo</th>
+          <th scope="col">What to train</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Peeking dry</td>
+          <td>You step out to a held angle and nobody has thrown a flash</td>
+          <td>
+            <a href="/lineups/flashes/">Flashes</a> for the two spots you peek
+            most
+          </td>
+        </tr>
+        <tr>
+          <td>Dying with nades</td>
+          <td>
+            You die with a smoke or a molotov still unused, round after round
+          </td>
+          <td>
+            3–5 <a href="/lineups/">lineups</a> on one map
+          </td>
+        </tr>
+        <tr>
+          <td>No trade</td>
+          <td>
+            With X-ray on, your nearest teammate is too far away or looking
+            elsewhere
+          </td>
+          <td>
+            A <a href="/setups/">duo setup</a> with a crossfire
+          </td>
+        </tr>
+        <tr>
+          <td>Same spot every round</td>
+          <td>The enemy is already aiming at you when they come out</td>
+          <td>
+            A second position from the <a href="/setups/">solo setups</a>
+          </td>
+        </tr>
+        <tr>
+          <td>No plan as T</td>
+          <td>
+            Half the round is gone, the team stands around and goes in one by
+            one
+          </td>
+          <td>
+            One <a href="/tactics/">tactic</a> a week
+          </td>
+        </tr>
+        <tr>
+          <td>Crosshair too low</td>
+          <td>You see the enemy first but still have to drag your aim up</td>
+          <td>
+            The aim part of the{' '}
+            <a href="/guides/cs2-training-plan/#aim">training plan</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="help">On your own, with a coach or with AI</h2>
+    <p>
+      <strong>On your own.</strong> It’s free, and it teaches you to read the
+      game. The hard part is being honest: it’s easy to blame a teammate and
+      move on.
+    </p>
+    <p>
+      <strong>With a live coach.</strong> A person watches your demo, asks
+      questions and notices what you don’t. It costs money, and you have to
+      agree on a time.
+    </p>
+    <p>
+      <strong>With the RushB AI coach.</strong> It doesn’t watch matches or read
+      demos. You describe a round in words, and it explains what you could have
+      done differently. So find the round in the demo first, then ask the{' '}
+      <a href="/ai-coach/">AI coach</a> about it. Some of its features need
+      RushB Pro.
+    </p>
+    <p>
+      The better the description, the more useful the answer. Give the map,
+      side, score, buy, where your teammates were, what you knew and what you
+      did. For example:
+    </p>
+    <p class="note">
+      “Mirage, CT, 9–10 down, full buy on both teams. I’m alone on B, two
+      teammates are mid and two are on A. I heard several people in apartments.
+      I had a smoke and a flash but peeked without throwing anything and died
+      first. What should I have done?”
+    </p>
+  </div>
+</ContentSection>
+<ContentSection tight>
+  <SectionHeading title={'After the review'} left={true} />
+  <TileGrid
+    items={[
+      {
+        kicker: 'Plan',
+        title: 'CS2 training plan for a week',
+        text: 'Nades, tactics, aim and review by day, with a version for 20 minutes.',
+        href: '/guides/cs2-training-plan/',
+        more: 'Read',
+      },
+      {
+        kicker: 'Nades',
+        title: 'Free lineups by map',
+        text: 'Find the smoke or flash that was missing in the round you lost.',
+        href: '/lineups/#maps',
+        more: 'Open',
+      },
+      {
+        kicker: 'AI coach',
+        title: 'Ask about a round',
+        text: 'Describe the situation in words and talk through your decision.',
+        href: '/ai-coach/',
+        more: 'Open',
+      },
+    ]}
+    columns={3}
+    numbered={false}
+  />
+</ContentSection>

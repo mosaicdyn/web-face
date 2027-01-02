@@ -102,6 +102,68 @@ const copies: Record<string, PageCopy> = {
       ],
     ],
   },
+  'guides/cs2-training-plan/': {
+    title: 'Rotina de treino CS2: como melhorar no CS2 | RushB',
+    description:
+      'Rotina de treino de CS2 para a semana, com 30 a 40 minutos por dia: granadas, táticas, mira e demo. Tem versão de 20 minutos e ajuste para seu ponto fraco.',
+    crumb: 'Rotina de treino',
+    crumbs: [['Guias', 'guides/']],
+    h1: '<span class="accent">Rotina de treino de CS2</span> para a semana',
+    lead: 'Como melhorar no CS2 sem passar a noite só treinando mira: uma rotina de treino de CS2 que divide a semana entre granadas, táticas, mira e seus próprios erros, e muda conforme seu ponto fraco.',
+    faq: [
+      [
+        'Quanto tempo treinar CS2 por dia?',
+        '<p>Nossa sugestão é de 30 a 40 minutos antes das partidas, seis dias por semana. Se você só tem 20, use a versão curta: um treino pequeno e constante rende mais que três horas uma vez por semana.</p>',
+      ],
+      [
+        'O que importa mais: mira ou granadas?',
+        '<p>Você precisa das duas, mas comece pelo que mais faz você perder rounds. Perde duelos equilibrados? Mais mira. Morre com granadas na mão ou entra no bombsite sem smoke? Mais <a href="/pt-br/lineups/">lineups</a>.</p>',
+      ],
+      [
+        'Por onde um iniciante deve começar?',
+        '<p>Por um mapa. Aprenda três granadas nele, aqueça 10 minutos antes de jogar e deixe as táticas para a segunda semana. Só passe para outro mapa quando já souber para onde ir no primeiro.</p>',
+      ],
+      [
+        'Dá para treinar sozinho?',
+        '<p>Dá. Granadas, mira, setups solo e análise de demo não dependem de ninguém. Um amigo ajuda nos setups em dupla e para conferir uma flash do outro lado.</p>',
+      ],
+      [
+        'Como sei que a rotina está funcionando?',
+        '<p>O erro escolhido no domingo aparece menos na próxima demo, e as granadas novas saem sem você pensar. A taxa de vitória demora mais, então compare ao longo de várias semanas.</p>',
+      ],
+    ],
+  },
+  'guides/cs2-demo-review/': {
+    title: 'Como analisar demo de CS2 e achar seus erros | RushB',
+    description:
+      'Como assistir a demos de CS2 da Valve e da FACEIT, quais comandos usar e como analisar uma derrota em 20 a 30 minutos para achar seus erros.',
+    crumb: 'Análise de demo',
+    crumbs: [['Guias', 'guides/']],
+    h1: 'Como <span class="accent">analisar demo de CS2</span>',
+    lead: 'Como assistir a uma demo de CS2 e tirar algo dela: abra o arquivo, reveja suas mortes em 20 a 30 minutos e saia com uma coisa para corrigir nesta semana.',
+    faq: [
+      [
+        'Como baixar uma demo de CS2?',
+        '<p>Nas partidas da Valve, abra Watch → Your Matches no menu principal, selecione a partida e clique em Download. Na FACEIT, entre na sala da partida, clique em Watch Demo e extraia o arquivo para a pasta <code>game/csgo</code>.</p>',
+      ],
+      [
+        'Por que a demo não abre ou não está disponível?',
+        '<p>A partida da Valve pode ter saído da lista, que guarda só algumas das mais recentes. A demo da FACEIT fica disponível por 30 dias. Se você já tem o arquivo, confira se ele foi extraído, se está na pasta <code>csgo</code> e se o nome depois de <code>playdemo</code> está exato.</p>',
+      ],
+      [
+        'Quantas demos assistir por semana?',
+        '<p>Uma bem analisada já basta para começar. Se sobrar tempo, pegue outra derrota, mas continue trabalhando no mesmo erro.</p>',
+      ],
+      [
+        'O Coach IA do RushB assiste a demos?',
+        '<p>Não. Ele não assiste às partidas nem lê arquivos de demo. Descreva o round com palavras: mapa, lado, placar, compra, posição dos colegas, o que você sabia e o que fez. A resposta parte dessa descrição.</p>',
+      ],
+      [
+        'É melhor analisar uma vitória ou uma derrota?',
+        '<p>Uma derrota com placar apertado. Na vitória, os erros passam batido porque o round deu certo mesmo assim. Em uma goleada, são erros demais de uma vez.</p>',
+      ],
+    ],
+  },
 };
 export const translatedGuides = guidesPages.map((page) => {
   const copy = copies[page.slug];

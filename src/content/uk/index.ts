@@ -12,6 +12,8 @@ import Binds from './guides/Binds.astro';
 import Guides from './guides/Guides.astro';
 import Practice from './guides/Practice.astro';
 import LevelTen from './guides/LevelTen.astro';
+import TrainingPlan from './guides/TrainingPlan.astro';
+import DemoReview from './guides/DemoReview.astro';
 import Calculator from './guides/Calculator.astro';
 import Updates from '../../sections/updates/Updates.astro';
 export const bodies: BodyCatalog = {
@@ -28,6 +30,8 @@ export const bodies: BodyCatalog = {
   guides: Guides,
   practice: Practice,
   level10: LevelTen,
+  'training-plan': TrainingPlan,
+  'demo-review': DemoReview,
   calculator: Calculator,
   updates: Updates,
 };
