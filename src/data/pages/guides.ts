@@ -143,7 +143,7 @@ export const guidesPages = [
     ],
     faq: [
       [
-        'How long does it take to get FACEIT Level 10?',
+        'How long does it take to get FACEIT Level 10 (lvl 10)?',
         '<p>From 1,200 Elo at a 55% win rate, about 321 matches; at 60%, about 161. At 52% it takes about 801 matches. Your win rate decides it.</p>',
       ],
       [
@@ -155,8 +155,8 @@ export const guidesPages = [
         '<p>Not fully. Season 10 started on December 9, 2026 with a soft reset: higher Elo moved more, and 10 placement matches decide your starting point. Your level is hidden until you finish them.</p>',
       ],
       [
-        'Is Level 10 the highest FACEIT rank?',
-        '<p>Level 10 is the highest level and starts at 2,001 Elo. The top 1,000 players at Level 10 hold the Challenger rank.</p>',
+        'What Elo is FACEIT Level 10, and is it the highest level?',
+        '<p>FACEIT Level 10 starts at 2,001 Elo and is the highest level. The top 1,000 players at Level 10 hold the Challenger rank.</p>',
       ],
     ],
     bodyKey: 'level10',
