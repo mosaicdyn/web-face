@@ -73,7 +73,7 @@ export const guidesPages = [
     h1: 'How to <span class="accent">practice nades</span> in CS2',
     lead: 'Unlimited grenades, a camera that shows where each nade lands and a key that repeats your last throw — set up in two minutes, offline or with friends.',
     published: '2026-11-26',
-    updated: '2026-12-22',
+    updated: '2027-01-02',
     article: true,
     screens: [
       [

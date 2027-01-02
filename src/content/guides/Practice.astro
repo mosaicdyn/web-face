@@ -91,6 +91,19 @@ import JumpThrowNote from '../../sections/content/JumpThrowNote.astro';
       throw a grenade by hand. If you already did, check{' '}
       <code>sv_cheats 1</code> and that the key is not taken by another bind.
     </p>
+    <h2 id="infinite-nades">Infinite grenades command in CS2</h2>
+    <p>
+      The command is <code>sv_infinite_ammo 1</code>. With it, a grenade stays
+      in your hand after you throw it, so you don’t have to buy again:
+    </p>
+    <CodeBlock
+      text={'sv_cheats 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5'}
+    />
+    <p>
+      The last line lets you carry every grenade type at once. All three work
+      only on your own server or in an offline match. Without the console, turn
+      on Infinite Ammo in <strong>Play → Practice</strong>.
+    </p>
     <h2>Every nade practice command</h2>
     <p>
       All of these work only on your own server or in an offline match. They do
@@ -277,6 +290,10 @@ import JumpThrowNote from '../../sections/content/JumpThrowNote.astro';
         on it in Premier or on FACEIT.
       </li>
     </ol>
+    <p>
+      Playing on FACEIT? See{' '}
+      <a href="/guides/faceit-level-10/">how to get FACEIT Level 10</a>.
+    </p>
     <h2>Workshop maps for nade practice</h2>
     <p>
       The Steam Workshop has practice maps made for utility.{' '}

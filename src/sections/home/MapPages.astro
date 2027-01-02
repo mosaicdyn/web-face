@@ -1,0 +1,42 @@
+---
+import { localeFromPath } from '../../i18n/config';
+import { localizedPath } from '../../i18n/routing';
+import { setupCopy } from '../../i18n/setups';
+import { tacticCopy } from '../../i18n/tactics';
+import { getViewCopy } from '../../i18n/views';
+import { SETUP_MAPS, getSetupMap } from '../../data/setups';
+import { TACTIC_MAPS, getTacticMap } from '../../data/tactics';
+import ContentSection from '../content/ContentSection.astro';
+import SectionHeading from '../content/SectionHeading.astro';
+import TileGrid from '../content/TileGrid.astro';
+
+const locale = localeFromPath(Astro.url.pathname);
+const copy = getViewCopy(locale).home;
+const tactics = tacticCopy(locale).hubCard;
+const setups = setupCopy(locale).hubCard;
+const items = [
+  ...TACTIC_MAPS.map((slug) => {
+    const map = getTacticMap(slug);
+    return {
+      title: tactics.title(map.label),
+      text: tactics.text(map.total, map.t, map.ct),
+      more: tactics.more,
+      href: localizedPath(`/tactics/${slug}/`, locale),
+    };
+  }),
+  ...SETUP_MAPS.map((slug) => {
+    const map = getSetupMap(slug);
+    return {
+      title: setups.title(map.label),
+      text: setups.text(map.total, map.ct, map.t, map.freeDuo.length),
+      more: setups.more,
+      href: localizedPath(`/setups/${slug}/`, locale),
+    };
+  }),
+];
+---
+
+<ContentSection>
+  <SectionHeading title={copy.mapsTitle} lead={copy.mapsLead} left={false} />
+  <TileGrid items={items} columns={items.length % 4 === 0 ? 4 : 3} />
+</ContentSection>
