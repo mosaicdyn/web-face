@@ -16,6 +16,8 @@ export const lineupCopy: LineupCopy = {
     index ? `Переглянути кидок ${index}` : 'Переглянути кидок',
   intro: (map, free, t, ct, destinations) =>
     `Безкоштовні кидки на ${map} у RushB: ${free} відео, з них ${t} за сторону T і ${ct} за CT. Найчастіше гранати приземляються в ${destinations}. Кожна картка показує позицію гравця, місце приземлення гранати та спосіб кидка.`,
+  smokeIntro: (map, total, t, ct, tSpots, ctSpots) =>
+    `Смоки на ${map}: ${total}, з них ${t} за сторону T і ${ct} за CT. За сторону T вони закривають, зокрема, ${tSpots}, а за CT — ${ctSpots}.`,
   jump: 'Перейти до групи кидків',
   sideTitle: (map, side) => `${map} — кидки за сторону ${side}`,
   sideLead: (count, side) =>

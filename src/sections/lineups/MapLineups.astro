@@ -12,6 +12,7 @@ import {
   groupLineupCards,
   mapGroups,
   popularLandingSpots,
+  smokeSummary,
 } from '../../lib/content/lineups';
 import ContentSection from '../content/ContentSection.astro';
 import SectionHeading from '../content/SectionHeading.astro';
@@ -31,6 +32,7 @@ const t = map.lineups.filter((row) => row.side === 'T').length;
 const ct = map.lineups.length - t;
 const spots = popularLandingSpots(map);
 const destinations = formatList(spots, locale);
+const smokes = smokeSummary(map);
 
 // Tactics and setups pages exist only for some maps; link the ones that do.
 const related: Tile[] = [];
@@ -59,6 +61,16 @@ if (setups.maps[slug]) {
 <ContentSection tight>
   <div class="prose">
     <p>{copy.intro(map.label, map.free, t, ct, destinations)}</p>
+    <p>
+      {copy.smokeIntro(
+        map.label,
+        smokes.T.count + smokes.CT.count,
+        smokes.T.count,
+        smokes.CT.count,
+        formatList(smokes.T.spots, locale),
+        formatList(smokes.CT.spots, locale),
+      )}
+    </p>
   </div>
   <nav class="lineup-nav" aria-label={copy.jump}>
     {groups.flatMap((side) =>

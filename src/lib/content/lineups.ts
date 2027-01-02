@@ -198,3 +198,17 @@ export function popularLandingSpots(map: LineupMap) {
     .slice(0, 3)
     .map(([spot]) => spot);
 }
+
+/** Free smokes of one map: count and most frequent landing spots per side. */
+export function smokeSummary(map: LineupMap) {
+  const side = (name: Side) => {
+    const rows = map.lineups.filter(
+      (row) => row.side === name && row.type === 'smoke',
+    );
+    return {
+      count: rows.length,
+      spots: popularLandingSpots({ ...map, lineups: rows }),
+    };
+  };
+  return { T: side('T'), CT: side('CT') };
+}

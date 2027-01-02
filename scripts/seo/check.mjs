@@ -2,11 +2,50 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { safeOutput } from './output.mjs';
 import { reviewReason } from './policy.mjs';
+import { isProtected } from './protected.mjs';
 
 const git = (...args) =>
   execFileSync('git', args, { encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 });
 const commit = (ref) =>
   git('rev-parse', '--verify', '--end-of-options', ref + '^{commit}').trim();
+
+// The owner publishes SEO PRs without a review. What the editorial policy finds
+// unusual is named in the log for a later look; protected files still wait.
+function decide(base, head) {
+  const [decision, reason] = check(base, head);
+  if (decision === 'refresh') return [decision, reason];
+  const entries = git(
+    'diff',
+    '--no-renames',
+    '--raw',
+    '-z',
+    '--no-abbrev',
+    base,
+    head,
+    '--',
+  ).split('\0');
+  entries.pop();
+  // A page that did not exist before is published only after the owner's yes.
+  const approved = git(
+    'log',
+    '--format=%(trailers:key=Page-approved,valueonly)',
+    base + '..' + head,
+  ).includes('owner');
+  for (let i = 0; i < entries.length; i += 2) {
+    const [before, mode] = entries[i].slice(1).split(' ');
+    const path = entries[i + 1];
+    if (
+      !['100644', '000000'].includes(mode) ||
+      !/^[a-zA-Z0-9._/-]+$/.test(path)
+    )
+      return ['review', 'Unexpected file name or mode'];
+    if (before === '000000' && path.endsWith('.html') && !approved)
+      return ['review', 'New page waits for the owner: ' + path];
+    if (isProtected(path)) return ['review', 'Protected file: ' + path];
+  }
+  if (decision === 'eligible') return [decision, reason];
+  return ['eligible', 'Published without review, look later: ' + reason];
+}
 
 function check(base, head) {
   if (git('merge-base', base, head).trim() !== base)
@@ -65,7 +104,7 @@ function check(base, head) {
 
 const [base, head] = process.argv.slice(2);
 if (!base || !head) throw new Error('Expected base and head revisions');
-const [decision, reason] = check(commit(base), commit(head));
+const [decision, reason] = decide(commit(base), commit(head));
 console.log(decision + ' — ' + reason);
 if (process.env.GITHUB_OUTPUT)
   appendFileSync(process.env.GITHUB_OUTPUT, 'decision=' + decision + '\n');

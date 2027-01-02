@@ -15,6 +15,8 @@ export const lineupCopy: LineupCopy = {
   watch: (index) => (index ? `Obejrzyj rzut ${index}` : 'Obejrzyj rzut'),
   intro: (map, free, t, ct, destinations) =>
     `Darmowe rzuty na ${map} z RushB. Liczba nagrań: ${free}, w tym ${t} po stronie T i ${ct} po stronie CT. Najczęstsze miejsca lądowania to ${destinations}. Każda karta pokazuje pozycję gracza, miejsce lądowania granatu i sposób wykonania rzutu.`,
+  smokeIntro: (map, total, t, ct, tSpots, ctSpots) =>
+    `Smoki na ${map}: ${total}, w tym ${t} po stronie T i ${ct} po stronie CT. Po stronie T zasłaniają między innymi ${tSpots}, a po stronie CT — ${ctSpots}.`,
   jump: 'Przejdź do grupy rzutów',
   sideTitle: (map, side) => `${map} — rzuty po stronie ${side}`,
   sideLead: (count, side) =>
