@@ -51,7 +51,7 @@
     "path": "/guides/faceit-level-10/",
     "title": "FACEIT Level 10 in CS2: Elo You Need & Season 10 | RushB",
     "description": "FACEIT Level 10 starts at 2,001 Elo. See how many matches it takes at your win rate, how Season 10 placements work and which habits win more rounds.",
-    "lastmod": "2026-12-22"
+    "lastmod": "2027-01-02"
   },
   {
     "path": "/lineups/",
@@ -94,5 +94,17 @@
     "title": "CS2 Solo & Duo Setups: Anchors and Crossfires | RushB",
     "description": "200+ CS2 setups for solo players, duos and trios: anchor positions, crossfires and coordinated utility for FACEIT and Premier on every competitive map.",
     "lastmod": "2026-12-27"
+  },
+  {
+    "path": "/guides/",
+    "title": "CS2 Guides: Nades, Binds & Practice | RushB",
+    "description": "Free CS2 guides from the RushB team: how to practice nades, practice commands, grenade binds and smoke lineups for the competitive map pool.",
+    "lastmod": "2027-01-02"
+  },
+  {
+    "path": "/ai-coach/",
+    "title": "CS2 AI Coach: Ask About Any Tactic | RushB",
+    "description": "Ask the RushB AI coach anything about CS2: tactics, setups, settings, demos and how to climb to FACEIT level 10. Personal advice for your level and role.",
+    "lastmod": "2027-01-02"
   }
 ]

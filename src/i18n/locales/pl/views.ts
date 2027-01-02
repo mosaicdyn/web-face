@@ -13,6 +13,10 @@ export const viewCopy: ViewCopy = {
     mapsTitle: 'Taktyki i ustawienia według map',
     mapsLead:
       'Wybierz mapę i zobacz taktyki według strony i rodzaju rundy albo ustawienia solo według pozycji.',
+    guidesTitle: 'Poradniki CS2',
+    guidesLead:
+      'Plan treningowy na tydzień i sposób na znalezienie własnych błędów.',
+    guidesMore: 'Czytaj',
   },
   contact: {
     title: 'Kontakt',

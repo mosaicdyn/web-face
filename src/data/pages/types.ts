@@ -15,6 +15,8 @@ export const BODY_KEYS = [
   'guides',
   'practice',
   'level10',
+  'training-plan',
+  'demo-review',
   'calculator',
   'updates',
   'faq',

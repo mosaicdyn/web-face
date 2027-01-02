@@ -11,6 +11,9 @@ export const viewCopy = {
     mapsTitle: 'Tactics and setups by map',
     mapsLead:
       'Open a map to see its tactics by side and round type, or solo setups by position.',
+    guidesTitle: 'CS2 guides',
+    guidesLead: 'A weekly training plan and a way to find your own mistakes.',
+    guidesMore: 'Read',
   },
   contact: {
     title: 'Contact Us',

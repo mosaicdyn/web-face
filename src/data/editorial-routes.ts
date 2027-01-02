@@ -9,4 +9,6 @@ export const editorialRoutes = [
   '/setups/mirage/',
   '/tactics/ancient/',
   '/tactics/anubis/',
+  '/guides/cs2-training-plan/',
+  '/guides/cs2-demo-review/',
 ] as const;
