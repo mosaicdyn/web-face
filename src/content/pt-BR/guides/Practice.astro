@@ -8,6 +8,64 @@ import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
 ---
 
 <ContentSection tight>
+  <div class="prose">
+    <h2 id="rethrow">Comando para repetir a última granada no CS2</h2>
+    <p>
+      Para repetir a última granada no CS2, abra um servidor de treino, ative{' '}
+      <code>sv_cheats 1</code> e use <code>sv_rethrow_last_grenade</code>. O
+      jogo lança de novo a última granada, com a mesma trajetória, sem você
+      precisar voltar à posição.
+    </p>
+    <ol>
+      <li>
+        <code>sv_cheats 1</code>
+      </li>
+      <li>
+        <code>sv_rethrow_last_grenade</code>
+      </li>
+    </ol>
+    <p>Para repetir com uma tecla só, cole este bind no console:</p>
+    <p>
+      <code>bind "n" "sv_rethrow_last_grenade"</code>
+    </p>
+    <p>
+      Troque <code>"n"</code> pela tecla que preferir. Lance uma granada
+      normalmente e depois aperte a tecla para repetir o lançamento.
+    </p>
+    <p>
+      É o jeito mais rápido de testar uma flash: lance uma vez, vá até o ângulo
+      que o adversário seguraria, olhe para onde ele olharia e aperte a tecla.
+      Você vê na hora se ela cega ou não.
+    </p>
+    <h3>Não funciona? Confira estes pontos</h3>
+    <ul>
+      <li>
+        <strong>Você está em um servidor de treino?</strong> O comando não
+        funciona em partidas do Premier, do Competitivo ou da FACEIT.
+      </li>
+      <li>
+        <strong>
+          O <code>sv_cheats 1</code> está ativo?
+        </strong>{' '}
+        Digite-o no console antes de usar o comando. Em um servidor de outra
+        pessoa, você precisa de permissão para isso.
+      </li>
+      <li>
+        <strong>Você já lançou uma granada?</strong> Sem um lançamento anterior
+        no servidor, não há o que repetir.
+      </li>
+      <li>
+        <strong>Está treinando com amigos?</strong> O comando repete a última
+        granada lançada no servidor, mesmo que não tenha sido a sua.
+      </li>
+      <li>
+        <strong>O bind não responde?</strong> Confira as aspas e veja se a tecla
+        não está sendo usada para outra ação.
+      </li>
+    </ul>
+  </div>
+</ContentSection>
+<ContentSection tight>
   <SectionHeading
     title={'Opção 1: modo de treino, sem console'}
     lead={
@@ -75,23 +133,12 @@ import JumpThrowNote from '../../../sections/content/JumpThrowNote.astro';
       servidor ou em uma partida offline, se <code>sv_cheats 1</code> está ativo
       e se você está com uma granada na mão, e não com uma arma.
     </p>
-    <h2 id="rethrow">Comando para repetir a última granada no CS2</h2>
     <p>
-      O comando é <code>sv_rethrow_last_grenade</code>. Lance a granada uma vez
-      manualmente e depois repita com uma tecla:
+      Para treinar com a câmera e a{' '}
+      <a href="#rethrow">tecla de repetir a última granada</a>, adicione estas
+      linhas:
     </p>
     <CodeBlock text={'sv_cheats 1\nbind n "sv_rethrow_last_grenade"'} />
-    <p>
-      Cada toque em <code>N</code> lança a mesma granada do mesmo lugar, não
-      importa onde você esteja agora. É o jeito mais rápido de testar uma flash:
-      lance uma vez, vá até o ângulo que o adversário seguraria, olhe para onde
-      ele olharia e aperte a tecla. Você vê na hora se ela cega ou não.
-    </p>
-    <p>
-      <strong>Não acontece nada?</strong> O jogo só tem o que repetir depois que
-      você lança uma granada manualmente. Se já lançou, confira{' '}
-      <code>sv_cheats 1</code> e veja se a tecla não está em uso por outro bind.
-    </p>
     <h2 id="infinite-nades">Comando de granada infinita no CS2</h2>
     <p>
       O comando é <code>sv_infinite_ammo 1</code>. Com ele, a granada continua
