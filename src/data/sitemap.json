@@ -53,7 +53,7 @@
   },
   {
     "path": "/tactics/",
-    "lastmod": "2026-12-27"
+    "lastmod": "2027-01-02"
   },
   {
     "path": "/tactics/mirage/",
@@ -66,6 +66,14 @@
   {
     "path": "/tactics/dust2/",
     "lastmod": "2026-12-23"
+  },
+  {
+    "path": "/tactics/ancient/",
+    "lastmod": "2027-01-02"
+  },
+  {
+    "path": "/tactics/anubis/",
+    "lastmod": "2027-01-02"
   },
   {
     "path": "/setups/",

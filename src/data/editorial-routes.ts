@@ -7,4 +7,6 @@ export const editorialRoutes = [
   '/tactics/inferno/',
   '/tactics/dust2/',
   '/setups/mirage/',
+  '/tactics/ancient/',
+  '/tactics/anubis/',
 ] as const;

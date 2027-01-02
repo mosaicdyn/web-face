@@ -388,6 +388,339 @@
         "rounds": ["eco"],
         "faceit": true
       }
+    ],
+    "ancient": [
+      {
+        "id": 76,
+        "side": "T",
+        "name": "B Rush - Fast Ramp",
+        "rounds": ["pistol", "eco"],
+        "faceit": false
+      },
+      {
+        "id": 77,
+        "side": "T",
+        "name": "A Split - Mid Rush & A Main",
+        "rounds": ["pistol", "eco"],
+        "faceit": false
+      },
+      {
+        "id": 78,
+        "side": "T",
+        "name": "A Full Execute",
+        "rounds": ["pistol", "force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 79,
+        "side": "T",
+        "name": "A Execute - Fake B Astralis",
+        "rounds": ["pistol", "eco"],
+        "faceit": false
+      },
+      {
+        "id": 82,
+        "side": "T",
+        "name": "B Slow Execute",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 84,
+        "side": "T",
+        "name": "A Split Force - Main & Donut (MongolZ)",
+        "rounds": ["force"],
+        "faceit": false
+      },
+      {
+        "id": 87,
+        "side": "T",
+        "name": "B Split Execute - Cave & Ramp",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 89,
+        "side": "T",
+        "name": "A Split - A Main & Donut",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 222,
+        "side": "T",
+        "name": "Mid to Donut",
+        "rounds": ["pistol", "eco"],
+        "faceit": true
+      },
+      {
+        "id": 223,
+        "side": "T",
+        "name": "Rush B",
+        "rounds": ["pistol", "eco", "force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 224,
+        "side": "T",
+        "name": "Split Mid",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 90,
+        "side": "CT",
+        "name": "A Combo (Spirit)",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 95,
+        "side": "CT",
+        "name": "Mid Aggression - Saved Gun Realization",
+        "rounds": ["force"],
+        "faceit": false
+      },
+      {
+        "id": 96,
+        "side": "CT",
+        "name": "B 5 Player Stack (Ence)",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 97,
+        "side": "CT",
+        "name": "A 5 Player Rush (Ence)",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 101,
+        "side": "CT",
+        "name": "Cave nade Setup",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 102,
+        "side": "CT",
+        "name": "B Awp Long Boost",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 219,
+        "side": "CT",
+        "name": "4Mid+1B",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 220,
+        "side": "CT",
+        "name": "3A+1Mid+1B",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 221,
+        "side": "CT",
+        "name": "Mouz B lane",
+        "rounds": ["force"],
+        "faceit": true
+      }
+    ],
+    "anubis": [
+      {
+        "id": 103,
+        "side": "T",
+        "name": "Navi B split",
+        "rounds": ["pistol", "force"],
+        "faceit": false
+      },
+      {
+        "id": 104,
+        "side": "T",
+        "name": "NaVi B pop",
+        "rounds": ["pistol", "force"],
+        "faceit": false
+      },
+      {
+        "id": 105,
+        "side": "T",
+        "name": "Faze A rush",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 106,
+        "side": "T",
+        "name": "Wildcard A Execute",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 109,
+        "side": "T",
+        "name": "MIBR B Rush",
+        "rounds": ["eco", "force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 110,
+        "side": "T",
+        "name": "2nd round A Pop",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 111,
+        "side": "T",
+        "name": "Mid Explosion",
+        "rounds": ["eco", "force"],
+        "faceit": false
+      },
+      {
+        "id": 112,
+        "side": "T",
+        "name": "new META A split",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 113,
+        "side": "T",
+        "name": "Ence Mid to A Rush",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 234,
+        "side": "T",
+        "name": "B Double Split",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 235,
+        "side": "T",
+        "name": "A Rush (Fast Heaven)",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 236,
+        "side": "T",
+        "name": "Fake B",
+        "rounds": ["force", "buy"],
+        "faceit": true
+      },
+      {
+        "id": 182,
+        "side": "CT",
+        "name": "NAVI Water Push",
+        "rounds": ["pistol", "eco"],
+        "faceit": false
+      },
+      {
+        "id": 183,
+        "side": "CT",
+        "name": "Ence 4B Stack",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 184,
+        "side": "CT",
+        "name": "Triple Mid Setup",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 185,
+        "side": "CT",
+        "name": "Fnatic Anti-Mid Pistol",
+        "rounds": ["pistol"],
+        "faceit": false
+      },
+      {
+        "id": 186,
+        "side": "CT",
+        "name": "FB Aggressive A Pistol",
+        "rounds": ["pistol", "eco"],
+        "faceit": false
+      },
+      {
+        "id": 187,
+        "side": "CT",
+        "name": "NA 5B Stack",
+        "rounds": ["eco"],
+        "faceit": false
+      },
+      {
+        "id": 188,
+        "side": "CT",
+        "name": "G2 B main push",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 189,
+        "side": "CT",
+        "name": "Legacy Water Aggression",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 190,
+        "side": "CT",
+        "name": "Ence MP9 Water Drop",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 191,
+        "side": "CT",
+        "name": "Tricky Main Boost",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 192,
+        "side": "CT",
+        "name": "Heroic Water Retake",
+        "rounds": ["buy"],
+        "faceit": false
+      },
+      {
+        "id": 194,
+        "side": "CT",
+        "name": "Aggressive Water Push",
+        "rounds": ["force", "buy"],
+        "faceit": false
+      },
+      {
+        "id": 231,
+        "side": "CT",
+        "name": "3A+1Mid+1B",
+        "rounds": ["pistol"],
+        "faceit": true
+      },
+      {
+        "id": 232,
+        "side": "CT",
+        "name": "A Main Rush",
+        "rounds": ["eco"],
+        "faceit": true
+      },
+      {
+        "id": 233,
+        "side": "CT",
+        "name": "B Main Rush",
+        "rounds": ["eco"],
+        "faceit": true
+      }
     ]
   }
 }

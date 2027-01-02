@@ -19,4 +19,6 @@ The app's breakdown text, player roles, utility counts, video and file names sta
 - Inferno ids 227 (“Drop Palace”) and 230 (“3B+Push Palace”) are not listed: the export places them on Inferno, but Inferno has no Palace position. Add them once the table names the right position.
 - Inferno ids 22 and 36 have no round type in the export. Their file code (`_p_`) marks a pistol round, as it does on every Mirage, Inferno and Dust 2 row that has round types, so they are listed as pistol.
 - Spelling fixed for the website: id 35 “Tripple” → “Triple”, id 52 “Explossion” → “Explosion”, id 36 a missing space before “(Vitality)”.
+- Ancient id 84 has no round type in the export. Its file code (`_f_`) and its text mark a force round, so it is listed as force.
+- Spelling fixed for the website: id 184 “Tripple” → “Triple”.
 - Add a map deliberately: add its rows, summaries in all four languages, its route in `src/data/editorial-routes.ts` and its entry in `src/data/sitemap.json`.
