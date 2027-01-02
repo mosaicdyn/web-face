@@ -3,15 +3,20 @@ import { formatList } from '../../i18n/format';
 import { lineupCopy } from '../../i18n/lineups';
 import { localeFromPath } from '../../i18n/config';
 import { localizedPath } from '../../i18n/routing';
+import { setupCopy } from '../../i18n/setups';
+import { tacticCopy } from '../../i18n/tactics';
 import { getMap, lineups } from '../../data/lineups';
+import { getSetupMap, setups } from '../../data/setups';
+import { getTacticMap, tactics } from '../../data/tactics';
 import {
   groupLineupCards,
   mapGroups,
   popularLandingSpots,
+  smokeSummary,
 } from '../../lib/content/lineups';
 import ContentSection from '../content/ContentSection.astro';
 import SectionHeading from '../content/SectionHeading.astro';
-import TileGrid from '../content/TileGrid.astro';
+import TileGrid, { type Tile } from '../content/TileGrid.astro';
 import LineupCard from './LineupCard.astro';
 import VideoDialog from '../../components/media/VideoDialog.astro';
 
@@ -27,11 +32,45 @@ const t = map.lineups.filter((row) => row.side === 'T').length;
 const ct = map.lineups.length - t;
 const spots = popularLandingSpots(map);
 const destinations = formatList(spots, locale);
+const smokes = smokeSummary(map);
+
+// Tactics and setups pages exist only for some maps; link the ones that do.
+const related: Tile[] = [];
+if (tactics.maps[slug]) {
+  const { hubCard } = tacticCopy(locale);
+  const page = getTacticMap(slug);
+  related.push({
+    title: hubCard.title(page.label),
+    text: hubCard.text(page.total, page.t, page.ct),
+    more: hubCard.more,
+    href: localizedPath(`/tactics/${slug}/`, locale),
+  });
+}
+if (setups.maps[slug]) {
+  const { hubCard } = setupCopy(locale);
+  const page = getSetupMap(slug);
+  related.push({
+    title: hubCard.title(page.label),
+    text: hubCard.text(page.total, page.ct, page.t, page.freeDuo.length),
+    more: hubCard.more,
+    href: localizedPath(`/setups/${slug}/`, locale),
+  });
+}
 ---
 
 <ContentSection tight>
   <div class="prose">
     <p>{copy.intro(map.label, map.free, t, ct, destinations)}</p>
+    <p>
+      {copy.smokeIntro(
+        map.label,
+        smokes.T.count + smokes.CT.count,
+        smokes.T.count,
+        smokes.CT.count,
+        formatList(smokes.T.spots, locale),
+        formatList(smokes.CT.spots, locale),
+      )}
+    </p>
   </div>
   <nav class="lineup-nav" aria-label={copy.jump}>
     {groups.flatMap((side) =>
@@ -72,7 +111,9 @@ const destinations = formatList(spots, locale);
     lead={copy.moreLead(map.label, map.total, map.total - map.free)}
   />
   <TileGrid
+    columns={related.length === 1 ? 4 : 3}
     items={[
+      ...related,
       {
         ...copy.practice,
         href: localizedPath('/guides/cs2-practice-commands/', locale),

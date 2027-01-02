@@ -14,7 +14,9 @@ export const lineupCopy: LineupCopy = {
     `${to} — ${grenade}${from !== to ? ` de ${from}` : ''}`,
   watch: (index) => (index ? `Ver lançamento ${index}` : 'Ver lançamento'),
   intro: (map, free, t, ct, destinations) =>
-    `Lineups gratuitos no ${map} no RushB: ${free} lançamentos com vídeo — ${t} do lado TR e ${ct} do lado CT. A maioria das granadas cai em ${destinations}. Cada cartão mostra onde se posicionar, onde a granada cai e como lançá-la.`,
+    `Granadas no ${map}: ${free} lineups gratuitos do RushB com vídeo — ${t} do lado TR e ${ct} do lado CT. A maioria das granadas cai em ${destinations}. Cada cartão mostra onde se posicionar, onde a granada cai e como lançá-la.`,
+  smokeIntro: (map, total, t, ct, tSpots, ctSpots) =>
+    `Smokes no ${map}: ${total}, sendo ${t} do lado TR e ${ct} do lado CT. Do lado TR, elas cobrem posições como ${tSpots}; do lado CT, ${ctSpots}.`,
   jump: 'Ir para um grupo',
   sideTitle: (map, side) =>
     `${map} — lineups do lado ${side === 'T' ? 'TR' : 'CT'}`,

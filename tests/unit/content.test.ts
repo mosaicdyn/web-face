@@ -12,6 +12,7 @@ import {
   mapGroups,
   parseLineupSnapshot,
   popularLandingSpots,
+  smokeSummary,
   typeMapLinks,
 } from '../../src/lib/content/lineups';
 import {
@@ -182,6 +183,24 @@ test('the grenade spots table has landing spots for both sides of every map', ()
       assert.ok(spots.length > 0, `${slug} ${side}`);
       for (const spot of spots) assert.ok(rows.some((row) => row.to === spot));
     }
+});
+
+test('the smoke summary counts every free smoke and names spots for both sides', () => {
+  let total = 0;
+  for (const [slug, map] of Object.entries(lineups.maps)) {
+    const summary = smokeSummary(map);
+    for (const side of ['T', 'CT'] as const) {
+      const rows = map.lineups.filter(
+        (row) => row.type === 'smoke' && row.side === side,
+      );
+      assert.equal(summary[side].count, rows.length, `${slug} ${side}`);
+      assert.ok(summary[side].spots.length > 0, `${slug} ${side}`);
+      for (const spot of summary[side].spots)
+        assert.ok(rows.some((row) => row.to === spot));
+      total += summary[side].count;
+    }
+  }
+  assert.equal(total, 137);
 });
 
 test('the updates snapshot preserves all 50 posts and unique stable anchors', () => {
